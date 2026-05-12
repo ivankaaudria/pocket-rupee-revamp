@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sample Repayment</title>
+    <link rel="icon" type="image/png" href="assets/img/logo-1.png" />
+    <link rel="stylesheet" href="assets/css/shared.css" />
+    <style>
+      /* Repayment table */
+      .repayment {
+        padding: 96px 0;
+        background: var(--c-bg-white);
+      }
+      .table-wrap {
+        overflow-x: auto;
+        border-radius: var(--r-md);
+        box-shadow: var(--shadow-card);
+        border: 1px solid var(--c-border);
+        margin-top: 40px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+      }
+      thead tr {
+        background: linear-gradient(
+          135deg,
+          var(--c-primary),
+          var(--c-secondary)
+        );
+      }
+      thead th {
+        padding: 16px 20px;
+        text-align: left;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.85);
+        white-space: nowrap;
+      }
+      tbody tr {
+        border-bottom: 1px solid var(--c-border);
+        transition: background var(--t-fast);
+      }
+      tbody tr:last-child {
+        border-bottom: none;
+      }
+      tbody tr:hover {
+        background: var(--c-bg-alt);
+      }
+      tbody td {
+        padding: 15px 20px;
+        color: var(--c-text);
+      }
+      tbody td:first-child {
+        font-weight: 600;
+      }
+      .td-accent {
+        color: var(--c-secondary);
+        font-weight: 700;
+      }
+      .td-highlight {
+        color: var(--c-accent-h);
+        font-weight: 700;
+      }
+      .table-notes {
+        margin-top: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .table-notes p {
+        font-size: 0.8rem;
+        color: var(--c-text-muted);
+        line-height: 1.6;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="main">
+      <!-- REPAYMENT TABLE -->
+      <section class="repayment">
+        <div class="container">
+          <div class="reveal">
+            <span class="section-label">Sample Repayment</span>
+            <h2 class="section-title">Illustrative Repayment Schedule</h2>
+            <p class="section-subtitle">
+              The following examples are illustrative only. Actual charges may
+              vary based on your loan agreement.
+            </p>
+          </div>
+          <div class="table-wrap reveal reveal-d2">
+            <table>
+              <thead>
+                <tr>
+                  <th>Loan Amount</th>
+                  <th>Tenure</th>
+                  <th>Processing Fee</th>
+                  <th>Document Fee</th>
+                  <th>GST on Fee (18%)</th>
+                  <th>Interest (APR 35%)</th>
+                  <th>Disbursal Amount*</th>
+                  <th>Total Repayment</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>₹5,000</td>
+                  <td>15 days</td>
+                  <td>₹250</td>
+                  <td>₹100</td>
+                  <td>₹63</td>
+                  <td class="td-accent">₹72</td>
+                  <td>₹4,587</td>
+                  <td class="td-highlight">₹5,072</td>
+                </tr>
+                <tr>
+                  <td>₹10,000</td>
+                  <td>30 days</td>
+                  <td>₹500</td>
+                  <td>₹100</td>
+                  <td>₹108</td>
+                  <td class="td-accent">₹288</td>
+                  <td>₹9,292</td>
+                  <td class="td-highlight">₹10,288</td>
+                </tr>
+                <tr>
+                  <td>₹25,000</td>
+                  <td>60 days</td>
+                  <td>₹1,250</td>
+                  <td>₹100</td>
+                  <td>₹243</td>
+                  <td class="td-accent">₹1,438</td>
+                  <td>₹23,407</td>
+                  <td class="td-highlight">₹26,438</td>
+                </tr>
+                <tr>
+                  <td>₹50,000</td>
+                  <td>90 days</td>
+                  <td>₹2,500</td>
+                  <td>₹100</td>
+                  <td>₹468</td>
+                  <td class="td-accent">₹4,315</td>
+                  <td>₹46,932</td>
+                  <td class="td-highlight">₹54,315</td>
+                </tr>
+                <tr>
+                  <td>₹1,00,000</td>
+                  <td>120 days</td>
+                  <td>₹5,000</td>
+                  <td>₹100</td>
+                  <td>₹918</td>
+                  <td class="td-accent">₹11,507</td>
+                  <td>₹93,982</td>
+                  <td class="td-highlight">₹1,11,507</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-notes">
+            <p>
+              * Disbursal amount is the net amount received after upfront fee
+              deductions (processing fee + document fee + GST).
+            </p>
+            <p>
+              <strong>Important Disclosures</strong>
+            </p>
+            <p>
+              PocketRupee is a Lending Service Provider (LSP) we facilitate
+              loans, we do not lend directly. All credit is extended by
+              RBI registered NBFC partners. Loan amount, interest rate, tenure,
+              and credit limit are determined by the lending partner following
+              eligibility and KYC verification. Late or missed payments may
+              result in penalties as defined in your loan agreement. All
+              approvals are subject to the lending partner's credit assessment
+              and policies.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="assets/js/shared.js"></script>
+  </body>
+</html>

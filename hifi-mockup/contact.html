@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grievance Redressal | PocketRupee – Fast Loan</title>
+  <link rel="icon" type="image/png" href="assets/img/logo-1.png">
+  <link rel="stylesheet" href="assets/css/shared.css">
+  <style>
+    /* Grievance intro */
+    .grievance-intro { padding: 96px 0; background: var(--c-bg); }
+    .intro-grid { display: grid; gap: 64px; align-items: start; }
+    @media (min-width: 900px) { .intro-grid { grid-template-columns: 1fr 1fr; } }
+
+    /* Contact tier cards */
+    .contact-cards { padding: 96px 0; background: var(--c-bg-white); }
+    .tier-card {
+      background: var(--c-bg-white); border-radius: var(--r-lg);
+      border: 1px solid var(--c-border); box-shadow: var(--shadow-card);
+      overflow: hidden;
+      transition: transform var(--t-base), box-shadow var(--t-base);
+    }
+    .tier-card.card-in:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); transition-duration: 0.25s, 0.25s, 0.25s; }
+    .tier-header {
+      background: linear-gradient(135deg, var(--c-primary), var(--c-secondary));
+      padding: 24px 28px; position: relative; overflow: hidden;
+    }
+    .tier-header::after {
+      content: '';
+      position: absolute; top: -30px; right: -30px;
+      width: 120px; height: 120px;
+      background: rgba(255,255,255,0.07); border-radius: 50%;
+    }
+    .tier-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.6875rem; font-weight: 800;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: rgba(255,255,255,0.5); margin-bottom: 6px;
+    }
+    .tier-header h3 { color: #fff; font-size: 1.125rem; margin-bottom: 4px; }
+    .tier-header p { color: rgba(255,255,255,0.65); font-size: 0.875rem; }
+    .tier-body { padding: 28px; }
+    .contact-row {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 0; border-bottom: 1px solid var(--c-border);
+    }
+    .contact-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .contact-row-icon {
+      width: 32px; height: 32px; flex-shrink: 0; border-radius: 6px;
+      background: rgba(26,94,196,0.08); display: flex; align-items: center; justify-content: center;
+    }
+    .contact-row-icon svg { width: 15px; height: 15px; stroke: var(--c-secondary); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .contact-row .label { font-size: 0.75rem; font-weight: 600; color: var(--c-text-muted); margin-bottom: 2px; }
+    .contact-row .value { font-size: 0.9375rem; font-weight: 600; color: var(--c-text); }
+    .contact-row a { color: var(--c-secondary); }
+    .contact-row a:hover { text-decoration: underline; }
+
+    /* Process steps */
+    .process { padding: 96px 0; background: var(--c-bg-alt); }
+    .process-steps { display: flex; flex-direction: column; gap: 0; margin-top: 48px; position: relative; }
+    .process-steps::before {
+      content: '';
+      position: absolute; left: 27px; top: 28px; bottom: 28px;
+      width: 2px; background: linear-gradient(to bottom, var(--c-secondary), rgba(26,94,196,0.1));
+    }
+    @media (max-width: 640px) { .process-steps::before { display: none; } }
+    .process-step {
+      display: flex; gap: 24px; padding: 0 0 32px;
+    }
+    .process-step:last-child { padding-bottom: 0; }
+    .ps-num {
+      width: 56px; height: 56px; flex-shrink: 0; border-radius: 50%;
+      background: linear-gradient(135deg, var(--c-primary), var(--c-secondary));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800; font-size: 1rem; color: #fff;
+      position: relative; z-index: 1;
+      box-shadow: 0 4px 16px rgba(26,94,196,0.3);
+    }
+    .ps-content { padding-top: 12px; }
+    .ps-content h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem; font-weight: 700; color: var(--c-text); margin-bottom: 6px;
+    }
+    .ps-content p { font-size: 0.9rem; color: var(--c-text-muted); line-height: 1.65; }
+
+    /* Response time */
+    .response-time { padding: 80px 0; background: var(--c-bg-white); }
+    .rt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+    @media (max-width: 640px) { .rt-grid { grid-template-columns: 1fr; } }
+    .rt-card {
+      background: var(--c-bg-alt); border-radius: var(--r-md);
+      padding: 28px; text-align: center; border: 1px solid var(--c-border);
+    }
+    .rt-num {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.5rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--c-secondary), var(--c-primary));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: 8px;
+    }
+    .rt-label { font-size: 0.875rem; color: var(--c-text-muted); line-height: 1.6; }
+
+    /* ── Card entrance animation ── */
+    .card-anim {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1),
+                  transform 0.65s cubic-bezier(0.22,1,0.36,1),
+                  box-shadow 0.25s ease;
+    }
+    .card-anim.card-in { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="main-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">
+        <img src="assets/img/logo-1.png" alt="PocketRupee">
+        <span class="nav-brand-name">PocketRupee</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="products.html">Products</a>
+        <a href="partner.html">Partner</a>
+        <a href="contact.html" class="active">Grievance</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+      </div>
+      <div class="nav-actions">
+        <a href="https://play.google.com/store/apps/details?id=com.pocket.rupee.deal" target="_blank" rel="noopener" class="nav-btn-dl">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M3.18 23.76c.32.18.67.24 1.03.18l12.37-7.14-2.72-2.72-10.68 9.68zM2.12 3.46C2.05 3.6 2 3.78 2 4v16c0 .22.05.4.12.56l.06.06L10.6 12 2.18 3.4l-.06.06zM20.72 10.2l-2.2-1.27-3.08 3.08 3.08 3.08 2.22-1.28C21.54 13.33 22 12.73 22 12s-.46-1.33-1.28-1.8zM4.21.06c-.36-.06-.71 0-1.03.18l10.68 9.7 2.72-2.72L4.21.06z"/></svg>
+          Download App
+        </a>
+      </div>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobile-nav">
+    <div class="mobile-nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="products.html">Products</a>
+      <a href="partner.html">Partner</a>
+      <a href="contact.html" class="active">Grievance</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+    </div>
+    <div class="mobile-nav-cta">
+      <a href="products.html" class="btn btn-indigo">View Products</a>
+    </div>
+  </div>
+
+  <main class="main">
+
+    <section class="page-hero">
+      <div class="page-hero-orb page-hero-orb-1"></div>
+      <div class="page-hero-orb page-hero-orb-2"></div>
+      <div class="container">
+        <div class="page-hero-inner">
+          <div class="page-hero-breadcrumb">
+            <a href="index.html">Home</a>
+            <span class="sep">/</span>
+            <span class="current">Grievance Redressal</span>
+          </div>
+          <div class="badge badge-amber" style="margin-bottom:20px;">Customer Support</div>
+          <h1>Grievance Redressal</h1>
+          <p>We take your concerns seriously. Use the channels below to raise complaints — we'll respond promptly and fairly.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="grievance-intro">
+      <div class="container">
+        <div class="intro-grid" id="introGrid">
+          <div class="card-anim">
+            <span class="section-label">Our Commitment</span>
+            <h2 class="section-title">We're Here to Help</h2>
+            <p class="section-subtitle">PocketRupee is committed to resolving all customer grievances in a timely and transparent manner. If you face any issue with our app, service, or loan process, please reach out through the appropriate channel below.</p>
+            <div style="margin-top:32px;" class="card">
+              <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.69 11.5 19.79 19.79 0 011.62 2.84 2 2 0 013.61 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.91 8.69a16 16 0 006.29 6.29l.93-.93a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+              <h3>Four-Tier Escalation</h3>
+              <p>Start with customer support for quick resolution. Escalate to the Grievance Officer, then Nodal Officer, and finally to the RBI/Sachet portal if unresolved within 30 days.</p>
+            </div>
+          </div>
+          <div class="card-anim">
+            <div class="card">
+              <div class="card-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+              <h3>Response Timeline</h3>
+              <p style="margin-bottom:20px;">We aim to acknowledge all grievances within <strong>24 hours</strong> and resolve them within the statutory timeframe.</p>
+              <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:8px;">
+                <li style="display:flex;align-items:center;gap:8px;font-size:0.875rem;color:var(--c-text-muted);">
+                  <span style="width:8px;height:8px;background:var(--c-accent);border-radius:50%;flex-shrink:0;"></span>
+                  Tier 1 (Customer Support): 1–3 business days
+                </li>
+                <li style="display:flex;align-items:center;gap:8px;font-size:0.875rem;color:var(--c-text-muted);">
+                  <span style="width:8px;height:8px;background:var(--c-secondary);border-radius:50%;flex-shrink:0;"></span>
+                  Tier 2 (Grievance Officer): Up to 5 business days
+                </li>
+                <li style="display:flex;align-items:center;gap:8px;font-size:0.875rem;color:var(--c-text-muted);">
+                  <span style="width:8px;height:8px;background:var(--c-primary);border-radius:50%;flex-shrink:0;"></span>
+                  Tier 3 (Nodal Officer): Up to 7 business days
+                </li>
+                <li style="display:flex;align-items:center;gap:8px;font-size:0.875rem;color:var(--c-text-muted);">
+                  <span style="width:8px;height:8px;background:#DC2626;border-radius:50%;flex-shrink:0;"></span>
+                  Tier 4 (RBI CMS / Sachet): After 30 days unresolved
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT TIER CARDS -->
+    <section class="contact-cards">
+      <div class="container">
+        <div class="reveal center">
+          <span class="section-label">Contact Channels</span>
+          <h2 class="section-title">Raise Your Grievance</h2>
+          <p class="section-subtitle" style="margin:0 auto 56px;">Please follow the escalation path — start with Tier 1 before escalating.</p>
+        </div>
+        <div class="grid-3" id="tierGrid3">
+          <div class="tier-card card-anim">
+            <div class="tier-header">
+              <div class="tier-num">Tier 1</div>
+              <h3>Customer Support</h3>
+              <p>First point of contact for all queries and complaints.</p>
+            </div>
+            <div class="tier-body">
+              <div class="contact-row">
+                <div class="contact-row-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+                <div>
+                  <div class="label">Email</div>
+                  <div class="value"><a href="mailto:support@pocketrupee.in">support@pocketrupee.in</a></div>
+                </div>
+              </div>
+              <div class="contact-row">
+                <div class="contact-row-icon"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+                <div>
+                  <div class="label">In-App Support</div>
+                  <div class="value">Help section inside the PocketRupee app</div>
+                </div>
+              </div>
+              <div class="contact-row">
+                <div class="contact-row-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                <div>
+                  <div class="label">Response Time</div>
+                  <div class="value">1–3 Business Days</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tier-card card-anim">
+            <div class="tier-header">
+              <div class="tier-num">Tier 2</div>
+              <h3>Grievance Officer</h3>
+              <p>Escalate if unresolved by customer support within 3 days.</p>
+            </div>
+            <div class="tier-body">
+              <div class="contact-row">
+                <div class="contact-row-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+                <div>
+                  <div class="label">Designation</div>
+                  <div class="value">Grievance Officer, PocketRupee</div>
+                </div>
+              </div>
+              <div class="contact-row">
+                <div class="contact-row-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+                <div>
+                  <div class="label">Email</div>
+                  <div class="value"><a href="mailto:grievance@pocketrupee.in">grievance@pocketrupee.in</a></div>
+                </div>
+              </div>
+              <div class="contact-row">
+                <div class="contact-row-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                <div>
+                  <div class="label">Response Time</div>
+                  <div class="value">Up to 5 Business Days</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tier-card card-anim">
+            <div class="tier-header">
+              <div class="tier-num">Tier 3</div>
+              <h3>Nodal Officer</h3>
+              <p>Final escalation if unresolved after Grievance Officer.</p>
+            </div>
+            <div class="tier-body">
+              <div class="contact-row">
+                <div class="contact-row-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+                <div>
+                  <div class="label">Designation</div>
+                  <div class="value">Nodal Officer / Principal Officer</div>
+                </div>
+              </div>
+              <div class="contact-row">
+                <div class="contact-row-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+                <div>
+                  <div class="label">Email</div>
+                  <div class="value"><a href="mailto:nodal@pocketrupee.in">nodal@pocketrupee.in</a></div>
+                </div>
+              </div>
+              <div class="contact-row">
+                <div class="contact-row-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                <div>
+                  <div class="label">Response Time</div>
+                  <div class="value">Up to 7 Business Days</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TIER 4 -->
+        <div style="margin-top:40px;">
+          <div class="reveal center" style="margin-bottom:32px;">
+            <span class="section-label" style="color:#DC2626;">Tier 4 — Regulatory Escalation</span>
+            <p class="section-subtitle" style="margin:0 auto;max-width:560px;">If your complaint is not resolved within <strong>30 days</strong>, you may escalate to the following regulatory portals.</p>
+          </div>
+          <div class="grid-2" id="tierGrid4">
+            <div class="tier-card card-anim" style="--tier-accent:#DC2626;">
+              <div class="tier-header" style="background:linear-gradient(135deg,#7F1D1D,#DC2626);">
+                <div class="tier-num">Tier 4</div>
+                <h3>RBI Complaint Management System</h3>
+                <p>For complaints not resolved within 30 days by the Regulated Entity.</p>
+              </div>
+              <div class="tier-body">
+                <div class="contact-row">
+                  <div class="contact-row-icon" style="background:rgba(220,38,38,0.08);">
+                    <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  </div>
+                  <div>
+                    <div class="label">Portal</div>
+                    <div class="value"><a href="https://cms.rbi.org.in" target="_blank" rel="noopener">cms.rbi.org.in</a></div>
+                  </div>
+                </div>
+                <div class="contact-row">
+                  <div class="contact-row-icon" style="background:rgba(220,38,38,0.08);">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  </div>
+                  <div>
+                    <div class="label">When to Escalate</div>
+                    <div class="value" style="color:#DC2626;">After 30 days unresolved</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tier-card card-anim" style="--tier-accent:#DC2626;">
+              <div class="tier-header" style="background:linear-gradient(135deg,#7F1D1D,#DC2626);">
+                <div class="tier-num">Tier 4</div>
+                <h3>Sachet Portal</h3>
+                <p>RBI's portal to report unauthorised digital lending practices.</p>
+              </div>
+              <div class="tier-body">
+                <div class="contact-row">
+                  <div class="contact-row-icon" style="background:rgba(220,38,38,0.08);">
+                    <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  </div>
+                  <div>
+                    <div class="label">Portal</div>
+                    <div class="value"><a href="https://sachet.rbi.org.in" target="_blank" rel="noopener">sachet.rbi.org.in</a></div>
+                  </div>
+                </div>
+                <div class="contact-row">
+                  <div class="contact-row-icon" style="background:rgba(220,38,38,0.08);">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  </div>
+                  <div>
+                    <div class="label">When to Escalate</div>
+                    <div class="value" style="color:#DC2626;">After 30 days unresolved</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT TO INCLUDE IN YOUR COMPLAINT -->
+    <section style="padding:80px 0;background:var(--c-bg-alt);">
+      <div class="container">
+        <div class="reveal center" style="margin-bottom:48px;">
+          <span class="section-label">Filing Guide</span>
+          <h2 class="section-title">How to File a Complaint</h2>
+          <p class="section-subtitle" style="margin:0 auto;">To help us resolve your complaint faster, please have the following ready when you reach out.</p>
+        </div>
+        <div class="grid-2" id="fileGrid">
+          <div class="card card-anim">
+            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+            <h3>Required Information</h3>
+            <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:10px;margin-top:12px;">
+              <li style="display:flex;align-items:flex-start;gap:8px;font-size:0.9rem;color:var(--c-text-muted);">
+                <span style="color:var(--c-accent);font-weight:700;flex-shrink:0;">•</span>
+                Full name as registered on your account
+              </li>
+              <li style="display:flex;align-items:flex-start;gap:8px;font-size:0.9rem;color:var(--c-text-muted);">
+                <span style="color:var(--c-accent);font-weight:700;flex-shrink:0;">•</span>
+                Registered mobile number
+              </li>
+              <li style="display:flex;align-items:flex-start;gap:8px;font-size:0.9rem;color:var(--c-text-muted);">
+                <span style="color:var(--c-accent);font-weight:700;flex-shrink:0;">•</span>
+                Loan ID or application number (if applicable)
+              </li>
+              <li style="display:flex;align-items:flex-start;gap:8px;font-size:0.9rem;color:var(--c-text-muted);">
+                <span style="color:var(--c-accent);font-weight:700;flex-shrink:0;">•</span>
+                Complete address and email ID
+              </li>
+              <li style="display:flex;align-items:flex-start;gap:8px;font-size:0.9rem;color:var(--c-text-muted);">
+                <span style="color:var(--c-accent);font-weight:700;flex-shrink:0;">•</span>
+                Clear description of the issue
+              </li>
+              <li style="display:flex;align-items:flex-start;gap:8px;font-size:0.9rem;color:var(--c-text-muted);">
+                <span style="color:var(--c-accent);font-weight:700;flex-shrink:0;">•</span>
+                Supporting documents (if any)
+              </li>
+            </ul>
+          </div>
+          <div class="card card-anim">
+            <div class="card-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.69 11.5 19.79 19.79 0 011.62 2.84 2 2 0 013.61 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.91 8.69a16 16 0 006.29 6.29l.93-.93a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+            <h3>Contact Channels</h3>
+            <ul style="list-style:none;padding:0;display:flex;flex-direction:column;gap:10px;margin-top:12px;">
+              <li style="display:flex;align-items:flex-start;gap:8px;font-size:0.9rem;color:var(--c-text-muted);">
+                <span style="color:var(--c-accent);font-weight:700;flex-shrink:0;">•</span>
+                <span><strong>Email:</strong> written complaints reviewed during business hours (Mon–Fri, 9:30 AM – 6:30 PM)</span>
+              </li>
+              <li style="display:flex;align-items:flex-start;gap:8px;font-size:0.9rem;color:var(--c-text-muted);">
+                <span style="color:var(--c-accent);font-weight:700;flex-shrink:0;">•</span>
+                <span><strong>Postal mail:</strong> for formal written submissions to the registered office</span>
+              </li>
+              <li style="display:flex;align-items:flex-start;gap:8px;font-size:0.9rem;color:var(--c-text-muted);">
+                <span style="color:var(--c-accent);font-weight:700;flex-shrink:0;">•</span>
+                <span><strong>In-app Help:</strong> use the Help section inside the PocketRupee app</span>
+              </li>
+            </ul>
+            <div style="margin-top:20px;padding:14px;background:rgba(245,158,11,0.08);border-radius:var(--r-sm);border:1px solid rgba(245,158,11,0.2);">
+              <p style="font-size:0.8125rem;color:var(--c-text-muted);margin:0;">
+                <strong style="color:var(--c-accent);">Important:</strong> All complaints will be acknowledged and worked on within 30 days from receipt, subject to complete information being provided.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process">
+      <div class="container">
+        <div class="reveal center">
+          <span class="section-label">How to File</span>
+          <h2 class="section-title">Grievance Filing Process</h2>
+          <p class="section-subtitle" style="margin:0 auto;">Follow these simple steps to raise and track your complaint effectively.</p>
+        </div>
+        <div class="process-steps" id="processSteps" style="max-width:640px;margin:48px auto 0;">
+          <div class="process-step card-anim">
+            <div class="ps-num">1</div>
+            <div class="ps-content">
+              <h3>Document Your Issue</h3>
+              <p>Note down your complaint details: date of issue, transaction ID (if applicable), and a clear description of the problem.</p>
+            </div>
+          </div>
+          <div class="process-step card-anim">
+            <div class="ps-num">2</div>
+            <div class="ps-content">
+              <h3>Contact Customer Support (Tier 1)</h3>
+              <p>Email <a href="mailto:support@pocketrupee.in" style="color:var(--c-secondary);font-weight:600;">support@pocketrupee.in</a> or use the in-app help section with all relevant details.</p>
+            </div>
+          </div>
+          <div class="process-step card-anim">
+            <div class="ps-num">3</div>
+            <div class="ps-content">
+              <h3>Receive Acknowledgement</h3>
+              <p>You will receive an acknowledgement with a complaint reference number within 24 hours of submission.</p>
+            </div>
+          </div>
+          <div class="process-step card-anim">
+            <div class="ps-num">4</div>
+            <div class="ps-content">
+              <h3>Escalate if Unresolved</h3>
+              <p>If your complaint is not resolved within 3 business days, escalate to the Grievance Officer with your reference number.</p>
+            </div>
+          </div>
+          <div class="process-step card-anim">
+            <div class="ps-num">5</div>
+            <div class="ps-content">
+              <h3>Final Resolution</h3>
+              <p>If still unresolved after 5 business days at Tier 2, escalate to the Nodal Officer for final resolution within 7 business days.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-brand">
+          <img src="assets/img/logo-1.png" alt="PocketRupee">
+          <span class="footer-brand-name">PocketRupee</span>
+        </div>
+        <div class="footer-grid">
+          <div>
+            <p class="footer-desc">PocketRupee Application (owned by Phrenological info Audit and App Solution Private Limited) is a digital lending application (DLA) of Allen Housing &amp; Finance Limited (NBFC).</p>
+            <p class="footer-desc">Shop No.270, Sahara Shopping Centre, Lekhraj Market, Faizabad Road, Lucknow, Uttar Pradesh – 226016</p>
+            <p class="footer-meta">CIN: U72900UP2022PTC168652</p>
+          </div>
+          <div>
+            <span class="footer-col-label">Navigation</span>
+            <div class="footer-links">
+              <a href="about.html">About</a>
+              <a href="how-to-apply.html">How to Apply</a>
+              <a href="products.html">Products</a>
+              <a href="contact.html">Grievance</a>
+              <a href="partner.html">Partner</a>
+              <a href="privacy-policy.html">Privacy Policy</a>
+              <a href="compliance.html">Compliance</a>
+              <a href="tnc.html">Terms &amp; Conditions</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-divider">
+          <p class="footer-copy">Copyright &copy;2026 PocketRupee. All rights reserved.</p>
+        </div>
+      </div>
+      <div class="footer-disclaimer">
+        <p><strong>Important Disclaimer:</strong> Kanak Loans owned by B R Silver. All loans are provided by our partnered RBI-registered NBFCs. Loan approval is subject to NBFC's credit policy and eligibility criteria.</p>
+      </div>
+    </footer>
+  </main>
+
+  <div class="cookie-overlay" id="cookie-overlay" role="dialog" aria-modal="true">
+    <div class="cookie-modal">
+      <div class="cookie-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 4h2v2h-2zm0 4h2v6h-2z"/></svg>
+      </div>
+      <h3>Cookie Notice</h3>
+      <p>We use cookies to improve your experience. See our <a href="privacy-policy.html">Privacy Policy</a> for details.</p>
+      <button class="btn btn-amber" style="width:100%;" id="cookie-accept">Accept &amp; Continue</button>
+    </div>
+  </div>
+
+  <script src="assets/js/shared.js"></script>
+<script>
+(function () {
+  var STAGGER = 150; // ms between each card
+
+  function animateGroup(parentId, selector) {
+    var parent = document.getElementById(parentId);
+    if (!parent) return;
+    var items = parent.querySelectorAll(selector || '.card-anim');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        items.forEach(function (el, i) {
+          setTimeout(function () { el.classList.add('card-in'); }, i * STAGGER);
+        });
+        io.disconnect();
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    io.observe(parent);
+  }
+
+  animateGroup('introGrid');
+  animateGroup('tierGrid3');
+  animateGroup('tierGrid4');
+  animateGroup('fileGrid');
+  animateGroup('processSteps');
+})();
+</script>
+
+</body>
+</html>

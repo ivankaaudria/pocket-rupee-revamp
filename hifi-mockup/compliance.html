@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compliance | PocketRupee – Fast Loan</title>
+  <link rel="icon" type="image/png" href="assets/img/logo-1.png">
+  <link rel="stylesheet" href="assets/css/shared.css">
+  <style>
+    .compliance-section { padding: 96px 0; background: var(--c-bg); }
+    .compliance-grid { display: grid; gap: 24px; margin-top: 48px; }
+    @media (min-width: 900px) { .compliance-grid { grid-template-columns: 1fr 1fr; } }
+    .compliance-card {
+      background: var(--c-bg-white); border-radius: var(--r-md);
+      box-shadow: var(--shadow-card); border: 1px solid var(--c-border);
+      overflow: hidden;
+      transition: transform var(--t-base), box-shadow var(--t-base);
+    }
+    .compliance-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+    .cc-header {
+      background: linear-gradient(135deg, var(--c-primary), var(--c-secondary));
+      padding: 24px 28px; display: flex; align-items: center; gap: 16px;
+    }
+    .cc-header-icon {
+      width: 44px; height: 44px; flex-shrink: 0; border-radius: 10px;
+      background: rgba(255,255,255,0.15);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cc-header-icon svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .cc-header h3 { color: #fff; font-size: 1.0625rem; }
+    .cc-body { padding: 28px; }
+    .cc-body p { font-size: 0.9375rem; color: var(--c-text-muted); line-height: 1.75; margin-bottom: 16px; }
+    .cc-body p:last-child { margin-bottom: 0; }
+    .cc-body strong { color: var(--c-text); font-weight: 700; }
+    .cc-points { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .cc-points li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 0.9rem; color: var(--c-text); line-height: 1.65;
+    }
+    .cc-points li::before {
+      content: '';
+      width: 18px; height: 18px; flex-shrink: 0;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--c-secondary), var(--c-primary));
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 3px;
+    }
+    .cc-points li span { color: var(--c-text-muted); }
+
+    .disclosures { padding: 96px 0; background: var(--c-bg-alt); }
+    .disc-table-wrap {
+      margin-top: 48px; overflow-x: auto;
+      border-radius: var(--r-md); box-shadow: var(--shadow-card);
+      border: 1px solid var(--c-border);
+    }
+    table { width: 100%; border-collapse: collapse; }
+    thead tr { background: linear-gradient(135deg, var(--c-primary), var(--c-secondary)); }
+    thead th { padding: 16px 20px; text-align: left; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.85); }
+    tbody tr { border-bottom: 1px solid var(--c-border); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(26,94,196,0.03); }
+    tbody td { padding: 15px 20px; font-size: 0.9rem; color: var(--c-text); vertical-align: top; }
+    tbody td:first-child { font-weight: 700; color: var(--c-primary); }
+    tbody td:last-child { color: var(--c-text-muted); }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="main-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">
+        <img src="assets/img/logo-1.png" alt="PocketRupee">
+        <span class="nav-brand-name">PocketRupee</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="products.html">Products</a>
+        <a href="partner.html" class="active">Partner</a>
+        <a href="contact.html">Grievance</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+      </div>
+      <div class="nav-actions">
+        <a href="https://play.google.com/store/apps/details?id=com.pocket.rupee.deal" target="_blank" rel="noopener" class="nav-btn-dl">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M3.18 23.76c.32.18.67.24 1.03.18l12.37-7.14-2.72-2.72-10.68 9.68zM2.12 3.46C2.05 3.6 2 3.78 2 4v16c0 .22.05.4.12.56l.06.06L10.6 12 2.18 3.4l-.06.06zM20.72 10.2l-2.2-1.27-3.08 3.08 3.08 3.08 2.22-1.28C21.54 13.33 22 12.73 22 12s-.46-1.33-1.28-1.8zM4.21.06c-.36-.06-.71 0-1.03.18l10.68 9.7 2.72-2.72L4.21.06z"/></svg>
+          Download App
+        </a>
+      </div>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobile-nav">
+    <div class="mobile-nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="products.html">Products</a>
+      <a href="partner.html">Partner</a>
+      <a href="contact.html">Grievance</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+    </div>
+    <div class="mobile-nav-cta">
+      <a href="products.html" class="btn btn-indigo">View Products</a>
+    </div>
+  </div>
+
+  <main class="main">
+
+    <section class="page-hero">
+      <div class="page-hero-orb page-hero-orb-1"></div>
+      <div class="page-hero-orb page-hero-orb-2"></div>
+      <div class="container">
+        <div class="page-hero-inner">
+          <div class="page-hero-breadcrumb">
+            <a href="index.html">Home</a>
+            <span class="sep">/</span>
+            <span class="current">Compliance</span>
+          </div>
+          <div class="badge badge-amber" style="margin-bottom:20px;">Regulatory</div>
+          <h1>Compliance</h1>
+          <p>PocketRupee operates transparently in compliance with applicable RBI guidelines and digital lending regulations in India.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPLIANCE FRAMEWORK -->
+    <section class="compliance-section">
+      <div class="container">
+        <div class="reveal center">
+          <span class="section-label">Regulatory Framework</span>
+          <h2 class="section-title">Our Compliance Commitments</h2>
+          <p class="section-subtitle" style="margin:0 auto 48px;">We adhere strictly to all applicable RBI guidelines governing digital lending and Lending Service Providers.</p>
+        </div>
+        <div class="compliance-grid">
+          <div class="compliance-card reveal reveal-d1">
+            <div class="cc-header">
+              <div class="cc-header-icon"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+              <h3>RBI Digital Lending Guidelines</h3>
+            </div>
+            <div class="cc-body">
+              <p>PocketRupee complies with the RBI's Guidelines on Digital Lending (September 2022) and all subsequent circulars. Key compliance areas include:</p>
+              <ul class="cc-points">
+                <li><span>Loan disbursement only to borrower's bank account — no pass-through accounts</span></li>
+                <li><span>Key Fact Statement (KFS) provided to borrower before loan execution</span></li>
+                <li><span>Annual Percentage Rate (APR) disclosed upfront</span></li>
+                <li><span>Cooling-off period provided as per guidelines</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="compliance-card reveal reveal-d2">
+            <div class="cc-header">
+              <div class="cc-header-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+              <h3>Fair Practices Code</h3>
+            </div>
+            <div class="cc-body">
+              <p>Our NBFC partner, Allen's Housing &amp; Finance Limited, operates under RBI's Fair Practices Code for NBFCs. Key principles:</p>
+              <ul class="cc-points">
+                <li><span>Transparent communication of loan terms, fees, and charges</span></li>
+                <li><span>No misleading advertisements or misrepresentation</span></li>
+                <li><span>Ethical recovery practices — no harassment or coercion</span></li>
+                <li><span>Proper grievance redressal mechanism in place</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="compliance-card reveal reveal-d3">
+            <div class="cc-header">
+              <div class="cc-header-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+              <h3>KYC Norms</h3>
+            </div>
+            <div class="cc-body">
+              <p>We follow RBI's Know Your Customer (KYC) norms as mandated for digital lending. KYC verification includes:</p>
+              <ul class="cc-points">
+                <li><span>Aadhaar-based OTP verification</span></li>
+                <li><span>PAN card verification through NSDL/UTIISL</span></li>
+                <li><span>Liveness check via selfie verification</span></li>
+                <li><span>Bank account verification via penny drop or NACH</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="compliance-card reveal reveal-d4">
+            <div class="cc-header">
+              <div class="cc-header-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+              <h3>Data Privacy &amp; Security</h3>
+            </div>
+            <div class="cc-body">
+              <p>User data is handled in compliance with applicable data protection laws and RBI's data security norms:</p>
+              <ul class="cc-points">
+                <li><span>All data transmission via 256 bit HTTPS encryption</span></li>
+                <li><span>User data not shared without explicit consent</span></li>
+                <li><span>Data stored on secure servers in India</span></li>
+                <li><span>Users can request data deletion as per applicable law</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISCLOSURES TABLE -->
+    <section class="disclosures">
+      <div class="container">
+        <div class="reveal">
+          <span class="section-label">Key Disclosures</span>
+          <h2 class="section-title">Mandatory Regulatory Disclosures</h2>
+        </div>
+        <div class="disc-table-wrap reveal reveal-d1">
+          <table>
+            <thead>
+              <tr>
+                <th>Disclosure Item</th>
+                <th>Details</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Platform Type</td>
+                <td>Lending Service Provider (LSP)</td>
+                <td>Not a lender; not regulated by RBI as a lending institution</td>
+              </tr>
+              <tr>
+                <td>NBFC Partner</td>
+                <td>Allen's Housing &amp; Finance Limited</td>
+                <td>RBI Registration No. B.05.06399</td>
+              </tr>
+              <tr>
+                <td>Loan Disbursement</td>
+                <td>Directly to borrower's bank account</td>
+                <td>No intermediate or pass-through accounts used</td>
+              </tr>
+              <tr>
+                <td>Interest Rate (APR)</td>
+                <td>Maximum 35% per annum</td>
+                <td>Disclosed in Key Fact Statement before loan acceptance</td>
+              </tr>
+              <tr>
+                <td>Processing Fee</td>
+                <td>Variable — based on loan amount &amp; tenure</td>
+                <td>18% GST applicable on processing fee</td>
+              </tr>
+              <tr>
+                <td>Grievance Redressal</td>
+                <td>Four tier escalation system</td>
+                <td>See Grievance page for contact details</td>
+              </tr>
+              <tr>
+                <td>Cooling-off Period</td>
+                <td>As per RBI guidelines</td>
+                <td>Disclosed in loan agreement</td>
+              </tr>
+              <tr>
+                <td>Data Storage</td>
+                <td>India-based servers only</td>
+                <td>No cross-border transfer of personal data</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-brand">
+          <img src="assets/img/logo-1.png" alt="PocketRupee">
+          <span class="footer-brand-name">PocketRupee</span>
+        </div>
+        <div class="footer-grid">
+          <div>
+            <p class="footer-desc">PocketRupee Application (owned by Phrenological info Audit and App Solution Private Limited) is a digital lending application (DLA) of Allen Housing &amp; Finance Limited (NBFC).</p>
+            <p class="footer-desc">Shop No.270, Sahara Shopping Centre, Lekhraj Market, Faizabad Road, Lucknow, Uttar Pradesh – 226016</p>
+            <p class="footer-meta">CIN: U72900UP2022PTC168652</p>
+          </div>
+          <div>
+            <span class="footer-col-label">Navigation</span>
+            <div class="footer-links">
+              <a href="about.html">About</a>
+              <a href="how-to-apply.html">How to Apply</a>
+              <a href="products.html">Products</a>
+              <a href="contact.html">Grievance</a>
+              <a href="partner.html">Partner</a>
+              <a href="privacy-policy.html">Privacy Policy</a>
+              <a href="compliance.html">Compliance</a>
+              <a href="tnc.html">Terms &amp; Conditions</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-divider">
+          <p class="footer-copy">Copyright &copy;2026 PocketRupee. All rights reserved.</p>
+        </div>
+      </div>
+      <div class="footer-disclaimer">
+        <p><strong>Important Disclaimer:</strong> Kanak Loans owned by B R Silver. All loans are provided by our partnered RBI registered NBFCs. Loan approval is subject to NBFC's credit policy and eligibility criteria.</p>
+      </div>
+    </footer>
+  </main>
+
+  <div class="cookie-overlay" id="cookie-overlay" role="dialog" aria-modal="true">
+    <div class="cookie-modal">
+      <div class="cookie-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 4h2v2h-2zm0 4h2v6h-2z"/></svg>
+      </div>
+      <h3>Cookie Notice</h3>
+      <p>We use cookies to improve your experience. See our <a href="privacy-policy.html">Privacy Policy</a> for details.</p>
+      <button class="btn btn-amber" style="width:100%;" id="cookie-accept">Accept &amp; Continue</button>
+    </div>
+  </div>
+
+  <script src="assets/js/shared.js"></script>
+</body>
+</html>

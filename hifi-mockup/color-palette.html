@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PocketRupee – Color Palette Review</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0d0d0d;
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    /* ── Page Header ── */
+    .page-header {
+      text-align: center;
+      padding: 64px 24px 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .page-header .label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 16px;
+    }
+    .page-header h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff 30%, rgba(255,255,255,0.5));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+    }
+    .page-header p {
+      font-size: 16px;
+      color: rgba(255,255,255,0.5);
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ── Palette Grid ── */
+    .palettes {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 560px), 1fr));
+      gap: 2px;
+      background: rgba(255,255,255,0.04);
+    }
+
+    /* ── Single Palette Card ── */
+    .palette-card {
+      padding: 48px 40px;
+      background: #111;
+      border: 1px solid rgba(255,255,255,0.05);
+      transition: border-color 0.3s;
+      cursor: pointer;
+      position: relative;
+    }
+    .palette-card:hover {
+      border-color: rgba(255,255,255,0.15);
+      background: #141414;
+    }
+    .palette-card.selected {
+      outline: 2px solid rgba(255,255,255,0.3);
+      outline-offset: -2px;
+    }
+
+    .palette-option-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+      margin-bottom: 8px;
+    }
+    .palette-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .palette-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    /* ── Color Swatches ── */
+    .swatches {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 36px;
+    }
+    .swatch {
+      flex: 1;
+      border-radius: 10px;
+      overflow: hidden;
+      min-width: 0;
+    }
+    .swatch-color {
+      height: 64px;
+      width: 100%;
+    }
+    .swatch-info {
+      padding: 8px 10px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 0 0 10px 10px;
+    }
+    .swatch-info .name {
+      font-size: 10px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 2px;
+    }
+    .swatch-info .hex {
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.85);
+      font-family: monospace;
+    }
+
+    /* ── Live Mini Preview ── */
+    .mini-preview {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    }
+
+    /* Palette 1 — Royal Navy + Gold */
+    .p1-nav {
+      background: #fff;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(10,22,40,0.08);
+    }
+    .p1-logo { display: flex; align-items: center; gap: 8px; }
+    .p1-logo-dot { width: 28px; height: 28px; background: linear-gradient(135deg,#0A1628,#2563EB); border-radius: 6px; }
+    .p1-logo-text { font-weight: 700; font-size: 14px; color: #0A1628; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .p1-nav-links { display: flex; gap: 20px; }
+    .p1-nav-links span { font-size: 12px; font-weight: 500; color: #334155; }
+    .p1-nav-links span.active { color: #2563EB; font-weight: 600; }
+    .p1-nav-btn { background: linear-gradient(135deg,#C9A84C,#A07828); color:#fff; border:none; padding:7px 16px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer; }
+
+    .p1-hero { background: linear-gradient(135deg, #0A1628 0%, #0F2350 50%, #162C5E 100%); padding: 40px 24px; position:relative; overflow:hidden; }
+    .p1-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 70% 50%, rgba(37,99,235,0.25) 0%, transparent 60%); }
+    .p1-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(201,168,76,0.15); border:1px solid rgba(201,168,76,0.3); border-radius:100px; padding:5px 12px; margin-bottom:16px; position:relative; }
+    .p1-badge span { font-size:11px; font-weight:600; color:#C9A84C; letter-spacing:0.5px; }
+    .p1-hero h2 { font-family:'Plus Jakarta Sans',sans-serif; font-size:24px; font-weight:800; color:#fff; line-height:1.3; margin-bottom:10px; position:relative; }
+    .p1-hero p { font-size:12px; color:rgba(255,255,255,0.65); line-height:1.7; margin-bottom:20px; position:relative; }
+    .p1-cta { display:flex; gap:10px; position:relative; }
+    .p1-btn-primary { background:linear-gradient(135deg,#C9A84C,#A07828); color:#fff; border:none; padding:10px 20px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer; }
+    .p1-btn-outline { background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,0.3); padding:10px 20px; border-radius:10px; font-size:12px; font-weight:600; cursor:pointer; }
+
+    .p1-cards { background:#F8F9FC; padding:24px; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .p1-card { background:#fff; border-radius:12px; padding:16px; box-shadow:0 4px 16px rgba(10,22,40,0.06); }
+    .p1-card-icon { width:36px; height:36px; border-radius:8px; background:linear-gradient(135deg,#0A1628,#2563EB); display:flex; align-items:center; justify-content:center; margin-bottom:10px; }
+    .p1-card-icon svg { width:16px; height:16px; fill:#fff; }
+    .p1-card h4 { font-size:12px; font-weight:700; color:#0A1628; margin-bottom:4px; }
+    .p1-card p { font-size:11px; color:#6B7280; line-height:1.5; }
+
+    /* Palette 2 — Midnight + Emerald */
+    .p2-nav { background:#0D1117; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,0.06); }
+    .p2-logo { display:flex; align-items:center; gap:8px; }
+    .p2-logo-dot { width:28px; height:28px; background:linear-gradient(135deg,#1D4ED8,#10B981); border-radius:6px; }
+    .p2-logo-text { font-weight:700; font-size:14px; color:#fff; font-family:'Plus Jakarta Sans',sans-serif; }
+    .p2-nav-links { display:flex; gap:20px; }
+    .p2-nav-links span { font-size:12px; font-weight:500; color:rgba(255,255,255,0.5); }
+    .p2-nav-links span.active { color:#10B981; font-weight:600; }
+    .p2-nav-btn { background:linear-gradient(135deg,#10B981,#059669); color:#fff; border:none; padding:7px 16px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer; }
+
+    .p2-hero { background:linear-gradient(135deg,#0D1117 0%,#0F1D3A 60%,#0D1117 100%); padding:40px 24px; position:relative; overflow:hidden; }
+    .p2-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 60% 40%, rgba(16,185,129,0.15) 0%, transparent 55%); }
+    .p2-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.25); border-radius:100px; padding:5px 12px; margin-bottom:16px; position:relative; }
+    .p2-badge span { font-size:11px; font-weight:600; color:#10B981; }
+    .p2-hero h2 { font-family:'Plus Jakarta Sans',sans-serif; font-size:24px; font-weight:800; color:#fff; line-height:1.3; margin-bottom:10px; position:relative; }
+    .p2-hero p { font-size:12px; color:rgba(255,255,255,0.55); line-height:1.7; margin-bottom:20px; position:relative; }
+    .p2-cta { display:flex; gap:10px; position:relative; }
+    .p2-btn-primary { background:linear-gradient(135deg,#10B981,#059669); color:#fff; border:none; padding:10px 20px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer; }
+    .p2-btn-outline { background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,0.2); padding:10px 20px; border-radius:10px; font-size:12px; font-weight:600; cursor:pointer; }
+
+    .p2-cards { background:#0A0F1A; padding:24px; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .p2-card { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07); border-radius:12px; padding:16px; }
+    .p2-card-icon { width:36px; height:36px; border-radius:8px; background:linear-gradient(135deg,#1D4ED8,#10B981); display:flex; align-items:center; justify-content:center; margin-bottom:10px; }
+    .p2-card-icon svg { width:16px; height:16px; fill:#fff; }
+    .p2-card h4 { font-size:12px; font-weight:700; color:#fff; margin-bottom:4px; }
+    .p2-card p { font-size:11px; color:rgba(255,255,255,0.45); line-height:1.5; }
+
+    /* Palette 3 — Deep Indigo + Amber */
+    .p3-nav { background:#fff; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(30,27,75,0.07); }
+    .p3-logo { display:flex; align-items:center; gap:8px; }
+    .p3-logo-dot { width:28px; height:28px; background:linear-gradient(135deg,#1E1B4B,#4F46E5); border-radius:6px; }
+    .p3-logo-text { font-weight:700; font-size:14px; color:#1E1B4B; font-family:'Plus Jakarta Sans',sans-serif; }
+    .p3-nav-links { display:flex; gap:20px; }
+    .p3-nav-links span { font-size:12px; font-weight:500; color:#4B5563; }
+    .p3-nav-links span.active { color:#4F46E5; font-weight:600; }
+    .p3-nav-btn { background:linear-gradient(135deg,#F59E0B,#D97706); color:#fff; border:none; padding:7px 16px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer; }
+
+    .p3-hero { background:linear-gradient(135deg,#1E1B4B 0%,#2D2A65 50%,#1E1B4B 100%); padding:40px 24px; position:relative; overflow:hidden; }
+    .p3-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 65% 45%, rgba(79,70,229,0.4) 0%, transparent 60%); }
+    .p3-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(245,158,11,0.15); border:1px solid rgba(245,158,11,0.3); border-radius:100px; padding:5px 12px; margin-bottom:16px; position:relative; }
+    .p3-badge span { font-size:11px; font-weight:600; color:#F59E0B; }
+    .p3-hero h2 { font-family:'Plus Jakarta Sans',sans-serif; font-size:24px; font-weight:800; color:#fff; line-height:1.3; margin-bottom:10px; position:relative; }
+    .p3-hero p { font-size:12px; color:rgba(255,255,255,0.65); line-height:1.7; margin-bottom:20px; position:relative; }
+    .p3-cta { display:flex; gap:10px; position:relative; }
+    .p3-btn-primary { background:linear-gradient(135deg,#F59E0B,#D97706); color:#fff; border:none; padding:10px 20px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer; }
+    .p3-btn-outline { background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,0.3); padding:10px 20px; border-radius:10px; font-size:12px; font-weight:600; cursor:pointer; }
+
+    .p3-cards { background:#FAFAFA; padding:24px; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .p3-card { background:#fff; border-radius:12px; padding:16px; box-shadow:0 4px 16px rgba(30,27,75,0.07); border:1px solid rgba(30,27,75,0.06); }
+    .p3-card-icon { width:36px; height:36px; border-radius:8px; background:linear-gradient(135deg,#1E1B4B,#4F46E5); display:flex; align-items:center; justify-content:center; margin-bottom:10px; }
+    .p3-card-icon svg { width:16px; height:16px; fill:#fff; }
+    .p3-card h4 { font-size:12px; font-weight:700; color:#1E1B4B; margin-bottom:4px; }
+    .p3-card p { font-size:11px; color:#6B7280; line-height:1.5; }
+
+    /* Palette 4 — Charcoal + Teal */
+    .p4-nav { background:#1E2A3A; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,0.06); }
+    .p4-logo { display:flex; align-items:center; gap:8px; }
+    .p4-logo-dot { width:28px; height:28px; background:linear-gradient(135deg,#0EA5E9,#0284C7); border-radius:6px; }
+    .p4-logo-text { font-weight:700; font-size:14px; color:#fff; font-family:'Plus Jakarta Sans',sans-serif; }
+    .p4-nav-links { display:flex; gap:20px; }
+    .p4-nav-links span { font-size:12px; font-weight:500; color:rgba(255,255,255,0.5); }
+    .p4-nav-links span.active { color:#0EA5E9; font-weight:600; }
+    .p4-nav-btn { background:linear-gradient(135deg,#0EA5E9,#0284C7); color:#fff; border:none; padding:7px 16px; border-radius:8px; font-size:12px; font-weight:600; cursor:pointer; }
+
+    .p4-hero { background:linear-gradient(135deg,#1A1A2E 0%,#1E2A3A 60%,#162032 100%); padding:40px 24px; position:relative; overflow:hidden; }
+    .p4-hero::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at 70% 40%, rgba(14,165,233,0.2) 0%, transparent 55%); }
+    .p4-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(14,165,233,0.1); border:1px solid rgba(14,165,233,0.25); border-radius:100px; padding:5px 12px; margin-bottom:16px; position:relative; }
+    .p4-badge span { font-size:11px; font-weight:600; color:#0EA5E9; }
+    .p4-hero h2 { font-family:'Plus Jakarta Sans',sans-serif; font-size:24px; font-weight:800; color:#fff; line-height:1.3; margin-bottom:10px; position:relative; }
+    .p4-hero p { font-size:12px; color:rgba(255,255,255,0.55); line-height:1.7; margin-bottom:20px; position:relative; }
+    .p4-cta { display:flex; gap:10px; position:relative; }
+    .p4-btn-primary { background:linear-gradient(135deg,#0EA5E9,#0284C7); color:#fff; border:none; padding:10px 20px; border-radius:10px; font-size:12px; font-weight:700; cursor:pointer; }
+    .p4-btn-outline { background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,0.2); padding:10px 20px; border-radius:10px; font-size:12px; font-weight:600; cursor:pointer; }
+
+    .p4-cards { background:#111827; padding:24px; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .p4-card { background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07); border-radius:12px; padding:16px; }
+    .p4-card-icon { width:36px; height:36px; border-radius:8px; background:linear-gradient(135deg,#0EA5E9,#0284C7); display:flex; align-items:center; justify-content:center; margin-bottom:10px; }
+    .p4-card-icon svg { width:16px; height:16px; fill:#fff; }
+    .p4-card h4 { font-size:12px; font-weight:700; color:#fff; margin-bottom:4px; }
+    .p4-card p { font-size:11px; color:rgba(255,255,255,0.45); line-height:1.5; }
+
+    /* ── Typography Row ── */
+    .typography-section {
+      padding: 0 40px 40px;
+    }
+    .typography-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.2);
+      margin-bottom: 12px;
+      margin-top: 32px;
+    }
+    .type-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .type-chip {
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    /* ── Page Footer Note ── */
+    .footer-note {
+      text-align: center;
+      padding: 48px 24px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-note p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.3);
+      line-height: 1.7;
+    }
+    .footer-note strong {
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* ── Selected Badge ── */
+    .selected-badge {
+      display: none;
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 100px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+    .palette-card.selected .selected-badge { display: block; }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0d0d0d; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+  <div class="page-header">
+    <div class="label">PocketRupee Redesign</div>
+    <h1>Choose Your Color Palette</h1>
+    <p>Click a palette to select it. Each card shows a live mini-preview with nav, hero, and card components.</p>
+  </div>
+
+  <div class="palettes">
+
+    <!-- ════════════════════════════════
+         PALETTE 1 — Royal Navy + Gold
+    ════════════════════════════════ -->
+    <div class="palette-card" onclick="select(1)" id="card-1">
+      <span class="selected-badge">✓ Selected</span>
+      <div class="palette-option-label">Option 01</div>
+      <div class="palette-name">Royal Navy + Gold</div>
+      <div class="palette-desc">Classic premium banking — trust, authority, and luxury. Light bg with dark navy & gold accents.</div>
+
+      <div class="swatches">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#0A1628"></div>
+          <div class="swatch-info"><div class="name">Primary</div><div class="hex">#0A1628</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#2563EB"></div>
+          <div class="swatch-info"><div class="name">Blue</div><div class="hex">#2563EB</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#C9A84C"></div>
+          <div class="swatch-info"><div class="name">Gold</div><div class="hex">#C9A84C</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#F8F9FC; border:1px solid rgba(255,255,255,0.1)"></div>
+          <div class="swatch-info"><div class="name">BG</div><div class="hex">#F8F9FC</div></div>
+        </div>
+      </div>
+
+      <div class="mini-preview">
+        <!-- Nav -->
+        <div class="p1-nav">
+          <div class="p1-logo">
+            <div class="p1-logo-dot"></div>
+            <span class="p1-logo-text">PocketRupee</span>
+          </div>
+          <div class="p1-nav-links">
+            <span class="active">Home</span>
+            <span>Products</span>
+            <span>About</span>
+          </div>
+          <button class="p1-nav-btn">Apply Now</button>
+        </div>
+        <!-- Hero -->
+        <div class="p1-hero">
+          <div class="p1-badge"><span>⚡ RBI Registered NBFC Partner</span></div>
+          <h2>Fast Loans,<br>Trusted Process.</h2>
+          <p>Get personal loans up to ₹1,20,000 with transparent rates and instant approval — fully online.</p>
+          <div class="p1-cta">
+            <button class="p1-btn-primary">View Loan Products</button>
+            <button class="p1-btn-outline">How to Apply</button>
+          </div>
+        </div>
+        <!-- Cards -->
+        <div class="p1-cards">
+          <div class="p1-card">
+            <div class="p1-card-icon">
+              <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h4>RBI Compliant</h4>
+            <p>Partnered with RBI registered NBFC</p>
+          </div>
+          <div class="p1-card">
+            <div class="p1-card-icon">
+              <svg viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h4>Fast Disbursal</h4>
+            <p>Funds in your account quickly</p>
+          </div>
+          <div class="p1-card">
+            <div class="p1-card-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </div>
+            <h4>256-bit Secure</h4>
+            <p>Bank-grade HTTPS encryption</p>
+          </div>
+          <div class="p1-card">
+            <div class="p1-card-icon">
+              <svg viewBox="0 0 24 24"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            </div>
+            <h4>Easy KYC</h4>
+            <p>100% paperless online process</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="typography-section">
+        <div class="typography-label">Typography & UI Chips</div>
+        <div class="type-row">
+          <div class="type-chip" style="background:#0A1628; color:#fff; border-color:#0A1628;">Primary Button</div>
+          <div class="type-chip" style="background:linear-gradient(135deg,#C9A84C,#A07828); color:#fff; border:none;">CTA Button</div>
+          <div class="type-chip" style="background:#F8F9FC; color:#0A1628; border-color:rgba(10,22,40,0.15);">Surface Card</div>
+          <div class="type-chip" style="background:rgba(201,168,76,0.12); color:#A07828; border-color:rgba(201,168,76,0.3);">Badge</div>
+          <div class="type-chip" style="background:#2563EB; color:#fff; border:none;">Link/Active</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════
+         PALETTE 2 — Midnight + Emerald
+    ════════════════════════════════ -->
+    <div class="palette-card" onclick="select(2)" id="card-2">
+      <span class="selected-badge">✓ Selected</span>
+      <div class="palette-option-label">Option 02</div>
+      <div class="palette-name">Midnight + Emerald</div>
+      <div class="palette-desc">Modern fintech — growth, money & innovation. Full dark background with emerald green accents.</div>
+
+      <div class="swatches">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#0D1117"></div>
+          <div class="swatch-info"><div class="name">Midnight</div><div class="hex">#0D1117</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#1D4ED8"></div>
+          <div class="swatch-info"><div class="name">Sapphire</div><div class="hex">#1D4ED8</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#10B981"></div>
+          <div class="swatch-info"><div class="name">Emerald</div><div class="hex">#10B981</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#0A0F1A"></div>
+          <div class="swatch-info"><div class="name">BG Dark</div><div class="hex">#0A0F1A</div></div>
+        </div>
+      </div>
+
+      <div class="mini-preview">
+        <div class="p2-nav">
+          <div class="p2-logo">
+            <div class="p2-logo-dot"></div>
+            <span class="p2-logo-text">PocketRupee</span>
+          </div>
+          <div class="p2-nav-links">
+            <span class="active">Home</span>
+            <span>Products</span>
+            <span>About</span>
+          </div>
+          <button class="p2-nav-btn">Apply Now</button>
+        </div>
+        <div class="p2-hero">
+          <div class="p2-badge"><span>⚡ RBI Registered NBFC Partner</span></div>
+          <h2>Fast Loans,<br>Trusted Process.</h2>
+          <p>Get personal loans up to ₹1,20,000 with transparent rates and instant approval — fully online.</p>
+          <div class="p2-cta">
+            <button class="p2-btn-primary">View Loan Products</button>
+            <button class="p2-btn-outline">How to Apply</button>
+          </div>
+        </div>
+        <div class="p2-cards">
+          <div class="p2-card">
+            <div class="p2-card-icon">
+              <svg viewBox="0 0 24 24" fill="#fff" width="16" height="16"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h4>RBI Compliant</h4>
+            <p>Partnered with RBI registered NBFC</p>
+          </div>
+          <div class="p2-card">
+            <div class="p2-card-icon">
+              <svg viewBox="0 0 24 24" fill="#fff" width="16" height="16"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h4>Fast Disbursal</h4>
+            <p>Funds in your account quickly</p>
+          </div>
+          <div class="p2-card">
+            <div class="p2-card-icon">
+              <svg viewBox="0 0 24 24" fill="#fff" width="16" height="16"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </div>
+            <h4>256-bit Secure</h4>
+            <p>Bank-grade HTTPS encryption</p>
+          </div>
+          <div class="p2-card">
+            <div class="p2-card-icon">
+              <svg viewBox="0 0 24 24" fill="#fff" width="16" height="16"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            </div>
+            <h4>Easy KYC</h4>
+            <p>100% paperless online process</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="typography-section">
+        <div class="typography-label">Typography & UI Chips</div>
+        <div class="type-row">
+          <div class="type-chip" style="background:#1D4ED8; color:#fff; border:none;">Primary Button</div>
+          <div class="type-chip" style="background:linear-gradient(135deg,#10B981,#059669); color:#fff; border:none;">CTA Button</div>
+          <div class="type-chip" style="background:rgba(255,255,255,0.05); color:rgba(255,255,255,0.7); border-color:rgba(255,255,255,0.08);">Surface Card</div>
+          <div class="type-chip" style="background:rgba(16,185,129,0.1); color:#10B981; border-color:rgba(16,185,129,0.25);">Badge</div>
+          <div class="type-chip" style="background:transparent; color:#10B981; border-color:#10B981;">Active State</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════
+         PALETTE 3 — Deep Indigo + Amber
+    ════════════════════════════════ -->
+    <div class="palette-card" onclick="select(3)" id="card-3">
+      <span class="selected-badge">✓ Selected</span>
+      <div class="palette-option-label">Option 03</div>
+      <div class="palette-name">Deep Indigo + Amber</div>
+      <div class="palette-desc">Warm premium feel — bold indigo hero with warm amber CTA. Light sections with elevated cards.</div>
+
+      <div class="swatches">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#1E1B4B"></div>
+          <div class="swatch-info"><div class="name">Indigo</div><div class="hex">#1E1B4B</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#4F46E5"></div>
+          <div class="swatch-info"><div class="name">Violet</div><div class="hex">#4F46E5</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#F59E0B"></div>
+          <div class="swatch-info"><div class="name">Amber</div><div class="hex">#F59E0B</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#FAFAFA; border:1px solid rgba(255,255,255,0.1)"></div>
+          <div class="swatch-info"><div class="name">BG</div><div class="hex">#FAFAFA</div></div>
+        </div>
+      </div>
+
+      <div class="mini-preview">
+        <div class="p3-nav">
+          <div class="p3-logo">
+            <div class="p3-logo-dot"></div>
+            <span class="p3-logo-text">PocketRupee</span>
+          </div>
+          <div class="p3-nav-links">
+            <span class="active">Home</span>
+            <span>Products</span>
+            <span>About</span>
+          </div>
+          <button class="p3-nav-btn">Apply Now</button>
+        </div>
+        <div class="p3-hero">
+          <div class="p3-badge"><span>⚡ RBI Registered NBFC Partner</span></div>
+          <h2>Fast Loans,<br>Trusted Process.</h2>
+          <p>Get personal loans up to ₹1,20,000 with transparent rates and instant approval — fully online.</p>
+          <div class="p3-cta">
+            <button class="p3-btn-primary">View Loan Products</button>
+            <button class="p3-btn-outline">How to Apply</button>
+          </div>
+        </div>
+        <div class="p3-cards">
+          <div class="p3-card">
+            <div class="p3-card-icon">
+              <svg viewBox="0 0 24 24" fill="#fff" width="16" height="16"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h4>RBI Compliant</h4>
+            <p>Partnered with RBI registered NBFC</p>
+          </div>
+          <div class="p3-card">
+            <div class="p3-card-icon">
+              <svg viewBox="0 0 24 24" fill="#fff" width="16" height="16"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h4>Fast Disbursal</h4>
+            <p>Funds in your account quickly</p>
+          </div>
+          <div class="p3-card">
+            <div class="p3-card-icon">
+              <svg viewBox="0 0 24 24" fill="#fff" width="16" height="16"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </div>
+            <h4>256-bit Secure</h4>
+            <p>Bank-grade HTTPS encryption</p>
+          </div>
+          <div class="p3-card">
+            <div class="p3-card-icon">
+              <svg viewBox="0 0 24 24" fill="#fff" width="16" height="16"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            </div>
+            <h4>Easy KYC</h4>
+            <p>100% paperless online process</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="typography-section">
+        <div class="typography-label">Typography & UI Chips</div>
+        <div class="type-row">
+          <div class="type-chip" style="background:#4F46E5; color:#fff; border:none;">Primary Button</div>
+          <div class="type-chip" style="background:linear-gradient(135deg,#F59E0B,#D97706); color:#fff; border:none;">CTA Button</div>
+          <div class="type-chip" style="background:#fff; color:#1E1B4B; border-color:rgba(30,27,75,0.1);">Surface Card</div>
+          <div class="type-chip" style="background:rgba(245,158,11,0.12); color:#D97706; border-color:rgba(245,158,11,0.3);">Badge</div>
+          <div class="type-chip" style="background:transparent; color:#4F46E5; border-color:#4F46E5;">Active State</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════════════════════════════
+         PALETTE 4 — Charcoal + Teal
+    ════════════════════════════════ -->
+    <div class="palette-card" onclick="select(4)" id="card-4">
+      <span class="selected-badge">✓ Selected</span>
+      <div class="palette-option-label">Option 04</div>
+      <div class="palette-name">Charcoal + Sky Teal</div>
+      <div class="palette-desc">Contemporary & clean — sleek dark surfaces with crisp teal accents. SaaS-forward fintech feel.</div>
+
+      <div class="swatches">
+        <div class="swatch">
+          <div class="swatch-color" style="background:#1A1A2E"></div>
+          <div class="swatch-info"><div class="name">Charcoal</div><div class="hex">#1A1A2E</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#334155"></div>
+          <div class="swatch-info"><div class="name">Slate</div><div class="hex">#334155</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#0EA5E9"></div>
+          <div class="swatch-info"><div class="name">Sky Teal</div><div class="hex">#0EA5E9</div></div>
+        </div>
+        <div class="swatch">
+          <div class="swatch-color" style="background:#111827"></div>
+          <div class="swatch-info"><div class="name">BG Dark</div><div class="hex">#111827</div></div>
+        </div>
+      </div>
+
+      <div class="mini-preview">
+        <div class="p4-nav">
+          <div class="p4-logo">
+            <div class="p4-logo-dot"></div>
+            <span class="p4-logo-text">PocketRupee</span>
+          </div>
+          <div class="p4-nav-links">
+            <span class="active">Home</span>
+            <span>Products</span>
+            <span>About</span>
+          </div>
+          <button class="p4-nav-btn">Apply Now</button>
+        </div>
+        <div class="p4-hero">
+          <div class="p4-badge"><span>⚡ RBI Registered NBFC Partner</span></div>
+          <h2>Fast Loans,<br>Trusted Process.</h2>
+          <p>Get personal loans up to ₹1,20,000 with transparent rates and instant approval — fully online.</p>
+          <div class="p4-cta">
+            <button class="p4-btn-primary">View Loan Products</button>
+            <button class="p4-btn-outline">How to Apply</button>
+          </div>
+        </div>
+        <div class="p4-cards">
+          <div class="p4-card">
+            <div class="p4-card-icon">
+              <svg viewBox="0 0 24 24" fill="#fff" width="16" height="16"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h4>RBI Compliant</h4>
+            <p>Partnered with RBI registered NBFC</p>
+          </div>
+          <div class="p4-card">
+            <div class="p4-card-icon">
+              <svg viewBox="0 0 24 24" fill="#fff" width="16" height="16"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <h4>Fast Disbursal</h4>
+            <p>Funds in your account quickly</p>
+          </div>
+          <div class="p4-card">
+            <div class="p4-card-icon">
+              <svg viewBox="0 0 24 24" fill="#fff" width="16" height="16"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </div>
+            <h4>256-bit Secure</h4>
+            <p>Bank-grade HTTPS encryption</p>
+          </div>
+          <div class="p4-card">
+            <div class="p4-card-icon">
+              <svg viewBox="0 0 24 24" fill="#fff" width="16" height="16"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            </div>
+            <h4>Easy KYC</h4>
+            <p>100% paperless online process</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="typography-section">
+        <div class="typography-label">Typography & UI Chips</div>
+        <div class="type-row">
+          <div class="type-chip" style="background:#0EA5E9; color:#fff; border:none;">Primary Button</div>
+          <div class="type-chip" style="background:linear-gradient(135deg,#0EA5E9,#0284C7); color:#fff; border:none;">CTA Button</div>
+          <div class="type-chip" style="background:rgba(255,255,255,0.04); color:rgba(255,255,255,0.7); border-color:rgba(255,255,255,0.07);">Surface Card</div>
+          <div class="type-chip" style="background:rgba(14,165,233,0.1); color:#0EA5E9; border-color:rgba(14,165,233,0.25);">Badge</div>
+          <div class="type-chip" style="background:transparent; color:#0EA5E9; border-color:#0EA5E9;">Active State</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end .palettes -->
+
+  <div class="footer-note">
+    <p>
+      <strong>Font pairing for all options:</strong> Plus Jakarta Sans (headings, 700–800) + Inter (body, 400–600)<br>
+      Once you pick a palette, hi-fi mockups will be generated for all pages — Home, About, Products, Partner, Grievance, How to Apply, Compliance, Privacy Policy, T&C.
+    </p>
+  </div>
+
+  <script>
+    function select(n) {
+      document.querySelectorAll('.palette-card').forEach(c => c.classList.remove('selected'));
+      document.getElementById('card-' + n).classList.add('selected');
+      document.title = 'PocketRupee – Palette ' + n + ' Selected';
+    }
+  </script>
+</body>
+</html>

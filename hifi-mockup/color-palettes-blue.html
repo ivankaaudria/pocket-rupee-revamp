@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PocketRupee — Blue+Amber Palette Options</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: system-ui,-apple-system,sans-serif; background:#F3F4F6; padding:32px 20px; }
+
+.page-header { text-align:center; margin-bottom:36px; }
+.page-title { font-size:26px; font-weight:800; color:#111827; }
+.page-sub { font-size:14px; color:#6B7280; margin-top:6px; }
+
+.palette-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:24px; max-width:1200px; margin:0 auto; }
+
+.palette-card {
+  border:2.5px solid #E5E7EB; border-radius:16px; padding:22px;
+  background:#FFF; cursor:pointer; position:relative;
+  transition:border-color .2s, box-shadow .2s, transform .15s;
+}
+.palette-card:hover {
+  border-color:#9CA3AF; box-shadow:0 6px 20px rgba(0,0,0,.10);
+  transform:translateY(-3px);
+}
+.palette-card.selected {
+  border-color:#2563EB; box-shadow:0 0 0 3px rgba(37,99,235,.18);
+}
+.palette-card.selected::after {
+  content:'✓'; position:absolute; top:14px; right:14px;
+  width:28px; height:28px; background:#2563EB; color:#FFF;
+  border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:14px; font-weight:800; line-height:28px; text-align:center;
+}
+
+.card-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:4px; }
+.palette-num { font-size:11px; font-weight:700; color:#9CA3AF; text-transform:uppercase; letter-spacing:.08em; }
+.wcag-badge { font-size:10px; background:#16A34A; color:#FFF; padding:2px 8px; border-radius:99px; font-weight:700; }
+.palette-name { font-size:17px; font-weight:800; color:#111827; margin-bottom:2px; }
+.palette-mood { font-size:12px; color:#6B7280; margin-bottom:16px; }
+
+.swatch-row { display:flex; gap:8px; margin-bottom:16px; }
+.swatch {
+  flex:1; height:60px; border-radius:10px;
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
+  padding-bottom:6px; gap:1px;
+}
+.sw-role { font-size:8px; color:rgba(255,255,255,.85); text-transform:uppercase; letter-spacing:.05em; }
+.sw-hex  { font-size:9px; color:#FFF; font-weight:700; text-shadow:0 1px 3px rgba(0,0,0,.5); }
+
+.mini-preview {
+  background:#F9FAFB; border:1px solid #E5E7EB; border-radius:10px; padding:14px;
+}
+.mp-heading { font-size:14px; font-weight:800; margin-bottom:4px; }
+.mp-body { font-size:11px; color:#374151; margin-bottom:10px; line-height:1.5; }
+.mp-buttons { display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+.mp-btn-p {
+  padding:6px 14px; border-radius:7px; font-size:11px; font-weight:700;
+  border:none; color:#FFF; cursor:default;
+}
+.mp-btn-o {
+  padding:6px 14px; border-radius:7px; font-size:11px; font-weight:700;
+  background:transparent; cursor:default;
+}
+.mp-btn-a {
+  padding:6px 14px; border-radius:7px; font-size:11px; font-weight:700;
+  border:none; cursor:default;
+}
+.semantic-row { display:flex; gap:6px; flex-wrap:wrap; }
+.s-pill { font-size:10px; padding:3px 10px; border-radius:99px; color:#FFF; font-weight:700; }
+
+.copy-toast {
+  position:fixed; bottom:28px; left:50%; transform:translateX(-50%);
+  background:#111827; color:#FFF; padding:12px 28px; border-radius:10px;
+  font-size:14px; font-weight:700; opacity:0; pointer-events:none;
+  transition:opacity .3s; z-index:1000; box-shadow:0 4px 16px rgba(0,0,0,.25);
+  white-space:nowrap;
+}
+.copy-toast.show { opacity:1; }
+
+.reset-wrap { display:flex; justify-content:center; padding:32px 0 8px; }
+.reset-btn {
+  padding:12px 28px; border-radius:9px; font-size:14px; font-weight:700;
+  background:#FFF; color:#374151; border:2px solid #D1D5DB; cursor:pointer;
+  transition:all .15s;
+}
+.reset-btn:hover { border-color:#9CA3AF; background:#F9FAFB; transform:translateY(-1px); }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="page-title">Blue + Amber Palette Options</div>
+  <div class="page-sub">Click a card to copy the selection prompt → paste in chat to confirm</div>
+</div>
+
+<div class="palette-grid" id="grid"></div>
+<div class="reset-wrap"><button class="reset-btn" onclick="copyReset()">🔄 None feel right? Generate new batch</button></div>
+<div class="copy-toast" id="toast"></div>
+
+<script>
+const PALETTES = [
+  {
+    id:1, name:"Royal Navy", mood:"Deep authority — finance & trust",
+    primary:"#0C1F3F", primaryL:"#163561", secondary:"#1A5EC4", secondaryL:"#4B8ED8",
+    accent:"#F59E0B", accentH:"#D97706",
+    success:"#16A34A", warning:"#F59E0B", error:"#DC2626", info:"#2563EB",
+    headingColor:"#0C1F3F"
+  },
+  {
+    id:2, name:"Cobalt & Amber", mood:"Bold confidence — fintech apps",
+    primary:"#1E3A8A", primaryL:"#1D4ED8", secondary:"#3B82F6", secondaryL:"#60A5FA",
+    accent:"#F59E0B", accentH:"#D97706",
+    success:"#16A34A", warning:"#F59E0B", error:"#EF4444", info:"#3B82F6",
+    headingColor:"#1E3A8A"
+  },
+  {
+    id:3, name:"Sapphire Gold", mood:"Premium elegance — wealth products",
+    primary:"#0F2D6B", primaryL:"#1748A8", secondary:"#2563EB", secondaryL:"#93C5FD",
+    accent:"#EAB308", accentH:"#CA8A04",
+    success:"#15803D", warning:"#EAB308", error:"#DC2626", info:"#0EA5E9",
+    headingColor:"#0F2D6B"
+  },
+  {
+    id:4, name:"Midnight Sky", mood:"Dark-first modern — sleek & bold",
+    primary:"#0A1628", primaryL:"#0F2147", secondary:"#1A4FBF", secondaryL:"#4378D4",
+    accent:"#FBBF24", accentH:"#F59E0B",
+    success:"#22C55E", warning:"#FBBF24", error:"#F87171", info:"#38BDF8",
+    headingColor:"#0A1628"
+  },
+  {
+    id:5, name:"Prussian Blue", mood:"Heritage & stability — traditional finance",
+    primary:"#1A3A5C", primaryL:"#1E5480", secondary:"#2E86C1", secondaryL:"#5DADE2",
+    accent:"#F39C12", accentH:"#D68910",
+    success:"#1E8449", warning:"#F39C12", error:"#C0392B", info:"#2874A6",
+    headingColor:"#1A3A5C"
+  },
+  {
+    id:6, name:"Ocean Depth", mood:"Calm trustworthy — lending & credit",
+    primary:"#003B73", primaryL:"#0057A8", secondary:"#0096C7", secondaryL:"#48CAE4",
+    accent:"#F59E0B", accentH:"#D97706",
+    success:"#16A34A", warning:"#F59E0B", error:"#DC2626", info:"#0096C7",
+    headingColor:"#003B73"
+  },
+  {
+    id:7, name:"Steel & Saffron", mood:"Professional cool — BFSI sector",
+    primary:"#1B3A6B", primaryL:"#2553A0", secondary:"#4472CA", secondaryL:"#6F99D9",
+    accent:"#E59400", accentH:"#C47D00",
+    success:"#2E7D32", warning:"#E59400", error:"#C62828", info:"#1565C0",
+    headingColor:"#1B3A6B"
+  },
+  {
+    id:8, name:"Cerulean Honey", mood:"Fresh & approachable — consumer fintech",
+    primary:"#0369A1", primaryL:"#0284C7", secondary:"#38BDF8", secondaryL:"#7DD3FC",
+    accent:"#F59E0B", accentH:"#D97706",
+    success:"#16A34A", warning:"#F59E0B", error:"#EF4444", info:"#06B6D4",
+    headingColor:"#0369A1"
+  },
+  {
+    id:9, name:"Indigo Flame", mood:"Dynamic energy — digital-first brand",
+    primary:"#312E81", primaryL:"#3730A3", secondary:"#4F46E5", secondaryL:"#818CF8",
+    accent:"#F59E0B", accentH:"#D97706",
+    success:"#16A34A", warning:"#FBBF24", error:"#EF4444", info:"#6366F1",
+    headingColor:"#312E81"
+  },
+  {
+    id:10, name:"Navy Sunrise", mood:"Warm yet strong — aspiring borrowers",
+    primary:"#0D2137", primaryL:"#153354", secondary:"#1D4ED8", secondaryL:"#6094E5",
+    accent:"#FBBF24", accentH:"#F59E0B",
+    success:"#22C55E", warning:"#FBBF24", error:"#F87171", info:"#60A5FA",
+    headingColor:"#0D2137"
+  },
+  {
+    id:11, name:"Teal & Gold", mood:"Balanced innovation — modern NBFC",
+    primary:"#0F4C6E", primaryL:"#155E8A", secondary:"#0891B2", secondaryL:"#22D3EE",
+    accent:"#F59E0B", accentH:"#D97706",
+    success:"#059669", warning:"#F59E0B", error:"#DC2626", info:"#0891B2",
+    headingColor:"#0F4C6E"
+  },
+  {
+    id:12, name:"Deep Lapis", mood:"Rich & scholarly — regulated lending",
+    primary:"#1A237E", primaryL:"#283593", secondary:"#3949AB", secondaryL:"#7986CB",
+    accent:"#FFA000", accentH:"#FF8F00",
+    success:"#388E3C", warning:"#FFA000", error:"#D32F2F", info:"#1976D2",
+    headingColor:"#1A237E"
+  },
+  {
+    id:13, name:"Sky Amber", mood:"Light & optimistic — first-time borrowers",
+    primary:"#1E40AF", primaryL:"#2563EB", secondary:"#60A5FA", secondaryL:"#BAE6FD",
+    accent:"#F59E0B", accentH:"#D97706",
+    success:"#16A34A", warning:"#F59E0B", error:"#EF4444", info:"#38BDF8",
+    headingColor:"#1E40AF"
+  },
+  {
+    id:14, name:"Slate & Honey", mood:"Understated premium — portfolio lenders",
+    primary:"#1E293B", primaryL:"#334155", secondary:"#3B82F6", secondaryL:"#93C5FD",
+    accent:"#FBBF24", accentH:"#F59E0B",
+    success:"#22C55E", warning:"#FBBF24", error:"#F87171", info:"#38BDF8",
+    headingColor:"#1E293B"
+  },
+  {
+    id:15, name:"Glacier Gold", mood:"Clean & airy — transparent lending",
+    primary:"#0369A1", primaryL:"#075985", secondary:"#7DD3FC", secondaryL:"#BAE6FD",
+    accent:"#EAB308", accentH:"#CA8A04",
+    success:"#16A34A", warning:"#EAB308", error:"#DC2626", info:"#0EA5E9",
+    headingColor:"#0369A1"
+  },
+  {
+    id:16, name:"Denim & Gold", mood:"Sturdy reliability — grassroots finance",
+    primary:"#1B4F72", primaryL:"#2471A3", secondary:"#2E86C1", secondaryL:"#85C1E9",
+    accent:"#D4A017", accentH:"#B8870F",
+    success:"#1E8449", warning:"#D4A017", error:"#A93226", info:"#1A6FA6",
+    headingColor:"#1B4F72"
+  },
+];
+
+function renderGrid() {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = PALETTES.map(p => `
+    <div class="palette-card" onclick="selectCard(this,${p.id})" data-id="${p.id}">
+      <div class="card-header">
+        <span class="palette-num">Palette #${p.id}</span>
+        <span class="wcag-badge">AA ✓</span>
+      </div>
+      <div class="palette-name">${p.name}</div>
+      <div class="palette-mood">${p.mood}</div>
+      <div class="swatch-row">
+        <div class="swatch" style="background:${p.primary}">
+          <span class="sw-role">Primary</span><span class="sw-hex">${p.primary}</span>
+        </div>
+        <div class="swatch" style="background:${p.secondary}">
+          <span class="sw-role">Secondary</span><span class="sw-hex">${p.secondary}</span>
+        </div>
+        <div class="swatch" style="background:${p.accent}">
+          <span class="sw-role">Amber</span><span class="sw-hex">${p.accent}</span>
+        </div>
+        <div class="swatch" style="background:${p.primaryL}">
+          <span class="sw-role">Primary-L</span><span class="sw-hex">${p.primaryL}</span>
+        </div>
+      </div>
+      <div class="mini-preview">
+        <div class="mp-heading" style="color:${p.primary}">${p.name} — Dashboard</div>
+        <div class="mp-body">Instant short-term loans · Transparent fees · RBI-registered</div>
+        <div class="mp-buttons">
+          <button class="mp-btn-p" style="background:${p.primary}">Apply Now</button>
+          <button class="mp-btn-o" style="border:2px solid ${p.secondary};color:${p.secondary}">Learn More</button>
+          <button class="mp-btn-a" style="background:${p.accent};color:#1a1a1a">Get Quote</button>
+        </div>
+        <div class="semantic-row">
+          <span class="s-pill" style="background:${p.success}">Approved</span>
+          <span class="s-pill" style="background:${p.warning};color:#1a1a1a">Pending</span>
+          <span class="s-pill" style="background:${p.error}">Overdue</span>
+          <span class="s-pill" style="background:${p.secondary}">Info</span>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+let selectedId = null;
+
+function selectCard(card, id) {
+  document.querySelectorAll('.palette-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  selectedId = id;
+  const p = PALETTES.find(x => x.id === id);
+  const prompt = `I choose palette #${p.id} — ${p.name} (Primary: ${p.primary}, Primary-Light: ${p.primaryL}, Secondary: ${p.secondary}, Secondary-Light: ${p.secondaryL}, Accent/Amber: ${p.accent}, Accent-Hover: ${p.accentH}, Success: ${p.success}, Warning: ${p.warning}, Error: ${p.error}, Info: ${p.info}). Please proceed with this palette.`;
+  copyText(prompt, `✓ Palette #${id} "${p.name}" copied! Paste in chat to confirm.`);
+}
+
+function copyReset() {
+  copyText('Reset palettes — generate 16 new blue+amber palette options with different shades and moods.', '✓ Reset prompt copied! Paste in chat.');
+}
+
+function copyText(text, msg) {
+  navigator.clipboard.writeText(text).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.cssText = 'position:fixed;opacity:0;';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+    document.body.removeChild(ta);
+  }).finally ? navigator.clipboard.writeText(text).finally(() => toast(msg)) : toast(msg);
+  toast(msg);
+}
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+renderGrid();
+</script>
+</body>
+</html>

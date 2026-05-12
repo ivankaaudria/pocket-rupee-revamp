@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Apply | PocketRupee – Fast Loan</title>
+  <link rel="icon" type="image/png" href="assets/img/logo-1.png">
+  <link rel="stylesheet" href="assets/css/shared.css">
+  <style>
+    /* Steps section */
+    .steps-section { padding: 96px 0; background: var(--c-bg); }
+    .big-steps { display: flex; flex-direction: column; gap: 64px; margin-top: 64px; }
+    .big-step {
+      display: grid; gap: 48px; align-items: center;
+    }
+    @media (min-width: 900px) { .big-step { grid-template-columns: 1fr 1fr; } }
+    .big-step:nth-child(even) .step-img-wrap { order: -1; }
+    @media (max-width: 899px) { .big-step:nth-child(even) .step-img-wrap { order: 0; } }
+
+    .step-img-wrap {
+      position: relative; border-radius: var(--r-xl);
+      overflow: hidden; box-shadow: 0 24px 60px rgba(12,31,63,0.12);
+      background: var(--c-bg-alt);
+    }
+    .step-img-wrap img { width: 100%; border-radius: var(--r-xl); }
+    .step-img-badge {
+      position: absolute; top: 20px; left: 20px;
+      background: linear-gradient(135deg, var(--c-primary), var(--c-secondary));
+      color: #fff; border-radius: 100px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.75rem; font-weight: 800;
+      padding: 7px 16px; letter-spacing: 0.5px;
+    }
+    .step-content-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--c-primary), var(--c-secondary));
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800; font-size: 1.25rem; color: #fff;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(26,94,196,0.28);
+    }
+    .step-content h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800;
+      color: var(--c-text); margin-bottom: 16px;
+    }
+    .step-content p {
+      font-size: 1rem; color: var(--c-text-muted);
+      line-height: 1.78; margin-bottom: 20px;
+    }
+    .step-tips { display: flex; flex-direction: column; gap: 10px; }
+    .step-tip {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 0.9rem; color: var(--c-text);
+    }
+    .step-tip-dot {
+      width: 20px; height: 20px; flex-shrink: 0; border-radius: 50%;
+      background: rgba(26,94,196,0.1); border: 2px solid rgba(26,94,196,0.2);
+      display: flex; align-items: center; justify-content: center; margin-top: 2px;
+    }
+    .step-tip-dot::after {
+      content: ''; width: 7px; height: 7px;
+      background: var(--c-secondary); border-radius: 50%;
+    }
+
+    /* Requirements */
+    .requirements { padding: 96px 0; background: var(--c-bg-alt); }
+    .req-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 40px; }
+    @media (max-width: 640px) { .req-grid { grid-template-columns: 1fr; } }
+    .req-item {
+      background: var(--c-bg-white); border-radius: var(--r-md);
+      padding: 24px; border: 1px solid var(--c-border);
+      display: flex; gap: 16px; align-items: flex-start;
+      transition: border-color var(--t-base), box-shadow var(--t-base);
+    }
+    .req-item:hover { border-color: rgba(26,94,196,0.2); box-shadow: var(--shadow-card); }
+    .req-icon {
+      width: 40px; height: 40px; flex-shrink: 0; border-radius: 8px;
+      background: linear-gradient(135deg, var(--c-primary), var(--c-secondary));
+      display: flex; align-items: center; justify-content: center;
+    }
+    .req-icon svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .req-item h4 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9375rem; font-weight: 700; color: var(--c-text); margin-bottom: 4px;
+    }
+    .req-item p { font-size: 0.875rem; color: var(--c-text-muted); line-height: 1.6; }
+
+    /* FAQ */
+    .faq-section { padding: 96px 0; background: var(--c-bg-white); }
+    .faq-list { max-width: 720px; margin: 48px auto 0; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      background: var(--c-bg); border-radius: var(--r-md);
+      border: 1px solid var(--c-border); overflow: hidden;
+    }
+    .faq-q {
+      width: 100%; text-align: left; padding: 20px 24px;
+      background: none; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.9375rem; font-weight: 700; color: var(--c-text);
+      transition: background var(--t-fast);
+    }
+    .faq-q:hover { background: var(--c-bg-alt); }
+    .faq-q svg { width: 18px; height: 18px; flex-shrink: 0; stroke: var(--c-secondary); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform var(--t-base); }
+    .faq-item.open .faq-q svg { transform: rotate(45deg); }
+    .faq-a {
+      padding: 0 24px; max-height: 0; overflow: hidden;
+      transition: max-height var(--t-slow), padding var(--t-base);
+      font-size: 0.9rem; color: var(--c-text-muted); line-height: 1.75;
+    }
+    .faq-item.open .faq-a { max-height: 240px; padding: 0 24px 20px; }
+
+    /* Download CTA */
+    .apply-cta {
+      padding: 96px 0;
+      background: linear-gradient(135deg, var(--c-primary) 0%, var(--c-primary-light) 100%);
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .apply-cta::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(26,94,196,0.5), transparent 60%);
+    }
+    .apply-cta .container { position: relative; z-index: 1; }
+    .apply-cta h2 { color: #fff; margin-bottom: 16px; }
+    .apply-cta p { color: rgba(255,255,255,0.65); max-width: 480px; margin: 0 auto 36px; }
+    .btn-play {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #fff; color: #000;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800; font-size: 0.9375rem;
+      padding: 14px 28px; border-radius: var(--r-md);
+      border: none; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      transition: transform var(--t-fast), box-shadow var(--t-fast);
+      text-decoration: none;
+    }
+    .btn-play:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+    .btn-play svg { width: 22px; height: 22px; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="main-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">
+        <img src="assets/img/logo-1.png" alt="PocketRupee">
+        <span class="nav-brand-name">PocketRupee</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="products.html" class="active">Products</a>
+        <a href="partner.html">Partner</a>
+        <a href="contact.html">Grievance</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+      </div>
+      <div class="nav-actions">
+        <a href="https://play.google.com/store/apps/details?id=com.pocket.rupee.deal" target="_blank" rel="noopener" class="nav-btn-dl">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M3.18 23.76c.32.18.67.24 1.03.18l12.37-7.14-2.72-2.72-10.68 9.68zM2.12 3.46C2.05 3.6 2 3.78 2 4v16c0 .22.05.4.12.56l.06.06L10.6 12 2.18 3.4l-.06.06zM20.72 10.2l-2.2-1.27-3.08 3.08 3.08 3.08 2.22-1.28C21.54 13.33 22 12.73 22 12s-.46-1.33-1.28-1.8zM4.21.06c-.36-.06-.71 0-1.03.18l10.68 9.7 2.72-2.72L4.21.06z"/></svg>
+          Download App
+        </a>
+      </div>
+      <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobile-nav">
+    <div class="mobile-nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="products.html">Products</a>
+      <a href="partner.html">Partner</a>
+      <a href="contact.html">Grievance</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+    </div>
+    <div class="mobile-nav-cta">
+      <a href="https://play.google.com/store/apps/details?id=com.pocket.rupee.deal" target="_blank" class="btn btn-amber">Download App</a>
+    </div>
+  </div>
+
+  <main class="main">
+
+    <section class="page-hero">
+      <div class="page-hero-orb page-hero-orb-1"></div>
+      <div class="page-hero-orb page-hero-orb-2"></div>
+      <div class="container">
+        <div class="page-hero-inner">
+          <div class="page-hero-breadcrumb">
+            <a href="index.html">Home</a>
+            <span class="sep">/</span>
+            <span class="current">How to Apply</span>
+          </div>
+          <div class="badge badge-white" style="margin-bottom:20px;">Step by Step</div>
+          <h1>How to Apply</h1>
+          <p>Complete your loan application from your phone in 5 simple steps — fully online, no branch visit required.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEPS -->
+    <section class="steps-section">
+      <div class="container">
+        <div class="reveal center">
+          <span class="section-label">Application Process</span>
+          <h2 class="section-title">5 Simple Steps to Your Loan</h2>
+        </div>
+        <div class="big-steps">
+          <!-- Step 1 -->
+          <div class="big-step reveal">
+            <div class="step-content">
+              <div class="step-content-num">1</div>
+              <h2>Download the App</h2>
+              <p>Install the PocketRupee app from Google Play Store on your Android device. The app is free to download and requires Android 6.0 or higher.</p>
+              <div class="step-tips">
+                <div class="step-tip"><div class="step-tip-dot"></div><span>Search "PocketRupee" on Google Play Store</span></div>
+                <div class="step-tip"><div class="step-tip-dot"></div><span>Compatible with Android 6.0+</span></div>
+                <div class="step-tip"><div class="step-tip-dot"></div><span>App size is lightweight — under 20MB</span></div>
+              </div>
+            </div>
+            <div class="step-img-wrap">
+              <span class="step-img-badge">Step 01 — Download</span>
+              <img src="assets/img/step-download.png" alt="Download the PocketRupee app">
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="big-step reveal">
+            <div class="step-content">
+              <div class="step-content-num">2</div>
+              <h2>Register Your Account</h2>
+              <p>Create an account using your active mobile number. You'll receive an OTP for verification. This takes less than 2 minutes to complete.</p>
+              <div class="step-tips">
+                <div class="step-tip"><div class="step-tip-dot"></div><span>Enter your mobile number and verify via OTP</span></div>
+                <div class="step-tip"><div class="step-tip-dot"></div><span>Mobile number should be linked to your Aadhaar</span></div>
+                <div class="step-tip"><div class="step-tip-dot"></div><span>Set a secure 4-digit PIN for future logins</span></div>
+              </div>
+            </div>
+            <div class="step-img-wrap">
+              <span class="step-img-badge">Step 02 — Register</span>
+              <img src="assets/img/step-register.png" alt="Register your account">
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="big-step reveal">
+            <div class="step-content">
+              <div class="step-content-num">3</div>
+              <h2>Complete Your KYC</h2>
+              <p>Submit your Know Your Customer documents digitally within the app. No physical documents or branch visit required.</p>
+              <div class="step-tips">
+                <div class="step-tip"><div class="step-tip-dot"></div><span>Upload PAN card (clear photo, all details visible)</span></div>
+                <div class="step-tip"><div class="step-tip-dot"></div><span>Upload Aadhaar card (front &amp; back)</span></div>
+                <div class="step-tip"><div class="step-tip-dot"></div><span>Take a live selfie as instructed by the app</span></div>
+                <div class="step-tip"><div class="step-tip-dot"></div><span>Upload 3-month bank statement (PDF format preferred)</span></div>
+              </div>
+            </div>
+            <div class="step-img-wrap">
+              <span class="step-img-badge">Step 03 — KYC</span>
+              <img src="assets/img/step-kyc.png" alt="Submit KYC documents">
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="big-step reveal">
+            <div class="step-content">
+              <div class="step-content-num">4</div>
+              <h2>Get Reviewed</h2>
+              <p>After submission, Allen's Housing &amp; Finance Limited reviews your application. The result — approved, more info needed, or rejected — is shown directly in the app.</p>
+              <div class="step-tips">
+                <div class="step-tip"><div class="step-tip-dot"></div><span>Review is handled by AHFL (our NBFC partner)</span></div>
+                <div class="step-tip"><div class="step-tip-dot"></div><span>You'll receive a push notification when complete</span></div>
+                <div class="step-tip"><div class="step-tip-dot"></div><span>Review result and loan terms are shown in the app</span></div>
+              </div>
+            </div>
+            <div class="step-img-wrap">
+              <span class="step-img-badge">Step 04 — Review</span>
+              <img src="assets/img/step-review.png" alt="Application review">
+            </div>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="big-step reveal">
+            <div class="step-content">
+              <div class="step-content-num">5</div>
+              <h2>Receive Your Funds</h2>
+              <p>Once your loan is approved and you accept the terms, the funds are disbursed directly to your registered bank account. Fast, safe, and hassle-free.</p>
+              <div class="step-tips">
+                <div class="step-tip"><div class="step-tip-dot"></div><span>Review and accept the loan agreement in-app</span></div>
+                <div class="step-tip"><div class="step-tip-dot"></div><span>Funds credited directly to your bank account</span></div>
+                <div class="step-tip"><div class="step-tip-dot"></div><span>Repayment schedule provided upfront</span></div>
+              </div>
+            </div>
+            <div class="step-img-wrap">
+              <span class="step-img-badge">Step 05 — Disbursement</span>
+              <img src="assets/img/step-disburse.png" alt="Loan disbursement">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REQUIREMENTS -->
+    <section class="requirements">
+      <div class="container">
+        <div class="reveal center">
+          <span class="section-label">Before You Apply</span>
+          <h2 class="section-title">What You Need</h2>
+          <p class="section-subtitle" style="margin:0 auto 40px;">Have these ready before starting your application to make it seamless.</p>
+        </div>
+        <div class="req-grid">
+          <div class="req-item reveal reveal-d1">
+            <div class="req-icon"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+            <div>
+              <h4>PAN Card</h4>
+              <p>Valid PAN card — clear, unlaminated photo where all details are legible.</p>
+            </div>
+          </div>
+          <div class="req-item reveal reveal-d2">
+            <div class="req-icon"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+            <div>
+              <h4>Aadhaar Card</h4>
+              <p>Aadhaar linked to your active mobile number for OTP verification.</p>
+            </div>
+          </div>
+          <div class="req-item reveal reveal-d3">
+            <div class="req-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg></div>
+            <div>
+              <h4>Bank Account Details</h4>
+              <p>Active bank account with valid IFSC code where funds will be disbursed.</p>
+            </div>
+          </div>
+          <div class="req-item reveal reveal-d4">
+            <div class="req-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+            <div>
+              <h4>Bank Statement</h4>
+              <p>Last 3 months' bank statement (PDF format, all pages visible).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+      <div class="container">
+        <div class="reveal center">
+          <span class="section-label">FAQ</span>
+          <h2 class="section-title">Frequently Asked Questions</h2>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item reveal">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              How long does the loan approval take?
+              <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="faq-a">Loan approval time depends on the completeness of your documents and AHFL's credit assessment. Typically, you can expect a decision within 1–3 business days after submitting all required documents.</div>
+          </div>
+          <div class="faq-item reveal reveal-d1">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              Can I apply if I'm self-employed?
+              <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="faq-a">Yes, self-employed individuals can apply. You may need to provide additional income proof such as bank statements showing business transactions or ITR documents. Final approval is at AHFL's discretion.</div>
+          </div>
+          <div class="faq-item reveal reveal-d2">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              What if my loan application is rejected?
+              <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="faq-a">If rejected, the reason will be communicated to you in the app. You may be able to reapply after addressing the reason for rejection (e.g., improving your credit profile or providing additional documents). Rejection is at AHFL's sole discretion.</div>
+          </div>
+          <div class="faq-item reveal reveal-d3">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              Is my personal data safe with PocketRupee?
+              <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="faq-a">Yes. All data is transmitted via secure HTTPS encryption. We do not share your personal information with third parties without your explicit consent, except as required for loan processing by AHFL. See our Privacy Policy for full details.</div>
+          </div>
+          <div class="faq-item reveal reveal-d4">
+            <button class="faq-q" onclick="toggleFaq(this)">
+              How do I repay my loan?
+              <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <div class="faq-a">Repayment is done through the PocketRupee app using UPI, net banking, or debit card. The repayment schedule (amount and due date) is clearly shown in your loan agreement before you accept the loan. Make sure to repay on time to avoid penalties.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOWNLOAD CTA -->
+    <section class="apply-cta">
+      <div class="container">
+        <div class="reveal">
+          <span class="section-label" style="color:rgba(255,255,255,0.5);">Get Started Now</span>
+          <h2 class="section-title" style="color:#fff;margin-bottom:16px;">Download &amp; Apply in Minutes</h2>
+          <p>Join thousands of Indians who've taken control of their finances with PocketRupee.</p>
+          <div class="flex flex-wrap gap-16" style="justify-content:center;">
+            <a href="https://play.google.com/store/apps/details?id=com.pocket.rupee.deal" target="_blank" rel="noopener" class="btn-play">
+              <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M3.18 23.76c.32.18.67.24 1.03.18l12.37-7.14-2.72-2.72-10.68 9.68zM2.12 3.46C2.05 3.6 2 3.78 2 4v16c0 .22.05.4.12.56l.06.06L10.6 12 2.18 3.4l-.06.06zM20.72 10.2l-2.2-1.27-3.08 3.08 3.08 3.08 2.22-1.28C21.54 13.33 22 12.73 22 12s-.46-1.33-1.28-1.8zM4.21.06c-.36-.06-.71 0-1.03.18l10.68 9.7 2.72-2.72L4.21.06z"/></svg>
+              Download on Google Play
+            </a>
+            <a href="products.html" class="btn btn-white-outline btn-lg">View Loan Products</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-brand">
+          <img src="assets/img/logo-1.png" alt="PocketRupee">
+          <span class="footer-brand-name">PocketRupee</span>
+        </div>
+        <div class="footer-grid">
+          <div>
+            <p class="footer-desc">PocketRupee Application (owned by Phrenological info Audit and App Solution Private Limited) is a digital lending application (DLA) of Allen Housing &amp; Finance Limited (NBFC).</p>
+            <p class="footer-desc">Shop No.270, Sahara Shopping Centre, Lekhraj Market, Faizabad Road, Lucknow, Uttar Pradesh – 226016</p>
+            <p class="footer-meta">CIN: U72900UP2022PTC168652</p>
+          </div>
+          <div>
+            <span class="footer-col-label">Navigation</span>
+            <div class="footer-links">
+              <a href="about.html">About</a>
+              <a href="how-to-apply.html">How to Apply</a>
+              <a href="products.html">Products</a>
+              <a href="contact.html">Grievance</a>
+              <a href="partner.html">Partner</a>
+              <a href="privacy-policy.html">Privacy Policy</a>
+              <a href="compliance.html">Compliance</a>
+              <a href="tnc.html">Terms &amp; Conditions</a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-divider">
+          <p class="footer-copy">Copyright &copy;2026 PocketRupee. All rights reserved.</p>
+        </div>
+      </div>
+      <div class="footer-disclaimer">
+        <p><strong>Important Disclaimer:</strong> Kanak Loans owned by B R Silver. All loans are provided by our partnered RBI registered NBFCs. Loan approval is subject to NBFC's credit policy and eligibility criteria.</p>
+      </div>
+    </footer>
+  </main>
+
+  <div class="cookie-overlay" id="cookie-overlay" role="dialog" aria-modal="true">
+    <div class="cookie-modal">
+      <div class="cookie-icon-wrap">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 4h2v2h-2zm0 4h2v6h-2z"/></svg>
+      </div>
+      <h3>Cookie Notice</h3>
+      <p>We use cookies to improve your experience. See our <a href="privacy-policy.html">Privacy Policy</a> for details.</p>
+      <button class="btn btn-amber" style="width:100%;" id="cookie-accept">Accept &amp; Continue</button>
+    </div>
+  </div>
+
+  <script src="assets/js/shared.js"></script>
+  <script>
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+  </script>
+</body>
+</html>
