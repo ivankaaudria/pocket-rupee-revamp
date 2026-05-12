@@ -5,6 +5,18 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  /* PocketRupee brand tokens — available as Tailwind classes (bg-pr-primary, text-pr-accent, etc.) */
+  --color-pr-primary:       #0C1F3F;
+  --color-pr-primary-light: #163561;
+  --color-pr-secondary:     #1A5EC4;
+  --color-pr-secondary-l:   #4B8ED8;
+  --color-pr-accent:        #F59E0B;
+  --color-pr-accent-h:      #D97706;
+  --color-pr-bg:            #FAFAFA;
+  --color-pr-bg-alt:        #F5F3FF;
+  --color-pr-bg-dark:       #060F1E;
+  --color-pr-text:          #0C1F3F;
+  --color-pr-muted:         #6B7280;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
@@ -171,3 +183,9 @@
 .reveal-d2 { transition-delay: 0.16s; }
 .reveal-d3 { transition-delay: 0.24s; }
 .reveal-d4 { transition-delay: 0.32s; }
+
+/* ── Marquee animation ── */
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
