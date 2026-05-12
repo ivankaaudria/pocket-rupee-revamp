@@ -67,14 +67,8 @@ export function ProductsSection() {
 
               <Link
                 href="/products"
-                className="inline-flex items-center justify-center font-bold text-[1rem] text-white no-underline transition-[transform,box-shadow] hover:-translate-y-[2px] hover:shadow-[0_8px_28px_rgba(26,94,196,0.4)]"
-                style={{
-                  padding: "16px 36px",
-                  borderRadius: "var(--r-md)",
-                  background: "linear-gradient(135deg, var(--c-secondary) 0%, var(--c-primary) 100%)",
-                  boxShadow: "0 4px 16px rgba(26,94,196,0.28)",
-                  fontFamily: "var(--font-plus-jakarta)",
-                }}
+                className="btn-pr btn-pr-indigo"
+                style={{ fontFamily: "var(--font-plus-jakarta)" }}
               >
                 See Full Details
               </Link>

@@ -296,3 +296,54 @@
 }
 .mvv-card.card-in { opacity: 1; transform: translateY(0) scale(1); }
 .mvv-card.card-in:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+
+/* ── PR button variants (hover shadows need CSS classes, not Tailwind, to override inline styles) ── */
+.btn-pr {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 16px 36px;
+  border-radius: var(--r-md);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform var(--t-fast), box-shadow var(--t-fast),
+              border-color var(--t-fast), background var(--t-fast);
+}
+.btn-pr:hover  { transform: translateY(-2px); }
+.btn-pr:active { transform: translateY(0); }
+
+.btn-pr-amber {
+  background: linear-gradient(135deg, var(--c-accent) 0%, var(--c-accent-h) 100%);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(245,158,11,0.3);
+}
+.btn-pr-amber:hover { box-shadow: var(--shadow-amber); }
+
+.btn-pr-indigo {
+  background: linear-gradient(135deg, var(--c-secondary) 0%, var(--c-primary) 100%);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(26,94,196,0.28);
+}
+.btn-pr-indigo:hover { box-shadow: 0 8px 28px rgba(26,94,196,0.4); }
+
+.btn-pr-play {
+  background: linear-gradient(135deg, var(--c-secondary) 0%, var(--c-primary) 100%);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(26,94,196,0.35);
+}
+.btn-pr-play:hover { box-shadow: 0 8px 32px rgba(26,94,196,0.5); }
+
+.btn-pr-outline-white {
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255,255,255,0.38);
+}
+.btn-pr-outline-white:hover {
+  border-color: rgba(255,255,255,0.8);
+  background: rgba(255,255,255,0.07);
+}

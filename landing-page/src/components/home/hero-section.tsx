@@ -1,8 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 
-const GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=com.pocket.rupee.deal";
-
 export function HeroSection() {
   return (
     <section
@@ -56,27 +54,15 @@ export function HeroSection() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/products"
-                className="inline-flex items-center justify-center gap-2 font-bold text-[1rem] text-white no-underline transition-[transform,box-shadow] hover:-translate-y-[2px] active:translate-y-0"
-                style={{
-                  padding: "16px 36px",
-                  borderRadius: "var(--r-md)",
-                  background: "linear-gradient(135deg, var(--c-accent) 0%, var(--c-accent-h) 100%)",
-                  boxShadow: "0 4px 16px rgba(245,158,11,0.3)",
-                  fontFamily: "var(--font-plus-jakarta)",
-                }}
+                className="btn-pr btn-pr-amber"
+                style={{ fontFamily: "var(--font-plus-jakarta)" }}
               >
                 View Loan Products
               </Link>
               <Link
                 href="/how-to-apply"
-                className="inline-flex items-center justify-center gap-2 font-bold text-[1rem] text-white no-underline transition-[transform,border-color,background] hover:-translate-y-[2px] hover:border-white/80 hover:bg-white/[0.07]"
-                style={{
-                  padding: "16px 36px",
-                  borderRadius: "var(--r-md)",
-                  background: "transparent",
-                  border: "2px solid rgba(255,255,255,0.38)",
-                  fontFamily: "var(--font-plus-jakarta)",
-                }}
+                className="btn-pr btn-pr-outline-white"
+                style={{ fontFamily: "var(--font-plus-jakarta)" }}
               >
                 How to Apply
               </Link>

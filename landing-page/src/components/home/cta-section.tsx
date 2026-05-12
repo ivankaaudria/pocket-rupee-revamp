@@ -5,50 +5,18 @@ const GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=com.pocket.ru
 
 export function CtaSection() {
   return (
-    <section
-      className="py-24 text-center relative overflow-hidden"
-      style={{ background: "linear-gradient(135deg, var(--c-primary) 0%, var(--c-primary-light) 100%)" }}
-    >
+    <section className="py-24 text-center relative overflow-hidden" style={{ background: "linear-gradient(135deg, var(--c-primary) 0%, var(--c-primary-light) 100%)" }}>
       <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at 70% 50%, rgba(26,94,196,0.5), transparent 60%)" }} />
       <div className="max-w-[var(--max-w)] mx-auto px-5 relative z-[1]">
         <Reveal>
           <span className="inline-block text-[0.75rem] font-bold tracking-[1.5px] uppercase text-white/50 mb-4">Get Started</span>
-          <h2
-            className="font-extrabold text-white mb-4"
-            style={{ fontSize: "clamp(1.75rem, 4vw, 2.5rem)", fontFamily: "var(--font-plus-jakarta)" }}
-          >
-            Apply for a Loan Today
-          </h2>
-          <p className="text-white/65 font-semibold max-w-[480px] mx-auto mb-9">
-            Download the PocketRupee app and complete your loan application in minutes from your smartphone.
-          </p>
+          <h2 className="font-extrabold text-white mb-4" style={{ fontSize: "clamp(1.75rem, 4vw, 2.5rem)", fontFamily: "var(--font-plus-jakarta)" }}>Apply for a Loan Today</h2>
+          <p className="text-white/65 font-semibold max-w-[480px] mx-auto mb-9">Download the PocketRupee app and complete your loan application in minutes from your smartphone.</p>
           <div className="flex flex-wrap gap-4 justify-center">
-            <a
-              href={GOOGLE_PLAY}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 text-white font-bold text-[0.9375rem] no-underline transition-[transform,box-shadow] hover:-translate-y-[2px] hover:shadow-[0_8px_32px_rgba(26,94,196,0.5)]"
-              style={{
-                padding: "16px 36px",
-                borderRadius: "var(--r-md)",
-                background: "linear-gradient(135deg, var(--c-secondary) 0%, var(--c-primary) 100%)",
-                boxShadow: "0 4px 20px rgba(26,94,196,0.35)",
-                fontFamily: "var(--font-plus-jakarta)",
-              }}
-            >
+            <a href={GOOGLE_PLAY} target="_blank" rel="noopener noreferrer" className="btn-pr btn-pr-play" style={{ fontFamily: "var(--font-plus-jakarta)" }}>
               <PlayIcon /> Download on Google Play
             </a>
-            <Link
-              href="/products"
-              className="inline-flex items-center gap-2 text-white font-bold text-[0.9375rem] no-underline transition-[transform,border-color,background] hover:-translate-y-[2px] hover:border-white/80 hover:bg-white/[0.07]"
-              style={{
-                padding: "16px 36px",
-                borderRadius: "var(--r-md)",
-                background: "transparent",
-                border: "2px solid rgba(255,255,255,0.38)",
-                fontFamily: "var(--font-plus-jakarta)",
-              }}
-            >
+            <Link href="/products" className="btn-pr btn-pr-outline-white" style={{ fontFamily: "var(--font-plus-jakarta)" }}>
               View Loan Products
             </Link>
           </div>
