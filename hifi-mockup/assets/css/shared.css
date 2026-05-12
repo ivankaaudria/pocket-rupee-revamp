@@ -229,7 +229,7 @@ h1, h2, h3, h4, h5, h6 {
   transition: transform var(--t-fast), box-shadow var(--t-fast);
 }
 .nav-btn-dl:hover { transform: translateY(-1px); box-shadow: var(--shadow-amber); }
-.nav-btn-dl svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.nav-btn-dl svg { width: 15px; height: 15px; fill: currentColor; stroke: none; }
 
 .nav-hamburger {
   display: flex; align-items: center; justify-content: center;
@@ -436,13 +436,12 @@ h1, h2, h3, h4, h5, h6 {
   display: block;
   font-size: 0.875rem; color: rgba(255,255,255,0.65);
   padding: 7px 0;
-  border-bottom: 1px solid rgba(255,255,255,0.05);
   transition: color var(--t-fast), transform var(--t-fast);
 }
 .footer-links a:hover { color: #fff; transform: translateX(3px); }
 .footer-divider {
   margin-top: 48px;
-  border: none; border-top: 1px solid rgba(255,255,255,0.07);
+  border: none;
   padding: 20px 0;
   display: flex; align-items: center; justify-content: space-between;
   flex-wrap: wrap; gap: 8px;
@@ -452,7 +451,6 @@ h1, h2, h3, h4, h5, h6 {
 
 .footer-disclaimer {
   background: rgba(0,0,0,0.22);
-  border-top: 1px solid rgba(255,255,255,0.05);
   padding: 16px 0;
 }
 .footer-disclaimer p {
