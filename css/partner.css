@@ -197,6 +197,7 @@
 /* ── POLICY BADGES ── */
 .dlp-policy-row {
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
     margin-top: 20px;
     padding-top: 18px;
@@ -214,7 +215,8 @@
     border: 1px dashed var(--border);
     border-radius: 6px;
     padding: 6px 12px;
-    cursor: default;
+    cursor: pointer;
+    text-decoration: none;
 }
 
 .dlp-policy-badge svg {
@@ -281,4 +283,39 @@
 .dlp-policy-badge {
   user-select: none;
   -webkit-user-select: none;
+}
+
+.PocketRupee-partner-download {
+  background: #ffffff;
+  padding: 0 0 60px;
+}
+
+.PocketRupee-partner-download-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-top: 1px solid var(--border);
+  padding-top: 32px;
+}
+
+.PocketRupee-partner-download-inner h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0 0 8px;
+}
+
+.PocketRupee-partner-download-inner p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-body);
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .PocketRupee-partner-download-inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }

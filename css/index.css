@@ -261,6 +261,12 @@
   line-height: 1.5;
 }
 
+.PocketRupee-steps-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
 .PocketRupee-reveal {
   opacity: 0;
   transform: translateY(1.5rem);

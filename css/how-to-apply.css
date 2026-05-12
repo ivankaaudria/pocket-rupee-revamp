@@ -25,37 +25,27 @@
   background: var(--PocketRupee-white);
 }
 
+.PocketRupee-apply-steps .PocketRupee-container {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
 .PocketRupee-apply-step {
   display: grid;
   gap: 1.5rem;
-  margin-bottom: 3rem;
   align-items: center;
-}
-
-.PocketRupee-apply-step:last-child {
-  margin-bottom: 0;
 }
 
 @media (min-width: 768px) {
   .PocketRupee-apply-step {
-    grid-template-columns: 1fr 2fr;
-    gap: 2rem;
+    grid-template-columns: minmax(8rem, 10rem) minmax(0, 1fr);
+    gap: 3rem;
+    width: min(100%, 48rem);
   }
 
   .PocketRupee-apply-step-alt {
-    direction: rtl;
-  }
-
-  .PocketRupee-apply-step-alt > * {
-    direction: ltr;
-  }
-
-  .PocketRupee-apply-step-alt .PocketRupee-apply-step-visual {
-    grid-column: 2;
-  }
-
-  .PocketRupee-apply-step-alt .PocketRupee-apply-step-content {
-    grid-column: 1;
+    margin-left: auto;
   }
 }
 
@@ -97,4 +87,8 @@
   line-height: 1.65;
   color: var(--PocketRupee-text-muted);
   margin: 0;
+}
+
+.PocketRupee-apply-download-btn {
+  margin-top: 1rem;
 }
