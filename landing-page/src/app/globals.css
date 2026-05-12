@@ -128,3 +128,46 @@
     @apply font-sans;
   }
 }
+/* ── PocketRupee Design Tokens ── */
+:root {
+  --c-primary:       #0C1F3F;
+  --c-primary-light: #163561;
+  --c-secondary:     #1A5EC4;
+  --c-secondary-l:   #4B8ED8;
+  --c-accent:        #F59E0B;
+  --c-accent-h:      #D97706;
+  --c-accent-bg:     rgba(245,158,11,0.10);
+  --c-accent-bdr:    rgba(245,158,11,0.28);
+  --c-bg:            #FAFAFA;
+  --c-bg-alt:        #F5F3FF;
+  --c-bg-white:      #FFFFFF;
+  --c-bg-dark:       #060F1E;
+  --c-text:          #0C1F3F;
+  --c-text-muted:    #6B7280;
+  --c-border:        rgba(12,31,63,0.08);
+  --shadow-card:     0 2px 20px rgba(12,31,63,0.07);
+  --shadow-hover:    0 16px 48px rgba(12,31,63,0.14), 0 0 0 1px rgba(245,158,11,0.08);
+  --shadow-amber:    0 8px 32px rgba(245,158,11,0.28);
+  --r-sm:   8px;
+  --r-md:   12px;
+  --r-lg:   16px;
+  --r-xl:   24px;
+  --r-full: 9999px;
+  --nav-h:  72px;
+  --max-w:  1200px;
+  --t-fast: 150ms ease;
+  --t-base: 250ms ease;
+  --t-slow: 450ms ease;
+}
+
+/* ── Reveal animation ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: 0.08s; }
+.reveal-d2 { transition-delay: 0.16s; }
+.reveal-d3 { transition-delay: 0.24s; }
+.reveal-d4 { transition-delay: 0.32s; }
