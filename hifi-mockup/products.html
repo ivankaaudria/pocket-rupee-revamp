@@ -108,113 +108,229 @@
       }
 
       /* ── Repayment Calculator ── */
-      .repayment { padding: 96px 0; background: var(--c-bg-white); }
+      .repayment {
+        padding: 96px 0;
+        background: var(--c-bg-white);
+      }
       .repayment-inner {
-        display: grid; gap: 56px; align-items: center; margin-top: 48px;
+        display: grid;
+        gap: 56px;
+        align-items: center;
+        margin-top: 48px;
       }
       @media (min-width: 900px) {
-        .repayment-inner { grid-template-columns: 1fr 1fr; }
+        .repayment-inner {
+          grid-template-columns: 1fr 1fr;
+        }
       }
 
       /* Tenure tabs */
-      .tenure-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
-      .tenure-tab {
-        padding: 7px 18px; border-radius: 100px;
-        font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.02em;
-        border: 2px solid var(--c-border); background: transparent;
-        color: var(--c-muted); cursor: pointer;
-        transition: all 0.2s ease;
-        font-family: 'Plus Jakarta Sans', sans-serif;
+      .tenure-tabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
       }
-      .tenure-tab:hover { border-color: var(--c-secondary); color: var(--c-secondary); }
+      .tenure-tab {
+        padding: 7px 18px;
+        border-radius: 100px;
+        font-size: 0.8125rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        border: 2px solid var(--c-border);
+        background: transparent;
+        color: var(--c-muted);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+      .tenure-tab:hover {
+        border-color: var(--c-secondary);
+        color: var(--c-secondary);
+      }
       .tenure-tab.active {
-        border-color: var(--c-secondary); background: var(--c-secondary); color: #fff;
+        border-color: var(--c-secondary);
+        background: var(--c-secondary);
+        color: #fff;
       }
 
       /* Loan card */
       .loan-card {
-        border-radius: 20px; overflow: hidden;
-        box-shadow: 0 28px 80px rgba(12,31,63,0.18);
-        border: 1px solid rgba(12,31,63,0.08);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 28px 80px rgba(12, 31, 63, 0.18);
+        border: 1px solid rgba(12, 31, 63, 0.08);
       }
-      .loan-card-accent { height: 4px; background: linear-gradient(90deg, var(--c-secondary), var(--c-accent)); }
+      .loan-card-accent {
+        height: 4px;
+        background: linear-gradient(90deg, var(--c-secondary), var(--c-accent));
+      }
       .loan-card-header {
         background: linear-gradient(135deg, var(--c-primary) 0%, #163561 100%);
         padding: 8px 0;
       }
       .loan-header-row {
-        display: flex; justify-content: space-between; align-items: center;
-        padding: 12px 28px; border-bottom: 1px solid rgba(255,255,255,0.08);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 28px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       }
-      .loan-header-row:last-child { border-bottom: none; }
-      .loan-header-row span { font-size: 0.8rem; color: rgba(255,255,255,0.55); letter-spacing: 0.02em; }
-      .loan-header-row strong { font-size: 1rem; color: #fff; font-weight: 700; }
+      .loan-header-row:last-child {
+        border-bottom: none;
+      }
+      .loan-header-row span {
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.55);
+        letter-spacing: 0.02em;
+      }
+      .loan-header-row strong {
+        font-size: 1rem;
+        color: #fff;
+        font-weight: 700;
+      }
 
       /* Breakdown rows */
-      .loan-card-body { background: #fff; }
-      .loan-row {
-        display: flex; justify-content: space-between; align-items: center;
-        padding: 14px 28px; border-bottom: 1px solid #f0f4f8; gap: 16px;
+      .loan-card-body {
+        background: #fff;
       }
-      .loan-row:last-child { border-bottom: none; }
-      .loan-row .row-label { font-size: 0.875rem; color: var(--c-muted); }
-      .loan-row .row-val { font-size: 0.875rem; font-weight: 600; color: var(--c-text); white-space: nowrap; }
+      .loan-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 28px;
+        border-bottom: 1px solid #f0f4f8;
+        gap: 16px;
+      }
+      .loan-row:last-child {
+        border-bottom: none;
+      }
+      .loan-row .row-label {
+        font-size: 0.875rem;
+        color: var(--c-muted);
+      }
+      .loan-row .row-val {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--c-text);
+        white-space: nowrap;
+      }
 
       /* Disbursal row */
       .loan-row.disbursal {
-        background: rgba(245,158,11,0.06); border-top: 1px solid rgba(245,158,11,0.18); border-bottom: none;
+        background: rgba(245, 158, 11, 0.06);
+        border-top: 1px solid rgba(245, 158, 11, 0.18);
+        border-bottom: none;
       }
-      .loan-row.disbursal .row-label { color: var(--c-accent-h); font-weight: 600; }
-      .loan-row.disbursal .row-val { color: var(--c-accent-h); font-size: 0.9375rem; font-weight: 700; }
+      .loan-row.disbursal .row-label {
+        color: var(--c-accent-h);
+        font-weight: 600;
+      }
+      .loan-row.disbursal .row-val {
+        color: var(--c-accent-h);
+        font-size: 0.9375rem;
+        font-weight: 700;
+      }
 
       /* Total row */
       .loan-card-total {
-        display: flex; justify-content: space-between; align-items: center;
-        padding: 22px 28px; background: var(--c-primary); gap: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 22px 28px;
+        background: var(--c-primary);
+        gap: 12px;
       }
       .total-label {
-        font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
-        color: rgba(255,255,255,0.5); font-weight: 700;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: rgba(255, 255, 255, 0.5);
+        font-weight: 700;
       }
       .total-amount {
-        font-size: 1.875rem; font-weight: 800;
+        font-size: 1.875rem;
+        font-weight: 800;
         background: linear-gradient(135deg, var(--c-accent), #fcd34d);
-        -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-        font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.02em;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        letter-spacing: -0.02em;
       }
 
       /* Number fade animation */
-      .loan-num { transition: opacity 0.2s ease; }
-      .loan-num.fade-out { opacity: 0; }
+      .loan-num {
+        transition: opacity 0.2s ease;
+      }
+      .loan-num.fade-out {
+        opacity: 0;
+      }
 
       /* Illustration side */
       .repayment-visual {
-        display: flex; justify-content: center; align-items: center;
+        display: flex;
+        justify-content: center;
+        align-items: center;
         position: relative;
       }
       .repayment-visual-glow {
-        position: absolute; width: 400px; height: 400px;
-        background: radial-gradient(circle, rgba(26,94,196,0.15) 0%, transparent 70%);
-        filter: blur(32px); border-radius: 50%;
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        background: radial-gradient(
+          circle,
+          rgba(26, 94, 196, 0.15) 0%,
+          transparent 70%
+        );
+        filter: blur(32px);
+        border-radius: 50%;
       }
       .repayment-visual-glow-2 {
-        position: absolute; width: 260px; height: 260px; bottom: -40px; right: 10%;
-        background: radial-gradient(circle, rgba(245,158,11,0.12) 0%, transparent 70%);
-        filter: blur(24px); border-radius: 50%;
+        position: absolute;
+        width: 260px;
+        height: 260px;
+        bottom: -40px;
+        right: 10%;
+        background: radial-gradient(
+          circle,
+          rgba(245, 158, 11, 0.12) 0%,
+          transparent 70%
+        );
+        filter: blur(24px);
+        border-radius: 50%;
       }
       .repayment-visual img {
-        width: 100%; max-width: 520px; position: relative; z-index: 1;
-        filter: drop-shadow(0 32px 48px rgba(12,31,63,0.14));
+        width: 100%;
+        max-width: 520px;
+        position: relative;
+        z-index: 1;
+        filter: drop-shadow(0 32px 48px rgba(12, 31, 63, 0.14));
         animation: illus-float 7s ease-in-out infinite;
       }
       @keyframes illus-float {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-14px); }
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-14px);
+        }
       }
 
       /* Notes */
-      .repayment-notes { margin-top: 36px; display: flex; flex-direction: column; gap: 6px; }
-      .repayment-notes p { font-size: 0.8rem; color: var(--c-text-muted); line-height: 1.65; margin: 0; }
+      .repayment-notes {
+        margin-top: 36px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .repayment-notes p {
+        font-size: 0.8rem;
+        color: var(--c-text-muted);
+        line-height: 1.65;
+        margin: 0;
+      }
 
       /* Eligibility / Documents */
       .eligibility {
@@ -289,33 +405,19 @@
       }
 
       .btn-play {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        background: #000;
-        color: #fff;
-        font-family: "Plus Jakarta Sans", sans-serif;
-        font-weight: 700;
-        font-size: 0.9375rem;
-        padding: 14px 28px;
-        border-radius: var(--r-md);
-        border: none;
-        cursor: pointer;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-        transition:
-          transform var(--t-fast),
-          box-shadow var(--t-fast);
-        text-decoration: none;
-      }
-      .btn-play:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
-      }
-      .btn-play svg {
-        width: 22px;
-        height: 22px;
-        flex-shrink: 0;
-      }
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, var(--c-secondary) 0%, var(--c-primary) 100%);
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700; font-size: 0.9375rem;
+      padding: 14px 28px; border-radius: var(--r-md);
+      border: none; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(26,94,196,0.35);
+      transition: transform var(--t-fast), box-shadow var(--t-fast);
+      text-decoration: none;
+    }
+    .btn-play:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(26,94,196,0.5); }
+    .btn-play svg { width: 22px; height: 22px; flex-shrink: 0; fill: currentColor; stroke: none; }
     </style>
   </head>
   <body>
@@ -398,8 +500,8 @@
             </div>
             <h1>Loan Products</h1>
             <p>
-              Clear rates, no hidden fees, no surprises. Everything you need to
-              know about your loan — upfront.
+              Clear rates, no hidden fees, and no surprises. Everything you need
+              to know about your loan is provided upfront.
             </p>
           </div>
         </div>
@@ -412,7 +514,7 @@
             <div class="product-card-premium">
               <h2>Personal Loan</h2>
               <p class="sub">
-                Fast disbursal • 100% online • RBI-registered NBFC lender
+                Fast disbursal • 100% online • RBI registered NBFC lender
               </p>
               <div class="product-stats">
                 <div class="product-stat">
@@ -448,22 +550,42 @@
           <div class="reveal">
             <span class="section-label">Sample Repayment</span>
             <h2 class="section-title">Illustrative Repayment Schedule</h2>
-            <p class="section-subtitle">Select a loan tenure to see a sample breakdown. Actual charges vary per your loan agreement.</p>
+            <p class="section-subtitle">
+              Select a loan tenure to see a sample breakdown. Actual charges
+              vary per your loan agreement.
+            </p>
           </div>
 
           <div class="repayment-inner reveal reveal-d2">
-
             <!-- LEFT: tenure tabs + breakdown card -->
             <div>
               <!-- Tenure selector -->
-              <div class="tenure-tabs" role="group" aria-label="Select loan tenure">
-                <button class="tenure-tab active" onclick="switchTenure(0)">15 days</button>
-                <button class="tenure-tab" onclick="switchTenure(1)">30 days</button>
-                <button class="tenure-tab" onclick="switchTenure(2)">60 days</button>
-                <button class="tenure-tab" onclick="switchTenure(3)">90 days</button>
-                <button class="tenure-tab" onclick="switchTenure(4)">120 days</button>
-                <button class="tenure-tab" onclick="switchTenure(5)">150 days</button>
-                <button class="tenure-tab" onclick="switchTenure(6)">180 days</button>
+              <div
+                class="tenure-tabs"
+                role="group"
+                aria-label="Select loan tenure"
+              >
+                <button class="tenure-tab active" onclick="switchTenure(0)">
+                  15 days
+                </button>
+                <button class="tenure-tab" onclick="switchTenure(1)">
+                  30 days
+                </button>
+                <button class="tenure-tab" onclick="switchTenure(2)">
+                  60 days
+                </button>
+                <button class="tenure-tab" onclick="switchTenure(3)">
+                  90 days
+                </button>
+                <button class="tenure-tab" onclick="switchTenure(4)">
+                  120 days
+                </button>
+                <button class="tenure-tab" onclick="switchTenure(5)">
+                  150 days
+                </button>
+                <button class="tenure-tab" onclick="switchTenure(6)">
+                  180 days
+                </button>
               </div>
 
               <!-- Breakdown card -->
@@ -506,14 +628,18 @@
                   </div>
                   <div class="loan-row disbursal">
                     <span class="row-label">Disbursal Amount*</span>
-                    <span class="row-val loan-num" id="lc-disbursal">₹4,587</span>
+                    <span class="row-val loan-num" id="lc-disbursal"
+                      >₹4,587</span
+                    >
                   </div>
                 </div>
 
                 <!-- Total -->
                 <div class="loan-card-total">
                   <span class="total-label">Total Amount Due</span>
-                  <span class="total-amount loan-num" id="lc-total">₹5,072</span>
+                  <span class="total-amount loan-num" id="lc-total"
+                    >₹5,072</span
+                  >
                 </div>
               </div>
             </div>
@@ -522,15 +648,30 @@
             <div class="repayment-visual">
               <div class="repayment-visual-glow"></div>
               <div class="repayment-visual-glow-2"></div>
-              <img src="assets/img/illustration.png" alt="Loan repayment illustration">
+              <img
+                src="assets/img/illustration.png"
+                alt="Loan repayment illustration"
+              />
             </div>
           </div>
 
           <!-- Notes outside scroll -->
           <div class="repayment-notes">
-            <p>* Disbursal amount is the net amount received after upfront fee deductions.</p>
+            <p>
+              * Disbursal amount is the net amount received after upfront fee
+              deductions.
+            </p>
             <p><strong>Important Disclosures</strong></p>
-            <p>PocketRupee is a Lending Service Provider (LSP) we facilitate loans, we do not lend directly. All credit is extended by RBI-registered NBFC partners. Loan amount, interest rate, tenure, and credit limit are determined by the lending partner following eligibility and KYC verification. Late or missed payments may result in penalties as defined in your loan agreement. All approvals are subject to the lending partner's credit assessment and policies.</p>
+            <p>
+              PocketRupee is a Lending Service Provider (LSP) we facilitate
+              loans, we do not lend directly. All credit is extended by RBI
+              registered NBFC partners. Loan amount, interest rate, tenure, and
+              credit limit are determined by the lending partner following
+              eligibility and KYC verification. Late or missed payments may
+              result in penalties as defined in your loan agreement. All
+              approvals are subject to the lending partner's credit assessment
+              and policies.
+            </p>
           </div>
         </div>
       </section>
@@ -709,7 +850,7 @@
         <div class="footer-disclaimer">
           <p>
             <strong>Important Disclaimer:</strong> Kanak Loans owned by B R
-            Silver. All loans are provided by our partnered RBI-registered
+            Silver. All loans are provided by our partnered RBI registered
             NBFCs. Loan approval is subject to NBFC's credit policy and
             eligibility criteria.
           </p>
@@ -743,36 +884,123 @@
     </div>
 
     <script src="assets/js/shared.js"></script>
-<script>
-(function () {
-  var data = [
-    { loan:'₹5,000',     tenure:'15 days',  pf:'₹250',    df:'₹100', gst:'₹63',  interest:'₹72',     disbursal:'₹4,587',  total:'₹5,072'    },
-    { loan:'₹10,000',    tenure:'30 days',  pf:'₹500',    df:'₹100', gst:'₹108', interest:'₹288',    disbursal:'₹9,292',  total:'₹10,288'   },
-    { loan:'₹25,000',    tenure:'60 days',  pf:'₹1,250',  df:'₹100', gst:'₹243', interest:'₹1,438',  disbursal:'₹23,407', total:'₹26,438'   },
-    { loan:'₹50,000',    tenure:'90 days',  pf:'₹2,500',  df:'₹100', gst:'₹468', interest:'₹4,315',  disbursal:'₹46,932', total:'₹54,315'   },
-    { loan:'₹1,00,000',  tenure:'120 days', pf:'₹5,000',  df:'₹100', gst:'₹918', interest:'₹11,507', disbursal:'₹93,982',  total:'₹1,11,507' },
-    { loan:'₹1,00,000',  tenure:'150 days', pf:'₹5,000',  df:'₹100', gst:'₹918', interest:'₹14,384', disbursal:'₹93,982',  total:'₹1,14,384' },
-    { loan:'₹1,20,000',  tenure:'180 days', pf:'₹6,000',  df:'₹100', gst:'₹1,098', interest:'₹20,712', disbursal:'₹1,12,802', total:'₹1,40,712' },
-  ];
+    <script>
+      (function () {
+        var data = [
+          {
+            loan: "₹5,000",
+            tenure: "15 days",
+            pf: "₹250",
+            df: "₹100",
+            gst: "₹63",
+            interest: "₹72",
+            disbursal: "₹4,587",
+            total: "₹5,072",
+          },
+          {
+            loan: "₹10,000",
+            tenure: "30 days",
+            pf: "₹500",
+            df: "₹100",
+            gst: "₹108",
+            interest: "₹288",
+            disbursal: "₹9,292",
+            total: "₹10,288",
+          },
+          {
+            loan: "₹25,000",
+            tenure: "60 days",
+            pf: "₹1,250",
+            df: "₹100",
+            gst: "₹243",
+            interest: "₹1,438",
+            disbursal: "₹23,407",
+            total: "₹26,438",
+          },
+          {
+            loan: "₹50,000",
+            tenure: "90 days",
+            pf: "₹2,500",
+            df: "₹100",
+            gst: "₹468",
+            interest: "₹4,315",
+            disbursal: "₹46,932",
+            total: "₹54,315",
+          },
+          {
+            loan: "₹1,00,000",
+            tenure: "120 days",
+            pf: "₹5,000",
+            df: "₹100",
+            gst: "₹918",
+            interest: "₹11,507",
+            disbursal: "₹93,982",
+            total: "₹1,11,507",
+          },
+          {
+            loan: "₹1,00,000",
+            tenure: "150 days",
+            pf: "₹5,000",
+            df: "₹100",
+            gst: "₹918",
+            interest: "₹14,384",
+            disbursal: "₹93,982",
+            total: "₹1,14,384",
+          },
+          {
+            loan: "₹1,20,000",
+            tenure: "180 days",
+            pf: "₹6,000",
+            df: "₹100",
+            gst: "₹1,098",
+            interest: "₹20,712",
+            disbursal: "₹1,12,802",
+            total: "₹1,40,712",
+          },
+        ];
 
-  var ids = ['lc-loan','lc-tenure','lc-pf','lc-df','lc-gst','lc-interest','lc-disbursal','lc-total'];
-  var keys = ['loan','tenure','pf','df','gst','interest','disbursal','total'];
-  var tabs = document.querySelectorAll('.tenure-tab');
-  var nums = document.querySelectorAll('.loan-num');
+        var ids = [
+          "lc-loan",
+          "lc-tenure",
+          "lc-pf",
+          "lc-df",
+          "lc-gst",
+          "lc-interest",
+          "lc-disbursal",
+          "lc-total",
+        ];
+        var keys = [
+          "loan",
+          "tenure",
+          "pf",
+          "df",
+          "gst",
+          "interest",
+          "disbursal",
+          "total",
+        ];
+        var tabs = document.querySelectorAll(".tenure-tab");
+        var nums = document.querySelectorAll(".loan-num");
 
-  window.switchTenure = function (idx) {
-    nums.forEach(function (n) { n.classList.add('fade-out'); });
-    setTimeout(function () {
-      var d = data[idx];
-      keys.forEach(function (k, i) {
-        var el = document.getElementById(ids[i]);
-        if (el) el.textContent = d[k];
-      });
-      nums.forEach(function (n) { n.classList.remove('fade-out'); });
-    }, 200);
-    tabs.forEach(function (t, i) { t.classList.toggle('active', i === idx); });
-  };
-})();
-</script>
+        window.switchTenure = function (idx) {
+          nums.forEach(function (n) {
+            n.classList.add("fade-out");
+          });
+          setTimeout(function () {
+            var d = data[idx];
+            keys.forEach(function (k, i) {
+              var el = document.getElementById(ids[i]);
+              if (el) el.textContent = d[k];
+            });
+            nums.forEach(function (n) {
+              n.classList.remove("fade-out");
+            });
+          }, 200);
+          tabs.forEach(function (t, i) {
+            t.classList.toggle("active", i === idx);
+          });
+        };
+      })();
+    </script>
   </body>
 </html>

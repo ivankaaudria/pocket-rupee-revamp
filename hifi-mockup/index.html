@@ -220,17 +220,18 @@
     /* GP button for play store */
     .btn-play {
       display: inline-flex; align-items: center; gap: 10px;
-      background: #000; color: #fff;
+      background: linear-gradient(135deg, var(--c-secondary) 0%, var(--c-primary) 100%);
+      color: #fff;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 700; font-size: 0.9375rem;
       padding: 14px 28px; border-radius: var(--r-md);
       border: none; cursor: pointer;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      box-shadow: 0 4px 20px rgba(26,94,196,0.35);
       transition: transform var(--t-fast), box-shadow var(--t-fast);
       text-decoration: none;
     }
-    .btn-play:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.35); }
-    .btn-play svg { width: 22px; height: 22px; flex-shrink: 0; }
+    .btn-play:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(26,94,196,0.5); }
+    .btn-play svg { width: 22px; height: 22px; flex-shrink: 0; fill: currentColor; stroke: none; }
 
     /* ── App Screenshots section ── */
     .app-screenshots { padding: 100px 0 80px; background: var(--c-bg-white); overflow: hidden; }
@@ -339,14 +340,14 @@
           <div class="hero-content">
             <div class="hero-badge">
               <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-              RBI-Registered NBFC Partner
+              RBI Registered NBFC Partner
             </div>
             <h1 class="hero-title">
               PocketRupee –<br>
               <span class="hl">Fast Loan</span>
             </h1>
             <p class="hero-subtitle">A safe and reliable online personal loan platform with a simple process and quick disbursement.</p>
-            <p class="hero-disclaimer">PocketRupee is a Lending Service Provider (LSP), not a lender. All loans are sanctioned and disbursed solely by our RBI-registered NBFC partner. PocketRupee is not regulated by RBI as a lending institution.</p>
+            <p class="hero-disclaimer">PocketRupee is a Lending Service Provider (LSP), not a lender. All loans are sanctioned and disbursed solely by our RBI registered NBFC partner. PocketRupee is not regulated by RBI as a lending institution.</p>
             <div class="hero-cta">
               <a href="products.html" class="btn btn-amber btn-lg">View Loan Products</a>
               <a href="how-to-apply.html" class="btn btn-white-outline btn-lg">How to Apply</a>
@@ -388,7 +389,7 @@
         <div class="why-head reveal">
           <span class="section-label">Why PocketRupee</span>
           <h2 class="section-title">Why Choose PocketRupee?</h2>
-          <span class="section-subtitle">Transparent, fast, and secure personal loans from an RBI-registered NBFC.</p>
+          <span class="section-subtitle">Transparent, fast, and secure personal loans from an RBI registered NBFC.</p>
         </div>
         <div class="grid-4">
           <div class="card reveal reveal-d1">
@@ -396,14 +397,14 @@
               <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
             </div>
             <h3>Compliance &amp; Transparency</h3>
-            <p>Provided by Allen's Housing &amp; Finance Limited, an NBFC registered with RBI. Registration No. B.05.06399.</p>
+            <p>Provided by Allen's Housing &amp; Finance Limited, an NBFC registered with RBI  Registration No. B.05.06399.</p>
           </div>
           <div class="card reveal reveal-d2">
             <div class="card-icon">
               <svg viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
             </div>
             <h3>Convenient &amp; Efficient</h3>
-            <p>A fully online process that saves time and effort. No paperwork required — apply from your phone.</p>
+            <p>A fully online process that saves time and effort. No paperwork required, apply from your phone.</p>
           </div>
           <div class="card reveal reveal-d3">
             <div class="card-icon">
@@ -430,7 +431,7 @@
           <div class="reveal">
             <span class="section-label">Loan Products</span>
             <h2 class="section-title">Simple, Transparent Loan Terms</h2>
-            <p class="section-subtitle" style="margin-bottom:32px;">No hidden charges — what you see is what you get.</p>
+            <p class="section-subtitle" style="margin-bottom:32px;">No hidden charges, what you see is what you get.</p>
             <ul class="product-list">
               <li>
                 <div class="icon-wrap">
@@ -517,7 +518,7 @@
     </section>
 
     <!-- ── APP SCREENSHOTS ── -->
-    <section class="app-screenshots">
+    <!-- <section class="app-screenshots">
       <div class="container">
         <div class="app-screenshots-head">
           <span class="section-label">In-App Experience</span>
@@ -549,7 +550,7 @@
           </div>
         </div>
       </div>
-    </section>
+    </section> -->
 
     <!-- ── FOOTER ── -->
     <footer class="footer">
@@ -583,7 +584,7 @@
         </div>
       </div>
       <div class="footer-disclaimer">
-        <p><strong>Important Disclaimer:</strong> Kanak Loans owned by B R Silver. All loans are provided by our partnered RBI-registered NBFCs. Loan approval is subject to NBFC's credit policy and eligibility criteria.</p>
+        <p><strong>Important Disclaimer:</strong> Kanak Loans owned by B R Silver. All loans are provided by our partnered RBI registered NBFCs. Loan approval is subject to NBFC's credit policy and eligibility criteria.</p>
       </div>
     </footer>
   </main>
