@@ -93,7 +93,7 @@ export function Navbar() {
 
           {/* Desktop links */}
           <div
-            style={{ display: "flex", alignItems: "center", gap: "4px" }}
+            style={{ alignItems: "center", gap: "4px" }}
             className="hidden md:flex"
           >
             {NAV_LINKS.map(({ href, label }) => {
@@ -159,7 +159,6 @@ export function Navbar() {
               padding: "8px",
               cursor: "pointer",
               color: "#fff",
-              display: "flex",
               alignItems: "center",
               justifyContent: "center",
             }}
