@@ -35,7 +35,7 @@ export default function AboutPage() {
           </Reveal>
           <StaggerGrid cardClass="company-detail-card" className="grid grid-cols-1 gap-4 mt-10 sm:grid-cols-2">
             {companyDetails.map((item) => (
-              <div key={item.label} className="company-detail-card bg-white rounded-[var(--r-md)] p-7 border border-[var(--c-border)] shadow-[var(--shadow-card)] border-l-[3px] border-l-pr-secondary">
+              <div key={item.label} className="company-detail-card bg-white rounded-[var(--r-md)] p-7 border border-[var(--c-border)] shadow-[var(--shadow-card)] border-l-[3px] border-l-pr-secondary opacity-0 [transform:translateY(32px)_scale(0.96)] [transition:opacity_0.65s_cubic-bezier(0.22,1,0.36,1),transform_0.65s_cubic-bezier(0.22,1,0.36,1)] [&.card-in]:opacity-100 [&.card-in]:[transform:translateY(0)_scale(1)]">
                 <div className="text-[0.75rem] font-bold tracking-[1.5px] uppercase text-pr-muted mb-2">{item.label}</div>
                 <div className="font-bold text-pr-text leading-[1.5]">{item.value}</div>
               </div>
@@ -52,7 +52,7 @@ export default function AboutPage() {
           </Reveal>
           <StaggerGrid cardClass="mvv-card" className="grid grid-cols-1 gap-6 mt-14 md:grid-cols-2 lg:grid-cols-3">
             {mvv.map((item) => (
-              <div key={item.num} className="mvv-card bg-white rounded-[var(--r-md)] p-8 shadow-[var(--shadow-card)] border border-[var(--c-border)]">
+              <div key={item.num} className="mvv-card bg-white rounded-[var(--r-md)] p-8 shadow-[var(--shadow-card)] border border-[var(--c-border)] opacity-0 [transform:translateY(36px)_scale(0.95)] [transition:opacity_0.7s_cubic-bezier(0.22,1,0.36,1),transform_0.7s_cubic-bezier(0.22,1,0.36,1),box-shadow_0.25s_ease] [&.card-in]:opacity-100 [&.card-in]:[transform:translateY(0)_scale(1)] [&.card-in:hover]:[transform:translateY(-5px)] [&.card-in:hover]:[box-shadow:var(--shadow-hover)]">
                 <div className="text-5xl font-extrabold leading-none bg-gradient-to-br from-pr-accent to-[#FCD34D] bg-clip-text text-transparent mb-4">{item.num}</div>
                 <h3 className="font-extrabold text-[1.125rem] text-pr-text mb-3">{item.title}</h3>
                 <p className="text-[0.9rem] text-pr-muted leading-[1.72]">{item.desc}</p>
