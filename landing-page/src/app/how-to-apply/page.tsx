@@ -3,10 +3,11 @@ import { PageHero, SectionHeader, Reveal } from "@/components/shared";
 import { FaqAccordion } from "@/components/how-to-apply/faq-accordion";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
+import { PlayIcon } from "@/components/icons";
+import { GOOGLE_PLAY } from "@/lib/constants";
 
 export const metadata = { title: "How to Apply | PocketRupee – Fast Loan" };
 
-const GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=com.pocket.rupee.deal";
 
 const steps = [
   { num: "1", title: "Download the App", desc: "Install the PocketRupee app from Google Play Store on your Android device. The app is free to download and requires Android 6.0 or higher.", img: "/assets/img/step-download.png", badge: "Step 01 — Download", tips: ["Search \"PocketRupee\" on Google Play Store", "Compatible with Android 6.0+", "App size is lightweight — under 20MB"] },
@@ -151,10 +152,3 @@ export default function HowToApplyPage() {
   );
 }
 
-function PlayIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" className="w-[22px] h-[22px] shrink-0">
-      <path d="M3.18 23.76c.32.18.67.24 1.03.18l12.37-7.14-2.72-2.72-10.68 9.68zM2.12 3.46C2.05 3.6 2 3.78 2 4v16c0 .22.05.4.12.56l.06.06L10.6 12 2.18 3.4l-.06.06zM20.72 10.2l-2.2-1.27-3.08 3.08 3.08 3.08 2.22-1.28C21.54 13.33 22 12.73 22 12s-.46-1.33-1.28-1.8zM4.21.06c-.36-.06-.71 0-1.03.18l10.68 9.7 2.72-2.72L4.21.06z"/>
-    </svg>
-  );
-}
