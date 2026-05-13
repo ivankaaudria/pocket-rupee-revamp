@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import { Navbar, Footer, CookieBanner, BackToTop } from "@/components/shared";
+import { Navbar, Footer, CookieBanner, BackToTop, RippleEffect } from "@/components/shared";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
@@ -31,14 +31,14 @@ export default function RootLayout({
       className={`${plusJakarta.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body
-        className="min-h-full flex flex-col"
-        style={{ fontFamily: "var(--font-plus-jakarta, system-ui, sans-serif)" }}
+        className="min-h-full flex flex-col [font-family:var(--font-plus-jakarta,system-ui,sans-serif)]"
       >
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
         <CookieBanner />
         <BackToTop />
+        <RippleEffect />
       </body>
     </html>
   );

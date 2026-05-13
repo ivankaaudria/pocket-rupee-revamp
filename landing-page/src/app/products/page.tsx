@@ -1,7 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { PageHero, SectionHeader, Reveal } from "@/components/shared";
 import { RepaymentCalculator } from "@/components/products/repayment-calculator";
+import { cn } from "@/lib/utils";
+import { buttonVariants } from "@/components/ui/button";
 
 export const metadata = { title: "Loan Products | PocketRupee – Fast Loan" };
 
@@ -24,8 +25,8 @@ const feeRows = [
 export default function ProductsPage() {
   return (
     <>
-      <PageHero badge="Loan Products" title="Our Loan Products"
-        subtitle="Transparent, short-term personal loans with no hidden charges — from ₹3,000 to ₹1,20,000."
+      <PageHero badge="Loan Products" title="Loan Products"
+        subtitle="Clear rates, no hidden fees, and no surprises. Everything you need to know about your loan is provided upfront."
         currentPage="Products" />
 
       {/* PRODUCT HIGHLIGHT */}
@@ -33,18 +34,18 @@ export default function ProductsPage() {
         <div className="max-w-[var(--max-w)] mx-auto px-5">
           <Reveal>
             <div className="rounded-[var(--r-xl)] p-12 relative overflow-hidden shadow-[0_32px_80px_rgba(12,31,63,0.28)] bg-gradient-to-br from-pr-primary to-pr-primary-light">
-              <div className="absolute rounded-full pointer-events-none" style={{ top: -80, right: -80, width: 320, height: 320, background: "radial-gradient(circle, rgba(26,94,196,0.5), transparent 70%)" }} />
-              <div className="absolute rounded-full pointer-events-none" style={{ bottom: -40, left: "20%", width: 200, height: 200, background: "radial-gradient(circle, rgba(245,158,11,0.2), transparent 70%)" }} />
+              <div className="absolute rounded-full pointer-events-none -top-[80px] -right-[80px] w-[320px] h-[320px] bg-[radial-gradient(circle,rgba(26,94,196,0.5),transparent_70%)]" />
+              <div className="absolute rounded-full pointer-events-none -bottom-[40px] left-[20%] w-[200px] h-[200px] bg-[radial-gradient(circle,rgba(245,158,11,0.2),transparent_70%)]" />
 
-              <h2 className="text-white font-extrabold mb-2 relative z-[1]" style={{ fontSize: "clamp(1.5rem, 4vw, 2.25rem)" }}>Personal Loan — PocketRupee</h2>
+              <h2 className="text-white font-extrabold mb-2 relative z-[1] text-[clamp(1.5rem,4vw,2.25rem)]">Personal Loan — PocketRupee</h2>
               <p className="text-white/55 text-[0.9375rem] mb-10 relative z-[1]">Powered by Allen&apos;s Housing &amp; Finance Limited, RBI Registered NBFC</p>
 
-              <div className="grid gap-4 relative z-[1]" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))" }}>
+              <div className="grid gap-4 relative z-[1] grid-cols-[repeat(auto-fit,minmax(180px,1fr))]">
                 {stats.map((stat) => (
                   <div key={stat.label} className="rounded-[var(--r-md)] p-5 bg-white/10 border border-white/15">
                     <div className="text-[0.75rem] font-bold uppercase tracking-[1px] text-white/50 mb-2">{stat.label}</div>
                     <div className="font-extrabold text-white text-[1.375rem]">{stat.value}</div>
-                    <div className="text-pr-accent text-[0.8125rem] font-semibold mt-0.5">{stat.accent}</div>
+                    <div className="text-pr-accent text-[0.8125rem] mt-0.5">{stat.accent}</div>
                   </div>
                 ))}
               </div>
@@ -68,7 +69,7 @@ export default function ProductsPage() {
                 ].map((item) => (
                   <div key={item.title} className="flex items-start gap-4">
                     <div className="w-10 h-10 shrink-0 rounded-lg flex items-center justify-center bg-gradient-to-br from-pr-primary to-pr-secondary">
-                      <svg viewBox="0 0 24 24" className="w-[18px] h-[18px] stroke-white" style={{ fill: "none", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" }}>{item.icon}</svg>
+                      <svg viewBox="0 0 24 24" className="w-[18px] h-[18px] stroke-white" fill="none" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">{item.icon}</svg>
                     </div>
                     <div>
                       <h4 className="font-bold text-[0.9375rem] text-pr-text mb-1">{item.title}</h4>
@@ -93,7 +94,7 @@ export default function ProductsPage() {
               <SectionHeader label="Eligibility" title="Who Can Apply?" centered />
             </div>
           </Reveal>
-          <div className="grid gap-5" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))" }}>
+          <div className="grid gap-5 grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
             {[
               { icon: <><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></>, title: "Indian Resident", desc: "Must be an Indian citizen residing in India." },
               { icon: <><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></>, title: "PAN & Aadhaar", desc: "Valid PAN card and Aadhaar linked to mobile number." },
@@ -103,7 +104,7 @@ export default function ProductsPage() {
               <Reveal key={item.title} delay={((i % 4) + 1) as 1|2|3|4}>
                 <div className="bg-white rounded-[var(--r-md)] p-6 border border-[var(--c-border)] shadow-[var(--shadow-card)] text-center">
                   <div className="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4 bg-gradient-to-br from-pr-primary to-pr-secondary">
-                    <svg viewBox="0 0 24 24" className="w-[20px] h-[20px] stroke-white" style={{ fill: "none", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" }}>{item.icon}</svg>
+                    <svg viewBox="0 0 24 24" className="w-[20px] h-[20px] stroke-white" fill="none" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">{item.icon}</svg>
                   </div>
                   <h3 className="font-bold text-[0.9375rem] text-pr-text mb-2">{item.title}</h3>
                   <p className="text-[0.85rem] text-pr-muted leading-[1.6]">{item.desc}</p>
@@ -149,18 +150,17 @@ export default function ProductsPage() {
 
       {/* CTA */}
       <section className="py-24 text-center relative overflow-hidden bg-gradient-to-br from-pr-primary to-pr-primary-light">
-        <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at 70% 50%, rgba(26,94,196,0.5), transparent 60%)" }} />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_50%,rgba(26,94,196,0.5),transparent_60%)]" />
         <div className="max-w-[var(--max-w)] mx-auto px-5 relative z-[1]">
           <Reveal>
-            <h2 className="font-extrabold text-white mb-4" style={{ fontSize: "clamp(1.75rem, 4vw, 2.5rem)" }}>Ready to Apply?</h2>
+            <h2 className="font-extrabold text-white mb-4 text-[clamp(1.75rem,4vw,2.5rem)]">Ready to Apply?</h2>
             <p className="text-white/65 max-w-[480px] mx-auto mb-9">Download the PocketRupee app and apply for a personal loan in minutes.</p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <a href={GOOGLE_PLAY} target="_blank" rel="noopener"
-                className="inline-flex items-center gap-2 text-white font-bold text-[0.9375rem] px-7 py-3.5 rounded-[var(--r-md)] no-underline shadow-[0_4px_20px_rgba(26,94,196,0.35)]"
-                style={{ background: "linear-gradient(135deg, var(--c-secondary) 0%, var(--c-primary) 100%)" }}>
+              <a href={GOOGLE_PLAY} target="_blank" rel="noopener noreferrer"
+                className={cn(buttonVariants({ variant: "play", size: "lg" }))} data-ripple>
                 Download on Google Play
               </a>
-              <Link href="/how-to-apply" className="inline-flex items-center bg-transparent text-white font-bold text-[0.9375rem] px-7 py-3.5 rounded-[var(--r-md)] no-underline border-2 border-white/30">
+              <Link href="/how-to-apply" className={cn(buttonVariants({ variant: "outline-white", size: "lg" }))} data-ripple>
                 How to Apply
               </Link>
             </div>

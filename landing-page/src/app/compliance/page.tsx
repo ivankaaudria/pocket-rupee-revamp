@@ -61,13 +61,13 @@ export default function CompliancePage() {
                 centered />
             </div>
           </Reveal>
-          <div className="grid gap-6" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 440px), 1fr))" }}>
+          <div className="grid gap-6 grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))]">
             {complianceCards.map((card) => (
               <Reveal key={card.title} delay={card.delay as 1|2|3|4}>
                 <div className="bg-white rounded-[var(--r-md)] shadow-[var(--shadow-card)] border border-[var(--c-border)] overflow-hidden">
                   <div className="p-7 flex items-center gap-4 bg-gradient-to-br from-pr-primary to-pr-secondary">
                     <div className="w-11 h-11 shrink-0 rounded-lg flex items-center justify-center bg-white/15">
-                      <svg viewBox="0 0 24 24" className="w-[22px] h-[22px] stroke-white" style={{ fill: "none", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" }}>{card.icon}</svg>
+                      <svg viewBox="0 0 24 24" className="w-[22px] h-[22px] stroke-white" fill="none" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">{card.icon}</svg>
                     </div>
                     <h3 className="text-white text-[1.0625rem] font-bold">{card.title}</h3>
                   </div>

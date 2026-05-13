@@ -70,7 +70,7 @@ export function RepaymentCalculator() {
           </div>
         </div>
         <p className="text-[0.75rem] text-pr-muted leading-[1.6]">
-          * This is an approximate estimate for illustration purposes only. Actual charges depend on your loan agreement with Allen's Housing &amp; Finance Limited. Processing fee may vary. APR not exceeding 35%.
+          * This is an approximate estimate for illustration purposes only. Actual charges depend on your loan agreement with Allen&apos;s Housing &amp; Finance Limited. Processing fee may vary. APR not exceeding 35%.
         </p>
       </div>
     </div>
