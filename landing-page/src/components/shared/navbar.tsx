@@ -5,6 +5,9 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { PlayIcon } from "@/components/icons";
+import { Menu } from "lucide-react";
+import { GOOGLE_PLAY } from "@/lib/constants";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -15,8 +18,6 @@ const NAV_LINKS = [
   { href: "/privacy-policy", label: "Privacy Policy" },
 ] as const;
 
-const PLAY_STORE_URL =
-  "https://play.google.com/store/apps/details?id=com.pocket.rupee.deal";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -92,12 +93,12 @@ export function Navbar() {
           {/* Download button — hidden below 900px */}
           <div className="hidden" id="nav-actions-desktop">
             <a
-              href={PLAY_STORE_URL}
+              href={GOOGLE_PLAY}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-[7px] text-white font-bold text-[0.8125rem] px-[18px] py-[9px] rounded-[var(--r-sm)] no-underline transition-transform hover:-translate-y-px [font-family:var(--font-plus-jakarta)] bg-[linear-gradient(135deg,var(--c-accent),var(--c-accent-h))] shadow-[0_2px_12px_rgba(245,158,11,0.25)]"
             >
-              <GooglePlayIcon />
+              <PlayIcon className="w-[15px] h-[15px]" />
               Download App
             </a>
           </div>
@@ -110,7 +111,7 @@ export function Navbar() {
             className="flex items-center justify-center w-11 h-11 rounded-[var(--r-sm)] border-none cursor-pointer transition-colors bg-transparent text-pr-text hover:bg-[rgba(26,94,196,0.07)]"
             id="nav-hamburger"
           >
-            <HamburgerIcon />
+            <Menu size={22} />
           </button>
         </div>
       </nav>
@@ -158,12 +159,12 @@ export function Navbar() {
             View Loan Products
           </Link>
           <a
-            href={PLAY_STORE_URL}
+            href={GOOGLE_PLAY}
             target="_blank"
             rel="noopener noreferrer"
             className="flex justify-center items-center gap-2 py-[14px] rounded-[var(--r-md)] text-white font-bold text-[0.9375rem] no-underline bg-[linear-gradient(135deg,var(--c-accent),var(--c-accent-h))]"
           >
-            <GooglePlayIcon />
+            <PlayIcon className="w-[15px] h-[15px]" />
             Download App
           </a>
         </div>
@@ -172,20 +173,3 @@ export function Navbar() {
   );
 }
 
-function GooglePlayIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" width="15" height="15">
-      <path d="M3.18 23.76c.32.18.67.24 1.03.18l12.37-7.14-2.72-2.72-10.68 9.68zm-1.06-20.3C2.05 3.6 2 3.78 2 4v16c0 .22.05.4.12.56l.06.06L10.6 12 2.18 3.4l-.06.06zM20.72 10.2l-2.2-1.27-3.08 3.08 3.08 3.08 2.22-1.28C21.54 13.33 22 12.73 22 12s-.46-1.33-1.28-1.8zM4.21.06c-.36-.06-.71 0-1.03.18l10.68 9.7 2.72-2.72L4.21.06z" />
-    </svg>
-  );
-}
-
-function HamburgerIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" strokeWidth={2} strokeLinecap="round">
-      <line x1="3" y1="6" x2="21" y2="6" />
-      <line x1="3" y1="12" x2="21" y2="12" />
-      <line x1="3" y1="18" x2="21" y2="18" />
-    </svg>
-  );
-}
