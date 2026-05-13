@@ -60,10 +60,7 @@ function StatCounter({ count, prefix, suffix, label, format, delay }: typeof STA
 
   return (
     <div className="text-center">
-      <div
-        className="font-extrabold mb-1.5 bg-gradient-to-br from-pr-accent to-[#FCD34D] bg-clip-text text-transparent"
-        style={{ fontSize: "clamp(2rem, 5vw, 3rem)", fontFamily: "var(--font-plus-jakarta)" }}
-      >
+      <div className="font-extrabold mb-1.5 bg-gradient-to-br from-pr-accent to-[#FCD34D] bg-clip-text text-transparent text-[clamp(2rem,5vw,3rem)] [font-family:var(--font-plus-jakarta)]">
         <span ref={numRef}>{formatValue(count, format, prefix, suffix)}</span>
       </div>
       <div className="text-[0.9rem] text-white/65 font-medium">{label}</div>
@@ -73,10 +70,7 @@ function StatCounter({ count, prefix, suffix, label, format, delay }: typeof STA
 
 export function StatsSection() {
   return (
-    <section
-      className="py-14"
-      style={{ background: "linear-gradient(135deg, var(--c-primary) 0%, var(--c-primary-light) 100%)" }}
-    >
+    <section className="py-14 bg-[linear-gradient(135deg,var(--c-primary)_0%,var(--c-primary-light)_100%)]">
       <div className="max-w-[var(--max-w)] mx-auto px-5">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
           {STATS.map((stat, i) => (

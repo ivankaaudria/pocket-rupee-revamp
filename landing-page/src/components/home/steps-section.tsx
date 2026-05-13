@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { Reveal } from "@/components/shared";
+import { cn } from "@/lib/utils";
+import { buttonVariants } from "@/components/ui/button";
 
 const GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=com.pocket.rupee.deal";
 
@@ -36,14 +38,14 @@ export function StepsSection() {
   }, []);
 
   return (
-    <section className="py-[100px]" style={{ background: "var(--c-bg-alt)" }}>
+    <section className="py-[100px] bg-pr-bg-alt">
       <div className="max-w-[var(--max-w)] mx-auto px-5">
 
         <Reveal>
           <div className="text-center mb-16">
-            <span className="block text-[0.6875rem] font-extrabold tracking-[2.5px] uppercase text-pr-secondary mb-3" style={{ fontFamily: "var(--font-plus-jakarta)" }}>Simple Process</span>
-            <h2 className="font-extrabold text-pr-text mb-4 tracking-[-0.02em] leading-[1.18]" style={{ fontSize: "clamp(1.5rem, 4vw, 2.125rem)", fontFamily: "var(--font-plus-jakarta)" }}>How to Use PocketRupee</h2>
-            <p className="text-[1rem] text-pr-muted font-semibold leading-[1.78] max-w-[560px] mx-auto">Complete your application on your phone in a few simple steps.</p>
+            <span className="block text-[0.6875rem] font-extrabold tracking-[2.5px] uppercase text-pr-secondary mb-3 [font-family:var(--font-plus-jakarta)]">Simple Process</span>
+            <h2 className="font-extrabold text-pr-text mb-4 tracking-[-0.02em] leading-[1.18] text-[clamp(1.5rem,4vw,2.125rem)] [font-family:var(--font-plus-jakarta)]">How to Use PocketRupee</h2>
+            <p className="text-[1rem] text-pr-muted leading-[1.78] max-w-[560px] mx-auto">Complete your application on your phone in a few simple steps.</p>
           </div>
         </Reveal>
 
@@ -51,14 +53,14 @@ export function StepsSection() {
         <div className="steps-track"><div className="steps-track-fill" ref={trackRef} /></div>
 
         {/* Cards */}
-        <div ref={gridRef} className="grid gap-5" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))" }}>
+        <div ref={gridRef} className="grid gap-5 grid-cols-[repeat(auto-fit,minmax(180px,1fr))]">
           {STEPS.map((step) => (
-            <div key={step.num} className="step-card bg-white rounded-[var(--r-md)] border border-[var(--c-border)] p-7 text-center" style={{ boxShadow: "var(--shadow-card)" }}>
-              <div className="step-num inline-flex items-center justify-center w-9 h-9 rounded-full text-white font-extrabold text-[0.9375rem] mx-auto mb-4" style={{ background: "linear-gradient(135deg, var(--c-primary), var(--c-secondary))", fontFamily: "var(--font-plus-jakarta)" }}>
+            <div key={step.num} className="step-card bg-white rounded-[var(--r-md)] border border-[var(--c-border)] p-7 text-center shadow-[var(--shadow-card)]">
+              <div className="step-num inline-flex items-center justify-center w-9 h-9 rounded-full text-white font-extrabold text-[0.9375rem] mx-auto mb-4 bg-[linear-gradient(135deg,var(--c-primary),var(--c-secondary))] [font-family:var(--font-plus-jakarta)]">
                 {step.num}
               </div>
-              <Image src={step.img} alt={step.title} width={200} height={150} className="step-img w-full rounded-[var(--r-sm)] mb-4" style={{ boxShadow: "0 4px 16px rgba(12,31,63,0.08)" }} />
-              <h3 className="step-title font-bold text-[0.9375rem] text-pr-text mb-2" style={{ fontFamily: "var(--font-plus-jakarta)" }}>{step.title}</h3>
+              <Image src={step.img} alt={step.title} width={200} height={150} className="step-img w-full rounded-[var(--r-sm)] mb-4 shadow-[0_4px_16px_rgba(12,31,63,0.08)]" />
+              <h3 className="step-title font-bold text-[0.9375rem] text-pr-text mb-2 [font-family:var(--font-plus-jakarta)]">{step.title}</h3>
               <p className="step-desc text-[0.85rem] text-pr-muted leading-[1.6]">{step.desc}</p>
             </div>
           ))}
@@ -67,7 +69,8 @@ export function StepsSection() {
         {/* Download CTA */}
         <div className="text-center mt-12">
           <Reveal>
-            <a href={GOOGLE_PLAY} target="_blank" rel="noopener noreferrer" className="btn-pr btn-pr-play" style={{ fontFamily: "var(--font-plus-jakarta)" }}>
+            <a href={GOOGLE_PLAY} target="_blank" rel="noopener noreferrer"
+              className={cn(buttonVariants({ variant: "indigo", size: "lg" }))} data-ripple>
               <PlayIcon /> Download on Google Play
             </a>
           </Reveal>

@@ -4,8 +4,6 @@ import {
   WhySection,
   ProductsSection,
   StepsSection,
-  ScreenshotsSection,
-  CtaSection,
 } from "@/components/home";
 
 export default function HomePage() {
@@ -16,8 +14,6 @@ export default function HomePage() {
       <WhySection />
       <ProductsSection />
       <StepsSection />
-      <ScreenshotsSection />
-      <CtaSection />
     </>
   );
 }

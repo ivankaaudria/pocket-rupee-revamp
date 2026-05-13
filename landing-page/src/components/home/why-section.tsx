@@ -25,24 +25,18 @@ const CARDS = [
 
 export function WhySection() {
   return (
-    <section className="py-[100px]" style={{ background: "var(--c-bg)" }}>
+    <section className="py-[100px] bg-pr-bg">
       <div className="max-w-[var(--max-w)] mx-auto px-5">
         {/* Header */}
         <Reveal>
           <div className="text-center mb-14">
-            <span
-              className="block text-[0.6875rem] font-extrabold tracking-[2.5px] uppercase text-pr-secondary mb-3"
-              style={{ fontFamily: "var(--font-plus-jakarta)" }}
-            >
+            <span className="block text-[0.6875rem] font-extrabold tracking-[2.5px] uppercase text-pr-secondary mb-3 [font-family:var(--font-plus-jakarta)]">
               Why PocketRupee
             </span>
-            <h2
-              className="font-extrabold text-pr-text mb-4 tracking-[-0.02em] leading-[1.18]"
-              style={{ fontSize: "clamp(1.5rem, 4vw, 2.125rem)", fontFamily: "var(--font-plus-jakarta)" }}
-            >
+            <h2 className="font-extrabold text-pr-text mb-4 tracking-[-0.02em] leading-[1.18] text-[clamp(1.5rem,4vw,2.125rem)] [font-family:var(--font-plus-jakarta)]">
               Why Choose PocketRupee?
             </h2>
-            <p className="text-[1rem] text-pr-muted font-semibold leading-[1.78] max-w-[560px] mx-auto">
+            <p className="text-[1rem] text-pr-muted leading-[1.78] mx-auto font-semibold">
               Transparent, fast, and secure personal loans from an RBI registered NBFC.
             </p>
           </div>
@@ -52,20 +46,9 @@ export function WhySection() {
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {CARDS.map((card, i) => (
             <Reveal key={card.title} delay={((i + 1) as 1 | 2 | 3 | 4)}>
-              <div
-                className="feature-card bg-white border border-[var(--c-border)] rounded-[var(--r-md)] p-7 h-full"
-                style={{ boxShadow: "var(--shadow-card)" }}
-              >
+              <div className="feature-card bg-white border border-[var(--c-border)] rounded-[var(--r-md)] p-7 h-full shadow-[var(--shadow-card)]">
                 {/* Icon */}
-                <div
-                  className="flex items-center justify-center mb-5 shrink-0"
-                  style={{
-                    width: 48,
-                    height: 48,
-                    borderRadius: "var(--r-sm)",
-                    background: "linear-gradient(135deg, var(--c-primary) 0%, var(--c-secondary) 100%)",
-                  }}
-                >
+                <div className="flex items-center justify-center mb-5 shrink-0 w-12 h-12 rounded-[var(--r-sm)] bg-[linear-gradient(135deg,var(--c-primary)_0%,var(--c-secondary)_100%)]">
                   <svg
                     viewBox="0 0 24 24"
                     width={22}
@@ -79,10 +62,7 @@ export function WhySection() {
                     {card.icon}
                   </svg>
                 </div>
-                <h3
-                  className="text-[1rem] font-bold text-pr-text mb-2"
-                  style={{ fontFamily: "var(--font-plus-jakarta)" }}
-                >
+                <h3 className="text-[1rem] font-bold text-pr-text mb-2 [font-family:var(--font-plus-jakarta)]">
                   {card.title}
                 </h3>
                 <p className="text-[0.9rem] text-pr-muted leading-[1.68]">{card.desc}</p>
