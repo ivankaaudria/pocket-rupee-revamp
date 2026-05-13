@@ -16,11 +16,11 @@ const subtitleCls = "text-[1rem] text-pr-muted leading-[1.78] max-w-[560px] font
 
 export function SectionHeader({ label, title, subtitle, centered = false, className }: SectionHeaderProps) {
   return (
-    <div className={cn(centered && "text-center", className)}>
+    <div className={cn("text-center", !centered && "md:text-left", className)}>
       {label && <span className={labelCls}>{label}</span>}
       <h2 className={titleCls}>{title}</h2>
       {subtitle && (
-        <p className={cn(subtitleCls, centered && "mx-auto")}>{subtitle}</p>
+        <p className={cn(subtitleCls, "mx-auto", !centered && "md:mx-0")}>{subtitle}</p>
       )}
     </div>
   );
