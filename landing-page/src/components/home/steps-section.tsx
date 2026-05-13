@@ -1,12 +1,13 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { Reveal } from "@/components/shared";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
+import { PlayIcon } from "@/components/icons";
+import { StepCard } from "./step-card";
+import { GOOGLE_PLAY } from "@/lib/constants";
 
-const GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=com.pocket.rupee.deal";
 
 const STEPS = [
   { num: "1", img: "/assets/img/step-download.png", title: "Download the App",  desc: "Install the PocketRupee App on your Android device from Google Play." },
@@ -49,20 +50,18 @@ export function StepsSection() {
           </div>
         </Reveal>
 
-        {/* Progress track */}
-        <div className="steps-track"><div className="steps-track-fill" ref={trackRef} /></div>
+        {/* Progress track — desktop only */}
+        <div className="hidden [@media(min-width:900px)]:block h-[3px] bg-[rgba(26,94,196,0.1)] rounded-full mb-9 overflow-hidden">
+          <div
+            ref={trackRef}
+            className="h-full w-0 rounded-full bg-[linear-gradient(to_right,var(--c-secondary),var(--c-accent))] [transition:width_2.8s_cubic-bezier(0.22,1,0.36,1)]"
+          />
+        </div>
 
         {/* Cards */}
         <div ref={gridRef} className="grid gap-5 grid-cols-[repeat(auto-fit,minmax(180px,1fr))]">
           {STEPS.map((step) => (
-            <div key={step.num} className="step-card bg-white rounded-[var(--r-md)] border border-[var(--c-border)] p-7 text-center shadow-[var(--shadow-card)]">
-              <div className="step-num inline-flex items-center justify-center w-9 h-9 rounded-full text-white font-extrabold text-[0.9375rem] mx-auto mb-4 bg-[linear-gradient(135deg,var(--c-primary),var(--c-secondary))] [font-family:var(--font-plus-jakarta)]">
-                {step.num}
-              </div>
-              <Image src={step.img} alt={step.title} width={200} height={150} className="step-img w-full rounded-[var(--r-sm)] mb-4 shadow-[0_4px_16px_rgba(12,31,63,0.08)]" />
-              <h3 className="step-title font-bold text-[0.9375rem] text-pr-text mb-2 [font-family:var(--font-plus-jakarta)]">{step.title}</h3>
-              <p className="step-desc text-[0.85rem] text-pr-muted leading-[1.6]">{step.desc}</p>
-            </div>
+            <StepCard key={step.num} {...step} />
           ))}
         </div>
 
@@ -77,13 +76,5 @@ export function StepsSection() {
         </div>
       </div>
     </section>
-  );
-}
-
-function PlayIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width={22} height={22} fill="currentColor" stroke="none" className="shrink-0">
-      <path d="M3.18 23.76c.32.18.67.24 1.03.18l12.37-7.14-2.72-2.72-10.68 9.68zm-1.06-20.3C2.05 3.6 2 3.78 2 4v16c0 .22.05.4.12.56l.06.06L10.6 12 2.18 3.4l-.06.06zM20.72 10.2l-2.2-1.27-3.08 3.08 3.08 3.08 2.22-1.28C21.54 13.33 22 12.73 22 12s-.46-1.33-1.28-1.8zM4.21.06c-.36-.06-.71 0-1.03.18l10.68 9.7 2.72-2.72L4.21.06z" />
-    </svg>
   );
 }
