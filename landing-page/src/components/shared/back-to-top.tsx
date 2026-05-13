@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { ChevronUp } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export function BackToTop() {
   const [visible, setVisible] = useState(false);
@@ -12,33 +13,20 @@ export function BackToTop() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const scrollTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
-
   return (
     <button
-      onClick={scrollTop}
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="Back to top"
-      style={{
-        position: "fixed",
-        bottom: "28px",
-        right: "28px",
-        zIndex: 90,
-        width: "44px",
-        height: "44px",
-        borderRadius: "50%",
-        background: "linear-gradient(135deg, var(--c-secondary), var(--c-primary))",
-        border: "none",
-        cursor: "pointer",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        boxShadow: "0 4px 20px rgba(26,94,196,0.38)",
-        opacity: visible ? 1 : 0,
-        transform: visible ? "translateY(0) scale(1)" : "translateY(16px) scale(0.85)",
-        pointerEvents: visible ? "auto" : "none",
-        transition: "opacity 0.3s ease, transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow var(--t-fast)",
-        color: "#fff",
-      }}
+      className={cn(
+        "fixed bottom-7 right-7 w-11 h-11 rounded-full border-0 cursor-pointer flex items-center justify-center text-white z-[900]",
+        "bg-[linear-gradient(135deg,var(--c-secondary),var(--c-primary))]",
+        "shadow-[0_4px_20px_rgba(26,94,196,0.38)]",
+        "[transition:opacity_0.3s_ease,transform_0.3s_cubic-bezier(0.34,1.4,0.64,1),box-shadow_0.25s_ease]",
+        "opacity-0 translate-y-4 scale-[0.85] pointer-events-none",
+        "hover:shadow-[0_8px_28px_rgba(26,94,196,0.5)] hover:-translate-y-[3px] hover:scale-[1.08]",
+        "active:translate-y-0 active:scale-[0.95]",
+        visible && "opacity-100 translate-y-0 scale-100 pointer-events-auto"
+      )}
     >
       <ChevronUp size={20} strokeWidth={2.5} />
     </button>

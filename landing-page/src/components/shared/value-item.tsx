@@ -6,47 +6,15 @@ interface ValueItemProps {
 
 export function ValueItem({ icon, title, description }: ValueItemProps) {
   return (
-    <div
-      style={{
-        display: "flex",
-        alignItems: "flex-start",
-        gap: "16px",
-        padding: "20px 24px",
-        background: "var(--c-bg)",
-        borderRadius: "var(--r-md)",
-        border: "1px solid var(--c-border)",
-        transition: "border-color var(--t-fast)",
-      }}
-    >
-      <div
-        style={{
-          width: "40px",
-          height: "40px",
-          flexShrink: 0,
-          borderRadius: "8px",
-          background: "linear-gradient(135deg, var(--c-primary), var(--c-secondary))",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <span style={{ color: "#fff", display: "flex" }}>{icon}</span>
+    <div className="flex items-start gap-4 py-5 px-6 bg-pr-bg rounded-[var(--r-md)] border border-[var(--c-border)] transition-[border-color,box-shadow] duration-[250ms] hover:border-[rgba(26,94,196,0.2)] hover:shadow-[var(--shadow-card)]">
+      <div className="w-10 h-10 shrink-0 rounded-lg bg-[linear-gradient(135deg,var(--c-primary),var(--c-secondary))] flex items-center justify-center">
+        <span className="text-white flex">{icon}</span>
       </div>
       <div>
-        <h4
-          style={{
-            fontFamily: "var(--font-plus-jakarta)",
-            fontSize: "0.9375rem",
-            fontWeight: 700,
-            color: "var(--c-text)",
-            marginBottom: "4px",
-          }}
-        >
+        <h4 className="[font-family:var(--font-plus-jakarta)] text-[0.9375rem] font-bold text-pr-text mb-1">
           {title}
         </h4>
-        <p style={{ fontSize: "0.875rem", color: "var(--c-text-muted)", lineHeight: 1.65 }}>
-          {description}
-        </p>
+        <p className="text-[0.875rem] text-pr-muted leading-[1.65]">{description}</p>
       </div>
     </div>
   );

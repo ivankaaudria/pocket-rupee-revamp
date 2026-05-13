@@ -25,10 +25,7 @@ export function Footer() {
             height={42}
             className="object-contain"
           />
-          <span
-            className="font-extrabold text-[1.0625rem] text-white"
-            style={{ fontFamily: "var(--font-plus-jakarta)" }}
-          >
+          <span className="font-extrabold text-[1.0625rem] text-white [font-family:var(--font-plus-jakarta)]">
             PocketRupee
           </span>
         </div>
@@ -51,10 +48,7 @@ export function Footer() {
 
           {/* Right col */}
           <div>
-            <span
-              className="block text-[0.6875rem] font-extrabold tracking-[2px] uppercase text-pr-accent mb-5"
-              style={{ fontFamily: "var(--font-plus-jakarta)" }}
-            >
+            <span className="block text-[0.6875rem] font-extrabold tracking-[2px] uppercase text-pr-accent mb-5 [font-family:var(--font-plus-jakarta)]">
               Navigation
             </span>
             <div className="grid grid-cols-2 gap-x-6 gap-y-[6px]">
@@ -82,7 +76,7 @@ export function Footer() {
       {/* Disclaimer */}
       <div className="bg-black/[0.22] py-4">
         <p className="text-[0.75rem] text-white/[0.38] text-center leading-[1.75] max-w-[900px] mx-auto px-5">
-          <strong className="text-white/60">Important Disclaimer:</strong> Kanak Loans owned by B R
+          <strong className="text-white/60">Important Disclaimer: </strong> Kanak Loans owned by B R
           Silver. All loans are provided by our partnered RBI registered NBFCs. Loan approval is subject to NBFC&apos;s
           credit policy and eligibility criteria.
         </p>

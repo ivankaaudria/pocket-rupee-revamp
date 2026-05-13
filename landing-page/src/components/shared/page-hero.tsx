@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Badge } from "./badge";
+import { Badge } from "@/components/ui/badge";
 
 interface PageHeroProps {
   badge?: string;
@@ -10,91 +10,41 @@ interface PageHeroProps {
 
 export function PageHero({ badge, title, subtitle, currentPage }: PageHeroProps) {
   return (
-    <section
-      style={{
-        padding: "80px 0 100px",
-        background: "linear-gradient(135deg, var(--c-primary) 0%, var(--c-primary-light) 55%, var(--c-primary) 100%)",
-        position: "relative",
-        overflow: "hidden",
-        paddingTop: "calc(var(--nav-h) + 80px)",
-      }}
-    >
-      {/* Orbs */}
-      <div
-        style={{
-          position: "absolute",
-          width: "360px",
-          height: "360px",
-          borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(26,94,196,0.35) 0%, transparent 70%)",
-          filter: "blur(60px)",
-          top: "-100px",
-          right: "-80px",
-          pointerEvents: "none",
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          width: "240px",
-          height: "240px",
-          borderRadius: "50%",
-          background: "radial-gradient(circle, rgba(245,158,11,0.2) 0%, transparent 70%)",
-          filter: "blur(40px)",
-          bottom: "-60px",
-          left: "10%",
-          pointerEvents: "none",
-        }}
-      />
+    <section className="bg-[linear-gradient(135deg,var(--c-primary)_0%,var(--c-primary-light)_55%,var(--c-primary)_100%)] pt-[calc(var(--nav-h)+80px)] pb-[100px] relative overflow-hidden">
+      {/* Overlay */}
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_75%_50%,rgba(26,94,196,0.45)_0%,transparent_65%)] pointer-events-none" />
 
-      <div style={{ maxWidth: "var(--max-w)", margin: "0 auto", padding: "0 20px", position: "relative", zIndex: 1 }}>
+      {/* Orb 1 — top-right blue */}
+      <div className="absolute w-[350px] h-[350px] rounded-full bg-[radial-gradient(circle,rgba(26,94,196,0.8),transparent_70%)] blur-[70px] opacity-[0.35] -top-[120px] -right-[80px] pointer-events-none" />
+
+      {/* Orb 2 — bottom-left amber */}
+      <div className="absolute w-[220px] h-[220px] rounded-full bg-[radial-gradient(circle,rgba(245,158,11,0.6),transparent_70%)] blur-[70px] opacity-[0.35] -bottom-[60px] left-[15%] pointer-events-none" />
+
+      <div className="max-w-[var(--max-w)] mx-auto px-5 relative z-[1]">
         {/* Breadcrumb */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: "8px",
-            fontSize: "0.8125rem",
-            color: "rgba(255,255,255,0.45)",
-            marginBottom: "20px",
-          }}
-        >
-          <Link href="/" style={{ color: "rgba(255,255,255,0.45)", textDecoration: "none" }}>
+        <div className="flex items-center gap-2 text-[0.8125rem] font-medium text-[rgba(255,255,255,0.45)] mb-5">
+          <Link
+            href="/"
+            className="text-[rgba(255,255,255,0.45)] transition-colors duration-150 hover:text-[rgba(255,255,255,0.85)] no-underline"
+          >
             Home
           </Link>
-          <span>/</span>
-          <span style={{ color: "rgba(255,255,255,0.7)" }}>{currentPage}</span>
+          <span className="text-[rgba(255,255,255,0.25)]">/</span>
+          <span className="text-[rgba(255,255,255,0.8)]">{currentPage}</span>
         </div>
 
         {badge && (
-          <div style={{ marginBottom: "20px" }}>
+          <div className="mb-5">
             <Badge variant="amber">{badge}</Badge>
           </div>
         )}
 
-        <h1
-          style={{
-            fontFamily: "var(--font-plus-jakarta)",
-            fontSize: "clamp(2rem, 5vw, 3rem)",
-            fontWeight: 800,
-            color: "#fff",
-            marginBottom: "16px",
-            lineHeight: 1.15,
-            letterSpacing: "-0.025em",
-          }}
-        >
+        <h1 className="[font-family:var(--font-plus-jakarta)] text-[clamp(2rem,5vw,3rem)] font-extrabold text-white mb-4 leading-[1.15] tracking-[-0.02em]">
           {title}
         </h1>
 
         {subtitle && (
-          <p
-            style={{
-              fontSize: "1.0625rem",
-              color: "rgba(255,255,255,0.65)",
-              lineHeight: 1.75,
-              maxWidth: "540px",
-            }}
-          >
+          <p className="text-[1.0625rem] text-[rgba(255,255,255,0.65)] leading-[1.78] max-w-[540px] font-semibold">
             {subtitle}
           </p>
         )}
