@@ -1,4 +1,6 @@
+import { Mail, Smartphone, Clock, User, MapPin, ExternalLink, Info, CheckSquare, Phone } from "lucide-react";
 import { PageHero, SectionHeader, Reveal, StaggerGrid } from "@/components/shared";
+import { EMAIL_SUPPORT, EMAIL_GRIEVANCE_LSP, EMAIL_GRIEVANCE_RE, COMPANY_ADDRESS, NBFC_GRO_ADDRESS } from "@/lib/constants";
 
 export const metadata = { title: "Grievance Redressal | PocketRupee – Fast Loan" };
 
@@ -7,36 +9,42 @@ const tiers = [
     num: "Tier 1", title: "Customer Support",
     desc: "First point of contact for all queries and complaints.",
     contacts: [
-      { label: "Email", value: "support@pocketrupee.in", href: "mailto:support@pocketrupee.in",
-        icon: <><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></> },
+      { label: "Email", value: EMAIL_SUPPORT, href: `mailto:${EMAIL_SUPPORT}`,
+        Icon: Mail },
       { label: "In-App Support", value: "Help section inside the PocketRupee app",
-        icon: <><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></> },
+        Icon: Smartphone },
       { label: "Response Time", value: "1–3 Business Days",
-        icon: <><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></> },
+        Icon: Clock },
     ],
   },
   {
-    num: "Tier 2", title: "Grievance Officer",
+    num: "Tier 2", title: "Grievance Redressal Officer LSP",
     desc: "Escalate if unresolved by customer support within 3 days.",
     contacts: [
       { label: "Designation", value: "Grievance Officer, PocketRupee",
-        icon: <><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></> },
-      { label: "Email", value: "grievance@pocketrupee.in", href: "mailto:grievance@pocketrupee.in",
-        icon: <><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></> },
+        Icon: User },
+      { label: "Email", value: EMAIL_GRIEVANCE_LSP, href: `mailto:${EMAIL_GRIEVANCE_LSP}`,
+        Icon: Mail },
       { label: "Response Time", value: "Up to 5 Business Days",
-        icon: <><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></> },
+        Icon: Clock },
+      { label: "Location", value: COMPANY_ADDRESS,
+        Icon: MapPin },
     ],
   },
   {
-    num: "Tier 3", title: "Nodal Officer",
-    desc: "Final escalation if unresolved after Grievance Officer.",
+    num: "Tier 3", title: "Grievance Redressal Officer RE",
+    desc: "Final escalation if unresolved after Grievance Officer LSP.",
     contacts: [
       { label: "Designation", value: "Nodal Officer / Principal Officer",
-        icon: <><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></> },
-      { label: "Email", value: "nodal@pocketrupee.in", href: "mailto:nodal@pocketrupee.in",
-        icon: <><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></> },
+        Icon: User },
+      { label: "Name", value: "Sofia R",
+        Icon: User },
+      { label: "Email", value: EMAIL_GRIEVANCE_RE, href: `mailto:${EMAIL_GRIEVANCE_RE}`,
+        Icon: Mail },
       { label: "Response Time", value: "Up to 7 Business Days",
-        icon: <><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></> },
+        Icon: Clock },
+      { label: "Location", value: NBFC_GRO_ADDRESS,
+        Icon: MapPin },
     ],
   },
 ];
@@ -84,9 +92,7 @@ export default function ContactPage() {
                   {tier.contacts.map((c) => (
                     <div key={c.label} className="flex items-start gap-3 py-3 border-b border-[var(--c-border)] last:border-b-0 last:pb-0">
                       <div className="w-8 h-8 shrink-0 rounded-[6px] bg-[rgba(26,94,196,0.08)] flex items-center justify-center">
-                        <svg viewBox="0 0 24 24" className="w-[15px] h-[15px]" stroke="var(--c-secondary)" fill="none" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-                          {c.icon}
-                        </svg>
+                        <c.Icon size={15} color="var(--c-secondary)" strokeWidth={2} />
                       </div>
                       <div>
                         <div className="text-[0.75rem] font-semibold text-pr-muted mb-0.5">{c.label}</div>
@@ -124,9 +130,7 @@ export default function ContactPage() {
                   <div className="p-7">
                     <div className="flex items-start gap-3 py-3 border-b border-[var(--c-border)] last:border-b-0 last:pb-0">
                       <div className="w-8 h-8 shrink-0 rounded-[6px] bg-[rgba(220,38,38,0.08)] flex items-center justify-center">
-                        <svg viewBox="0 0 24 24" className="w-[15px] h-[15px]" stroke="#DC2626" fill="none" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
-                        </svg>
+                        <ExternalLink size={15} color="#DC2626" strokeWidth={2} />
                       </div>
                       <div>
                         <div className="text-[0.75rem] font-semibold text-pr-muted mb-0.5">Portal</div>
@@ -135,9 +139,7 @@ export default function ContactPage() {
                     </div>
                     <div className="flex items-start gap-3 py-3 border-b border-[var(--c-border)] last:border-b-0 last:pb-0">
                       <div className="w-8 h-8 shrink-0 rounded-[6px] bg-[rgba(220,38,38,0.08)] flex items-center justify-center">
-                        <svg viewBox="0 0 24 24" className="w-[15px] h-[15px]" stroke="#DC2626" fill="none" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-                          <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
-                        </svg>
+                        <Info size={15} color="#DC2626" strokeWidth={2} />
                       </div>
                       <div>
                         <div className="text-[0.75rem] font-semibold text-pr-muted mb-0.5">When to Escalate</div>
@@ -164,9 +166,7 @@ export default function ContactPage() {
           <StaggerGrid cardClass="card-anim" className="grid gap-6 grid-cols-1 md:grid-cols-2" stagger={150} threshold={0.12}>
             <div className="pr-card card-anim relative bg-white rounded-[var(--r-md)] p-7 shadow-[var(--shadow-card)] border border-[var(--c-border)] [transition:translate_250ms_ease] hover:-translate-y-[5px] after:content-[''] after:absolute after:inset-0 after:rounded-[var(--r-md)] after:[box-shadow:var(--shadow-hover)] after:opacity-0 after:pointer-events-none after:[transition:opacity_320ms_cubic-bezier(0.22,1,0.36,1)] hover:after:opacity-100 opacity-0 [transform:translateY(28px)] [&.card-in]:opacity-100 [&.card-in]:[transform:translateY(0)] [&.card-in]:[animation:card-fade_0.8s_ease-in-out,card-rise_0.65s_cubic-bezier(0.22,1,0.36,1)]">
               <div className="w-12 h-12 rounded-[var(--r-sm)] bg-[linear-gradient(135deg,var(--c-primary),var(--c-secondary))] flex items-center justify-center mb-5 shrink-0">
-                <svg viewBox="0 0 24 24" className="w-5 h-5" stroke="#fff" fill="none" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>
-                </svg>
+                <CheckSquare size={20} color="#fff" strokeWidth={2} />
               </div>
               <h3 className="[font-family:var(--font-plus-jakarta)] text-[1rem] font-bold text-pr-text mb-2">Required Information</h3>
               <ul className="flex flex-col gap-2.5 mt-3">
@@ -180,9 +180,7 @@ export default function ContactPage() {
             </div>
             <div className="pr-card card-anim relative bg-white rounded-[var(--r-md)] p-7 shadow-[var(--shadow-card)] border border-[var(--c-border)] [transition:translate_250ms_ease] hover:-translate-y-[5px] after:content-[''] after:absolute after:inset-0 after:rounded-[var(--r-md)] after:[box-shadow:var(--shadow-hover)] after:opacity-0 after:pointer-events-none after:[transition:opacity_320ms_cubic-bezier(0.22,1,0.36,1)] hover:after:opacity-100 opacity-0 [transform:translateY(28px)] [&.card-in]:opacity-100 [&.card-in]:[transform:translateY(0)] [&.card-in]:[animation:card-fade_0.8s_ease-in-out,card-rise_0.65s_cubic-bezier(0.22,1,0.36,1)]">
               <div className="w-12 h-12 rounded-[var(--r-sm)] bg-[linear-gradient(135deg,var(--c-primary),var(--c-secondary))] flex items-center justify-center mb-5 shrink-0">
-                <svg viewBox="0 0 24 24" className="w-5 h-5" stroke="#fff" fill="none" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.69 11.5 19.79 19.79 0 011.62 2.84 2 2 0 013.61 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.91 8.69a16 16 0 006.29 6.29l.93-.93a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
-                </svg>
+                <Phone size={20} color="#fff" strokeWidth={2} />
               </div>
               <h3 className="[font-family:var(--font-plus-jakarta)] text-[1rem] font-bold text-pr-text mb-2">Contact Channels</h3>
               <ul className="flex flex-col gap-2.5 mt-3">
@@ -223,7 +221,7 @@ export default function ContactPage() {
                 <div className="pt-3">
                   <h3 className="[font-family:var(--font-plus-jakarta)] text-[1rem] font-bold text-pr-text mb-1.5">{step.title}</h3>
                   {step.emailStep ? (
-                    <p className="text-[0.9rem] text-pr-muted leading-[1.65]">Email{" "}<a href="mailto:support@pocketrupee.in" className="text-pr-secondary font-semibold">support@pocketrupee.in</a>{" "}or use the in-app help section with all relevant details.</p>
+                    <p className="text-[0.9rem] text-pr-muted leading-[1.65]">Email{" "}<a href={`mailto:${EMAIL_SUPPORT}`} className="text-pr-secondary font-semibold">{EMAIL_SUPPORT}</a>{" "}or use the in-app help section with all relevant details.</p>
                   ) : (
                     <p className="text-[0.9rem] text-pr-muted leading-[1.65]">{step.desc}</p>
                   )}
