@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { PageHero, SectionHeader, Reveal, Card } from "@/components/shared";
+import { NBFC_NAME, NBFC_RBI_REG } from "@/lib/constants";
 
 export const metadata = { title: "Partner | PocketRupee – Fast Loan" };
 
@@ -19,9 +20,9 @@ export default function PartnerPage() {
                 <div className="absolute rounded-full pointer-events-none -top-[60px] -right-[60px] w-[280px] h-[280px] bg-[radial-gradient(circle,rgba(26,94,196,0.45),transparent_70%)]" />
                 <div className="absolute rounded-full pointer-events-none -bottom-[40px] left-[10%] w-[180px] h-[180px] bg-[radial-gradient(circle,rgba(245,158,11,0.18),transparent_70%)]" />
 
-                <Image src="/assets/img/ahfl.png" alt="Allen's Housing & Finance Limited" width={140} height={70}
+                <Image src="/assets/img/ahfl.png" alt={NBFC_NAME} width={140} height={70}
                   className="max-w-[140px] mx-auto mb-6 opacity-90 relative z-[1]" />
-                <h3 className="text-white font-bold text-[1.375rem] mb-2 relative z-[1]">Allen&apos;s Housing &amp; Finance Limited</h3>
+                <h3 className="text-white font-bold text-[1.375rem] mb-2 relative z-[1]">{NBFC_NAME}</h3>
                 <p className="text-white/60 text-[0.9rem] leading-[1.6] mb-7 relative z-[1]">
                   Non-Banking Financial Company registered with the Reserve Bank of India. The sole lender for all loans facilitated through PocketRupee.
                 </p>
@@ -29,7 +30,7 @@ export default function PartnerPage() {
                   <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 stroke-pr-accent" fill="none" strokeWidth={2}>
                     <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
                   </svg>
-                  RBI Reg. No. B.05.06399
+                  RBI Reg. No. {NBFC_RBI_REG}
                 </div>
                 <div className="flex items-center justify-center gap-1.5 mt-3 relative z-[1]">
                   <span className="text-[0.75rem] text-white/45">Website:</span>
@@ -134,7 +135,7 @@ export default function PartnerPage() {
               <div>
                 <h3 className="font-extrabold text-[1.0625rem] text-pr-text mb-2">PocketRupee is Not a Lender</h3>
                 <p className="text-[0.9375rem] text-pr-muted leading-[1.72]">
-                  PocketRupee is a Lending Service Provider (LSP) and is <strong>not</strong> regulated by the Reserve Bank of India as a lending institution. All credit decisions, loan sanctions, and disbursements are made exclusively by Allen&apos;s Housing &amp; Finance Limited, an RBI registered NBFC (Reg. No. B.05.06399). Loan approval is subject to AHFL&apos;s credit policy and eligibility criteria.
+                  PocketRupee is a Lending Service Provider (LSP) and is <strong>not</strong> regulated by the Reserve Bank of India as a lending institution. All credit decisions, loan sanctions, and disbursements are made exclusively by Allen&apos;s Housing &amp; Finance Limited, an RBI registered NBFC (Reg. No. {NBFC_RBI_REG}). Loan approval is subject to AHFL&apos;s credit policy and eligibility criteria.
                 </p>
               </div>
             </div>

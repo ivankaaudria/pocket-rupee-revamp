@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PageHero } from "@/components/shared";
 import { Calendar, Download } from "lucide-react";
+import { COMPANY_ADDRESS, COMPANY_CIN, EMAIL_OPERATION, NBFC_RBI_REG } from "@/lib/constants";
 
 export const metadata = { title: "Privacy Policy | PocketRupee – Fast Loan" };
 
@@ -111,9 +112,9 @@ export default function PrivacyPolicyPage() {
                 </h2>
                 <p className="text-[0.9375rem] text-pr-muted leading-[1.82] mb-4">The Pocket Rupee platform is operated by PHRENOLOGICAL INFO AUDIT AND APP SOLUTION PRIVATE LIMITED, which provides technology infrastructure and operational support for digital lending services.</p>
                 <ul className="ml-5 flex flex-col gap-2.5 [&>li::marker]:text-[var(--color-pr-secondary)]">
-                  <li className="text-[0.9375rem] text-pr-muted leading-[1.72]"><strong className="text-pr-text">Registered Address:</strong> Shop No.270, Sahara Shopping Centre, Lekhraj Market, Faizabad Road, Lucknow, Uttar Pradesh, India – 226016</li>
-                  <li className="text-[0.9375rem] text-pr-muted leading-[1.72]"><strong className="text-pr-text">CIN:</strong> U72900UP2022PTC168652</li>
-                  <li className="text-[0.9375rem] text-pr-muted leading-[1.72]"><strong className="text-pr-text">Contact Email:</strong> <a href="mailto:operation@pocketrupee.in" className="text-pr-secondary font-semibold no-underline hover:underline">operation@pocketrupee.in</a></li>
+                  <li className="text-[0.9375rem] text-pr-muted leading-[1.72]"><strong className="text-pr-text">Registered Address:</strong> {COMPANY_ADDRESS}</li>
+                  <li className="text-[0.9375rem] text-pr-muted leading-[1.72]"><strong className="text-pr-text">CIN:</strong> {COMPANY_CIN}</li>
+                  <li className="text-[0.9375rem] text-pr-muted leading-[1.72]"><strong className="text-pr-text">Contact Email:</strong> <a href={`mailto:${EMAIL_OPERATION}`} className="text-pr-secondary font-semibold no-underline hover:underline">{EMAIL_OPERATION}</a></li>
                 </ul>
               </div>
 
@@ -125,7 +126,7 @@ export default function PrivacyPolicyPage() {
                 <p className="text-[0.9375rem] text-pr-muted leading-[1.82] mb-4">Loan products available on the Pocket Rupee platform are provided by our regulated lending partner Allen&apos;s Housing &amp; Finance Limited. All loan approvals, disbursements, and lending decisions are made solely by Allen&apos;s Housing &amp; Finance Limited.</p>
                 <ul className="ml-5 flex flex-col gap-2.5 [&>li::marker]:text-[var(--color-pr-secondary)]">
                   <li className="text-[0.9375rem] text-pr-muted leading-[1.72]"><strong className="text-pr-text">Registered Address:</strong> 3rd Floor, RGM-260 Allen Estate, Krishnapur Road, Kolkata, West Bengal 700102, India</li>
-                  <li className="text-[0.9375rem] text-pr-muted leading-[1.72]"><strong className="text-pr-text">License Number:</strong> No. B.05.06399</li>
+                  <li className="text-[0.9375rem] text-pr-muted leading-[1.72]"><strong className="text-pr-text">License Number:</strong> No. {NBFC_RBI_REG}</li>
                   <li className="text-[0.9375rem] text-pr-muted leading-[1.72]"><strong className="text-pr-text">CIN:</strong> U65993WB1992PLC056844</li>
                 </ul>
               </div>
@@ -215,8 +216,8 @@ export default function PrivacyPolicyPage() {
                   content: <>
                     <p className="text-[0.9375rem] text-pr-muted leading-[1.82] mb-4">The Company has established a grievance redressal mechanism to address complaints regarding the processing of Personal Data. The Grievance Officer can be contacted at:</p>
                     <ul className="ml-5 flex flex-col gap-2.5 [&>li::marker]:text-[var(--color-pr-secondary)]">
-                      <li className="text-[0.9375rem] text-pr-muted leading-[1.72]"><strong className="text-pr-text">Email:</strong> <a href="mailto:operation@pocketrupee.in" className="text-pr-secondary font-semibold no-underline hover:underline">operation@pocketrupee.in</a></li>
-                      <li className="text-[0.9375rem] text-pr-muted leading-[1.72]"><strong className="text-pr-text">Postal Address:</strong> Shop No.270, Sahara Shopping Centre, Lekhraj Market, Faizabad Road, Lucknow, Uttar Pradesh – 226016</li>
+                      <li className="text-[0.9375rem] text-pr-muted leading-[1.72]"><strong className="text-pr-text">Email:</strong> <a href={`mailto:${EMAIL_OPERATION}`} className="text-pr-secondary font-semibold no-underline hover:underline">{EMAIL_OPERATION}</a></li>
+                      <li className="text-[0.9375rem] text-pr-muted leading-[1.72]"><strong className="text-pr-text">Postal Address:</strong> {COMPANY_ADDRESS}</li>
                     </ul>
                   </>,
                 },

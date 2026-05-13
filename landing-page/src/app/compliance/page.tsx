@@ -1,4 +1,5 @@
 import { PageHero, SectionHeader, Reveal } from "@/components/shared";
+import { NBFC_NAME, NBFC_RBI_REG } from "@/lib/constants";
 
 export const metadata = { title: "Compliance | PocketRupee – Fast Loan" };
 
@@ -35,7 +36,7 @@ const complianceCards = [
 
 const disclosures = [
   { item: "Platform Type", detail: "Lending Service Provider (LSP)", note: "Not a lender; not regulated by RBI as a lending institution" },
-  { item: "NBFC Partner", detail: "Allen's Housing & Finance Limited", note: "RBI Registration No. B.05.06399" },
+  { item: "NBFC Partner", detail: NBFC_NAME, note: `RBI Registration No. ${NBFC_RBI_REG}` },
   { item: "Loan Disbursement", detail: "Directly to borrower's bank account", note: "No intermediate or pass-through accounts used" },
   { item: "Interest Rate (APR)", detail: "Maximum 35% per annum", note: "Disclosed in Key Fact Statement before loan acceptance" },
   { item: "Processing Fee", detail: "Variable — based on loan amount & tenure", note: "18% GST applicable on processing fee" },

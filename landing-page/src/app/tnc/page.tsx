@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PageHero } from "@/components/shared";
 import { Calendar, Download } from "lucide-react";
+import { EMAIL_OPERATION } from "@/lib/constants";
 
 export const metadata = { title: "Terms & Conditions | PocketRupee – Fast Loan" };
 
@@ -277,8 +278,8 @@ export default function TncPage() {
                   <li className="text-[0.9375rem] text-pr-muted leading-[1.72]"><strong className="text-pr-text">Phone:</strong> 7208002957</li>
                   <li className="text-[0.9375rem] text-pr-muted leading-[1.72]">
                     <strong className="text-pr-text">Email:</strong>{" "}
-                    <a href="mailto:operation@pocketrupee.in" className="text-pr-secondary font-semibold no-underline hover:underline">
-                      operation@pocketrupee.in
+                    <a href={`mailto:${EMAIL_OPERATION}`} className="text-pr-secondary font-semibold no-underline hover:underline">
+                      {EMAIL_OPERATION}
                     </a>
                   </li>
                 </ul>

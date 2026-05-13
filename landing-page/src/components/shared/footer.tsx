@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { COMPANY_NAME, COMPANY_ADDRESS, COMPANY_CIN, NBFC_NAME } from "@/lib/constants";
 
 const NAV_LINKS = [
   { href: "/about", label: "About" },
@@ -35,14 +36,14 @@ export function Footer() {
           {/* Left col */}
           <div>
             <p className="text-[0.875rem] text-white/60 leading-[1.82] mb-5 max-w-[520px]">
-              PocketRupee Application (owned by Phrenological info Audit and App Solution Private Limited) is a digital
-              lending application (DLA) of Allen Housing &amp; Finance Limited (NBFC).
+              PocketRupee Application (owned by {COMPANY_NAME}) is a digital
+              lending application (DLA) of {NBFC_NAME} (NBFC).
             </p>
             <p className="text-[0.875rem] text-white/60 leading-[1.82] mb-5 max-w-[520px]">
-              Shop No.270, Sahara Shopping Centre, Lekhraj Market, Faizabad Road, Lucknow, Uttar Pradesh – 226016
+              {COMPANY_ADDRESS}
             </p>
             <p className="text-[0.8rem] text-white/[0.36] leading-[1.6] mb-[5px]">
-              CIN: U72900UP2022PTC168652
+              CIN: {COMPANY_CIN}
             </p>
           </div>
 
