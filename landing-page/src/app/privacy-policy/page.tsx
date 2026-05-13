@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PageHero } from "@/components/shared";
+import { Calendar, Download } from "lucide-react";
 
 export const metadata = { title: "Privacy Policy | PocketRupee – Fast Loan" };
 
@@ -31,38 +32,6 @@ function SecNum({ n }: { n: string | number }) {
   );
 }
 
-const CalendarIcon = () => (
-  <svg
-    viewBox="0 0 24 24"
-    className="w-3.5 h-3.5 shrink-0"
-    fill="none"
-    stroke="var(--color-pr-secondary)"
-    strokeWidth={2}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-    <line x1="16" y1="2" x2="16" y2="6" />
-    <line x1="8" y1="2" x2="8" y2="6" />
-    <line x1="3" y1="10" x2="21" y2="10" />
-  </svg>
-);
-
-const DownloadIcon = () => (
-  <svg
-    viewBox="0 0 24 24"
-    className="w-4 h-4 shrink-0"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={2}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
-    <polyline points="7 10 12 15 17 10" />
-    <line x1="12" y1="15" x2="12" y2="3" />
-  </svg>
-);
 
 export default function PrivacyPolicyPage() {
   return (
@@ -103,7 +72,7 @@ export default function PrivacyPolicyPage() {
 
               {/* Updated tag */}
               <div className="inline-flex items-center gap-1.5 text-[0.8125rem] text-pr-muted bg-pr-bg-alt rounded-full px-3.5 py-1.5 border border-[rgba(12,31,63,0.08)] mb-8">
-                <CalendarIcon />
+                <Calendar className="w-3.5 h-3.5 shrink-0 text-pr-secondary" />
                 Last updated: January 2026
               </div>
 
@@ -123,7 +92,7 @@ export default function PrivacyPolicyPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-[0.875rem] font-bold text-white px-[22px] py-[11px] rounded-lg no-underline whitespace-nowrap transition-transform duration-150 hover:-translate-y-px [font-family:var(--font-plus-jakarta)] bg-[linear-gradient(135deg,var(--c-secondary),var(--c-primary))] shadow-[0_4px_16px_rgba(26,94,196,0.28)]"
                 >
-                  <DownloadIcon />
+                  <Download className="w-4 h-4 shrink-0" />
                   Download PDF
                 </a>
               </div>
