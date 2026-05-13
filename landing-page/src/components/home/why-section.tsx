@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/shared";
+import { FeatureCard } from "./feature-card";
 
 const CARDS = [
   {
@@ -46,27 +47,7 @@ export function WhySection() {
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {CARDS.map((card, i) => (
             <Reveal key={card.title} delay={((i + 1) as 1 | 2 | 3 | 4)}>
-              <div className="feature-card bg-white border border-[var(--c-border)] rounded-[var(--r-md)] p-7 h-full shadow-[var(--shadow-card)]">
-                {/* Icon */}
-                <div className="flex items-center justify-center mb-5 shrink-0 w-12 h-12 rounded-[var(--r-sm)] bg-[linear-gradient(135deg,var(--c-primary)_0%,var(--c-secondary)_100%)]">
-                  <svg
-                    viewBox="0 0 24 24"
-                    width={22}
-                    height={22}
-                    stroke="#fff"
-                    fill="none"
-                    strokeWidth={2}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    {card.icon}
-                  </svg>
-                </div>
-                <h3 className="text-[1rem] font-bold text-pr-text mb-2 [font-family:var(--font-plus-jakarta)]">
-                  {card.title}
-                </h3>
-                <p className="text-[0.9rem] text-pr-muted leading-[1.68]">{card.desc}</p>
-              </div>
+              <FeatureCard icon={card.icon} title={card.title} desc={card.desc} />
             </Reveal>
           ))}
         </div>
