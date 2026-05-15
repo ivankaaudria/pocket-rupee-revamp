@@ -1,67 +1,9 @@
-import { Mail, Smartphone, Clock, User, MapPin, ExternalLink, Info, CheckSquare, Phone } from "lucide-react";
+import { ExternalLink, Info, CheckSquare, Phone } from "lucide-react";
 import { PageHero, SectionHeader, Reveal, StaggerGrid } from "@/components/shared";
-import { EMAIL_SUPPORT, EMAIL_GRIEVANCE_LSP, EMAIL_GRIEVANCE_RE, COMPANY_ADDRESS, NBFC_GRO_ADDRESS } from "@/lib/constants";
+import { EMAIL_SUPPORT } from "@/lib/constants";
+import { GRIEVANCE_TIERS, REGULATORY_ESCALATION_PORTALS, GRIEVANCE_FILING_STEPS } from "./constants";
 
 export const metadata = { title: "Grievance Redressal | PocketRupee – Fast Loan" };
-
-const tiers = [
-  {
-    num: "Tier 1", title: "Customer Support",
-    desc: "First point of contact for all queries and complaints.",
-    contacts: [
-      { label: "Email", value: EMAIL_SUPPORT, href: `mailto:${EMAIL_SUPPORT}`,
-        Icon: Mail },
-      { label: "In-App Support", value: "Help section inside the PocketRupee app",
-        Icon: Smartphone },
-      { label: "Response Time", value: "1–3 Business Days",
-        Icon: Clock },
-    ],
-  },
-  {
-    num: "Tier 2", title: "Grievance Redressal Officer LSP",
-    desc: "Escalate if unresolved by customer support within 3 days.",
-    contacts: [
-      { label: "Designation", value: "Grievance Officer, PocketRupee",
-        Icon: User },
-      { label: "Email", value: EMAIL_GRIEVANCE_LSP, href: `mailto:${EMAIL_GRIEVANCE_LSP}`,
-        Icon: Mail },
-      { label: "Response Time", value: "Up to 5 Business Days",
-        Icon: Clock },
-      { label: "Location", value: COMPANY_ADDRESS,
-        Icon: MapPin },
-    ],
-  },
-  {
-    num: "Tier 3", title: "Grievance Redressal Officer RE",
-    desc: "Final escalation if unresolved after Grievance Officer LSP.",
-    contacts: [
-      { label: "Designation", value: "Nodal Officer / Principal Officer",
-        Icon: User },
-      { label: "Name", value: "Sofia R",
-        Icon: User },
-      { label: "Email", value: EMAIL_GRIEVANCE_RE, href: `mailto:${EMAIL_GRIEVANCE_RE}`,
-        Icon: Mail },
-      { label: "Response Time", value: "Up to 7 Business Days",
-        Icon: Clock },
-      { label: "Location", value: NBFC_GRO_ADDRESS,
-        Icon: MapPin },
-    ],
-  },
-];
-
-const tier4 = [
-  { title: "RBI Complaint Management System", desc: "For complaints not resolved within 30 days by the Regulated Entity.", portal: "cms.rbi.org.in", href: "https://cms.rbi.org.in" },
-  { title: "Sachet Portal", desc: "RBI's portal to report unauthorised digital lending practices.", portal: "sachet.rbi.org.in", href: "https://sachet.rbi.org.in" },
-];
-
-const processSteps = [
-  { num: "1", title: "Document Your Issue", desc: "Note down your complaint details: date of issue, transaction ID (if applicable), and a clear description of the problem.", emailStep: false },
-  { num: "2", title: "Contact Customer Support (Tier 1)", desc: null, emailStep: true },
-  { num: "3", title: "Receive Acknowledgement", desc: "You will receive an acknowledgement with a complaint reference number within 24 hours of submission.", emailStep: false },
-  { num: "4", title: "Escalate if Unresolved", desc: "If your complaint is not resolved within 3 business days, escalate to the Grievance Officer with your reference number.", emailStep: false },
-  { num: "5", title: "Final Resolution", desc: "If still unresolved after 5 business days at Tier 2, escalate to the Nodal Officer for final resolution within 7 business days.", emailStep: false },
-];
-
 
 export default function ContactPage() {
   return (
@@ -80,7 +22,7 @@ export default function ContactPage() {
             </div>
           </Reveal>
           <StaggerGrid cardClass="card-anim" className="grid gap-6 grid-cols-1 md:grid-cols-3" stagger={150} threshold={0.12}>
-            {tiers.map((tier) => (
+            {GRIEVANCE_TIERS.map((tier) => (
               <div key={tier.num} className="tier-card card-anim bg-white rounded-[var(--r-lg)] border border-[var(--c-border)] shadow-[var(--shadow-card)] overflow-hidden [transition:transform_250ms_ease,box-shadow_250ms_ease] [&.card-in:hover]:[transform:translateY(-5px)] [&.card-in:hover]:[box-shadow:var(--shadow-hover)] opacity-0 [transform:translateY(28px)] [&.card-in]:opacity-100 [&.card-in]:[transform:translateY(0)] [&.card-in]:[animation:card-fade_0.8s_ease-in-out,card-rise_0.65s_cubic-bezier(0.22,1,0.36,1)]">
                 <div className="p-7 relative overflow-hidden bg-gradient-to-br from-pr-primary to-pr-secondary">
                   <div className="absolute -top-8 -right-8 w-[120px] h-[120px] rounded-full bg-white/[0.07]" />
@@ -119,7 +61,7 @@ export default function ContactPage() {
               </div>
             </Reveal>
             <StaggerGrid cardClass="card-anim" className="grid gap-6 grid-cols-1 md:grid-cols-2" stagger={150} threshold={0.12}>
-              {tier4.map((t) => (
+              {REGULATORY_ESCALATION_PORTALS.map((t) => (
                 <div key={t.title} className="tier-card card-anim bg-white rounded-[var(--r-lg)] border border-[var(--c-border)] shadow-[var(--shadow-card)] overflow-hidden [transition:transform_250ms_ease,box-shadow_250ms_ease] [&.card-in:hover]:[transform:translateY(-5px)] [&.card-in:hover]:[box-shadow:var(--shadow-hover)] opacity-0 [transform:translateY(28px)] [&.card-in]:opacity-100 [&.card-in]:[transform:translateY(0)] [&.card-in]:[animation:card-fade_0.8s_ease-in-out,card-rise_0.65s_cubic-bezier(0.22,1,0.36,1)]">
                   <div className="p-7 relative overflow-hidden bg-[linear-gradient(135deg,#7F1D1D,#DC2626)]">
                     <div className="absolute -top-8 -right-8 w-[120px] h-[120px] rounded-full bg-white/[0.07]" />
@@ -215,7 +157,7 @@ export default function ContactPage() {
             </div>
           </Reveal>
           <StaggerGrid cardClass="card-anim" className="process-steps flex flex-col relative max-w-[640px] mx-auto before:content-[''] before:absolute before:left-[27px] before:top-7 before:bottom-7 before:w-[2px] before:bg-[linear-gradient(to_bottom,var(--c-secondary),rgba(26,94,196,0.1))] before:hidden sm:before:block" stagger={150} threshold={0.12}>
-            {processSteps.map((step) => (
+            {GRIEVANCE_FILING_STEPS.map((step) => (
               <div key={step.num} className="process-step card-anim flex gap-6 pb-8 last:pb-0 opacity-0 [transform:translateY(28px)] [&.card-in]:opacity-100 [&.card-in]:[transform:translateY(0)] [&.card-in]:[animation:card-fade_0.8s_ease-in-out,card-rise_0.65s_cubic-bezier(0.22,1,0.36,1)]">
                 <div className="w-14 h-14 shrink-0 rounded-full bg-[linear-gradient(135deg,var(--c-primary),var(--c-secondary))] flex items-center justify-center [font-family:var(--font-plus-jakarta)] font-extrabold text-[1rem] text-white relative z-[1] shadow-[0_4px_16px_rgba(26,94,196,0.3)]">{step.num}</div>
                 <div className="pt-3">

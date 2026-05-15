@@ -6,21 +6,9 @@ import { buttonVariants } from "@/components/ui/button";
 import { PlayIcon } from "@/components/icons";
 import Image from "next/image";
 import { GOOGLE_PLAY } from "@/lib/constants";
+import { LOAN_PRODUCT_STATS } from "./constants";
 
 export const metadata = { title: "Loan Products | PocketRupee – Fast Loan" };
-
-
-const stats = [
-  { label: "Loan Amount", value: "₹3,000 – ₹1,20,000", sub: null, amber: true },
-  { label: "Loan Tenure", value: "15 – 180 Days", sub: null, amber: false },
-  { label: "Maximum APR", value: "≤ 35% / Year", sub: null, amber: true },
-  {
-    label: "Processing Fee",
-    value: "Based on Amount",
-    sub: "+ 18% GST",
-    amber: false,
-  },
-];
 
 export default function ProductsPage() {
   return (
@@ -48,7 +36,7 @@ export default function ProductsPage() {
               </p>
 
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 relative z-[1]">
-                {stats.map((stat) => (
+                {LOAN_PRODUCT_STATS.map((stat) => (
                   <div
                     key={stat.label}
                     className="rounded-[var(--r-md)] px-[18px] py-5 bg-white/[0.08] border border-white/[0.12] backdrop-blur-[10px]"

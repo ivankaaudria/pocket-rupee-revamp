@@ -3,22 +3,10 @@ import Link from "next/link";
 import { PageHero, SectionHeader, Reveal, ValueItem, StaggerGrid } from "@/components/shared";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
-import { COMPANY_NAME, COMPANY_CIN, COMPANY_ADDRESS, NBFC_NAME, NBFC_RBI_REG } from "@/lib/constants";
+import { NBFC_NAME, NBFC_RBI_REG } from "@/lib/constants";
+import { COMPANY_DETAILS, MISSION_VISION_VALUES } from "./constants";
 
 export const metadata = { title: "About Us | PocketRupee – Fast Loan" };
-
-const companyDetails = [
-  { label: "Company Name", value: COMPANY_NAME },
-  { label: "CIN Number", value: COMPANY_CIN },
-  { label: "Registered Office", value: COMPANY_ADDRESS },
-  { label: "Role", value: "Lending Service Provider (LSP) — Digital Lending Application (DLA)" },
-];
-
-const mvv = [
-  { num: "01", title: "Our Mission", desc: "To make credit accessible to every Indian through a transparent, safe, and fully digital lending process without the friction of traditional banking." },
-  { num: "02", title: "Our Vision", desc: "To become India's most trusted digital lending platform by empowering individuals with fast, fair, and responsible access to personal loans." },
-  { num: "03", title: "Our Values", desc: "Transparency, compliance, simplicity, and user-centricity. We put borrowers first in every decision we make." },
-];
 
 export default function AboutPage() {
   return (
@@ -32,10 +20,10 @@ export default function AboutPage() {
         <div className="max-w-[var(--max-w)] mx-auto px-5">
           <Reveal>
             <SectionHeader label="Who We Are" title="Company Overview"
-              subtitle={<>PocketRupee Application is owned by <strong className="font-bold text-pr-text">{COMPANY_NAME}</strong>, a Lending Service Provider (LSP) partnered with Allen&apos;s Housing &amp; Finance Limited, an NBFC registered with the Reserve Bank of India.</>} />
+              subtitle={<>PocketRupee Application is owned by <strong className="font-bold text-pr-text">{COMPANY_DETAILS[0].value}</strong>, a Lending Service Provider (LSP) partnered with Allen&apos;s Housing &amp; Finance Limited, an NBFC registered with the Reserve Bank of India.</>} />
           </Reveal>
           <StaggerGrid cardClass="company-detail-card" className="grid grid-cols-1 gap-4 mt-10 sm:grid-cols-2">
-            {companyDetails.map((item) => (
+            {COMPANY_DETAILS.map((item) => (
               <div key={item.label} className="company-detail-card bg-white rounded-[var(--r-md)] p-7 border border-[var(--c-border)] shadow-[var(--shadow-card)] border-l-[3px] border-l-pr-secondary opacity-0 [transform:translateY(32px)_scale(0.96)] [transition:opacity_0.65s_cubic-bezier(0.22,1,0.36,1),transform_0.65s_cubic-bezier(0.22,1,0.36,1)] [&.card-in]:opacity-100 [&.card-in]:[transform:translateY(0)_scale(1)]">
                 <div className="text-[0.75rem] font-bold tracking-[1.5px] uppercase text-pr-muted mb-2">{item.label}</div>
                 <div className="font-bold text-pr-text leading-[1.5]">{item.value}</div>
@@ -52,7 +40,7 @@ export default function AboutPage() {
             <SectionHeader label="Our Purpose" title="Mission, Vision & Values" centered />
           </Reveal>
           <StaggerGrid cardClass="mvv-card" className="grid grid-cols-1 gap-6 mt-14 md:grid-cols-2 lg:grid-cols-3">
-            {mvv.map((item) => (
+            {MISSION_VISION_VALUES.map((item) => (
               <div key={item.num} className="mvv-card bg-white rounded-[var(--r-md)] p-8 shadow-[var(--shadow-card)] border border-[var(--c-border)] opacity-0 [transform:translateY(36px)_scale(0.95)] [transition:opacity_0.7s_cubic-bezier(0.22,1,0.36,1),transform_0.7s_cubic-bezier(0.22,1,0.36,1),box-shadow_0.25s_ease] [&.card-in]:opacity-100 [&.card-in]:[transform:translateY(0)_scale(1)] [&.card-in:hover]:[transform:translateY(-5px)] [&.card-in:hover]:[box-shadow:var(--shadow-hover)]">
                 <div className="text-5xl font-extrabold leading-none bg-gradient-to-br from-pr-accent to-[#FCD34D] bg-clip-text text-transparent mb-4">{item.num}</div>
                 <h3 className="font-extrabold text-[1.125rem] text-pr-text mb-3">{item.title}</h3>

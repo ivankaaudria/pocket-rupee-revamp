@@ -1,29 +1,9 @@
-import Link from "next/link";
 import { PageHero } from "@/components/shared";
 import { Calendar, Download } from "lucide-react";
 import { COMPANY_ADDRESS, COMPANY_CIN, EMAIL_OPERATION, NBFC_RBI_REG } from "@/lib/constants";
+import { PRIVACY_POLICY_SECTIONS } from "./constants";
 
 export const metadata = { title: "Privacy Policy | PocketRupee – Fast Loan" };
-
-const sections = [
-  { id: "intro", title: "Introduction" },
-  { id: "operator", title: "Platform Operator" },
-  { id: "lender", title: "Lending Partner" },
-  { id: "s1", title: "1. Objective" },
-  { id: "s2", title: "2. Scope" },
-  { id: "s3", title: "3. Data Collected" },
-  { id: "s4", title: "4. Purpose of Collection" },
-  { id: "s5", title: "5. Legal Basis" },
-  { id: "s6", title: "6. Digital Lending Disclosure" },
-  { id: "s7", title: "7. Data Sharing" },
-  { id: "s8", title: "8. Data Retention" },
-  { id: "s9", title: "9. Data Security" },
-  { id: "s10", title: "10. Your Rights" },
-  { id: "s11", title: "11. Withdrawal of Consent" },
-  { id: "s12", title: "12. Grievance Redressal" },
-  { id: "s13", title: "13. Cookies & Tracking" },
-  { id: "s14", title: "14. Amendments" },
-];
 
 function SecNum({ n }: { n: string | number }) {
   return (
@@ -32,7 +12,6 @@ function SecNum({ n }: { n: string | number }) {
     </span>
   );
 }
-
 
 export default function PrivacyPolicyPage() {
   return (
@@ -55,7 +34,7 @@ export default function PrivacyPolicyPage() {
                   Contents
                 </span>
                 <nav className="flex flex-col">
-                  {sections.map((s) => (
+                  {PRIVACY_POLICY_SECTIONS.map((s) => (
                     <a
                       key={s.id}
                       href={`#${s.id}`}

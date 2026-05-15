@@ -2,27 +2,9 @@ import Link from "next/link";
 import { PageHero } from "@/components/shared";
 import { Calendar, Download } from "lucide-react";
 import { EMAIL_OPERATION } from "@/lib/constants";
+import { TERMS_AND_CONDITIONS_SECTIONS } from "./constants";
 
 export const metadata = { title: "Terms & Conditions | PocketRupee – Fast Loan" };
-
-const sections = [
-  { id: "intro", title: "Introduction" },
-  { id: "s1", title: "1. Restrictions on Use" },
-  { id: "s2", title: "2. Compliance with Terms" },
-  { id: "s3", title: "3. Changed Terms" },
-  { id: "s4", title: "4. Use of Information" },
-  { id: "s5", title: "5. Loan Disclaimers" },
-  { id: "s6", title: "6. Fair Practices Code" },
-  { id: "s7", title: "7. Data Privacy & Consent" },
-  { id: "s8", title: "8. Credit Bureau" },
-  { id: "s9", title: "9. Limitation of Liability" },
-  { id: "s10", title: "10. Indemnity" },
-  { id: "s11", title: "11. Grievance Redressal" },
-  { id: "s12", title: "12. Governing Law" },
-  { id: "s13", title: "13. Cybersecurity" },
-  { id: "s14", title: "14. Amendment" },
-  { id: "s15", title: "15. Breach & Remedies" },
-];
 
 function SecNum({ n }: { n: string | number }) {
   return (
@@ -31,7 +13,6 @@ function SecNum({ n }: { n: string | number }) {
     </span>
   );
 }
-
 
 export default function TncPage() {
   return (
@@ -54,7 +35,7 @@ export default function TncPage() {
                   Contents
                 </span>
                 <nav className="flex flex-col">
-                  {sections.map((s) => (
+                  {TERMS_AND_CONDITIONS_SECTIONS.map((s) => (
                     <a
                       key={s.id}
                       href={`#${s.id}`}
@@ -115,7 +96,7 @@ export default function TncPage() {
                   <SecNum n="1" /> Restrictions on Use
                 </h2>
                 <p className="text-[0.9375rem] text-pr-muted leading-[1.82] mb-4">
-                  The Website is owned, operated, and maintained by PHRENOLOGICAL INFO AUDIT AND APP SOLUTION PRIVATE LIMITED ("Company"). Subject to these Terms, the Subscriber is granted a limited, non-exclusive, non-transferable, revocable license to access and use the Website and its Content strictly for personal, informational, and non-commercial purposes. Except as expressly authorized in writing by the Company, the Subscriber shall not:
+                  The Website is owned, operated, and maintained by PHRENOLOGICAL INFO AUDIT AND APP SOLUTION PRIVATE LIMITED (&quot;Company&quot;). Subject to these Terms, the Subscriber is granted a limited, non-exclusive, non-transferable, revocable license to access and use the Website and its Content strictly for personal, informational, and non-commercial purposes. Except as expressly authorized in writing by the Company, the Subscriber shall not:
                 </p>
                 <ul className="ml-5 flex flex-col gap-2.5 [&>li::marker]:text-[var(--color-pr-accent-h)]">
                   {[
@@ -202,7 +183,7 @@ export default function TncPage() {
                   <SecNum n="6" /> Fair Practices Code and Regulatory Compliance
                 </h2>
                 <p className="text-[0.9375rem] text-pr-muted leading-[1.82] mb-4">
-                  The Company has adopted and implemented a Fair Practices Code ("FPC") in accordance with applicable RBI directions. The Company ensures transparency in its dealings with customers, including clear disclosure of interest rate policy, penal charges, foreclosure norms, and all applicable fees and charges.
+                  The Company has adopted and implemented a Fair Practices Code (&quot;FPC&quot;) in accordance with applicable RBI directions. The Company ensures transparency in its dealings with customers, including clear disclosure of interest rate policy, penal charges, foreclosure norms, and all applicable fees and charges.
                 </p>
                 <p className="text-[0.9375rem] text-pr-muted leading-[1.82]">
                   The Company shall not discriminate on grounds prohibited under applicable law and shall process loan applications in a fair, objective, and non-discriminatory manner.
