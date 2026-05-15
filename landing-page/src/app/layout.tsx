@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Navbar, Footer, CookieBanner, BackToTop, RippleEffect } from "@/components/shared";
+import { BASE_URL } from "@/lib/constants";
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta",
@@ -15,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://pocketrupee.in"),
+  metadataBase: new URL(BASE_URL),
   title: "PocketRupee – Fast Loan | Safe Online Personal Loans in India",
   description:
     "PocketRupee is a digital lending application offering short-term personal loans with tenures from 15 to 180 days. Powered by Allen Housing & Finance Limited (RBI-registered NBFC).",
