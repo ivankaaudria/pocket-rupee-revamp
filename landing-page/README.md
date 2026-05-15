@@ -63,7 +63,7 @@ landing-page/
 
 ### Constants
 - Data constants belong in a co-located `constants.ts` or `constants.tsx` — never inline in page/component files.
-- Use `constants.tsx` when data contains JSX (e.g. SVG icon elements); `constants.ts` otherwise.
+- Use `constants.tsx` when data contains JSX (e.g. rich text or React elements); `constants.ts` otherwise.
 - All exported constants use `SCREAMING_SNAKE_CASE` with descriptive names (e.g. `GRIEVANCE_TIERS`, not `TIERS`).
 - App-wide constants (emails, company info, URLs) live in `src/lib/constants.ts`.
 
@@ -102,6 +102,34 @@ All SEO is handled natively by Next.js — no external packages needed.
 | `src/app/sitemap.ts` | `/sitemap.xml` | 9 routes, priorities from 1.0 (home) to 0.4 (legal pages) |
 | `layout.tsx` | — | `metadataBase: https://pocketrupee.in` |
 | `<route>/page.tsx` | — | Every page exports `title` + `description` in metadata |
+
+---
+
+## Security
+
+HTTP security headers applied globally to all routes via `next.config.ts`:
+
+| Header | Value |
+|---|---|
+| `X-Content-Type-Options` | `nosniff` |
+| `X-Frame-Options` | `DENY` |
+| `Referrer-Policy` | `strict-origin-when-cross-origin` |
+| `Permissions-Policy` | `camera=(), microphone=(), geolocation=()` |
+
+---
+
+## Cookie Consent
+
+Consent is stored in `document.cookie` (SameSite=Strict; Secure; 1-year expiry) — not localStorage.
+
+| Export | Location | Purpose |
+|---|---|---|
+| `CookieBanner` | `components/shared/cookie-banner.tsx` | Modal with **Accept All** / **Essential Only** |
+| `CookiePrefsButton` | same file | Re-opens the modal; rendered in the footer |
+| `getConsentLevel()` | same file | Returns `"all" \| "essential" \| null` |
+| `hasAnalyticsConsent()` | same file | `true` only when user chose Accept All |
+
+Users can change their choice at any time via the **Cookie Preferences** link in the footer.
 
 ---
 
