@@ -2,7 +2,7 @@
 
 Digital lending application (DLA) by **Phrenological Info Audit and App Solution Private Limited**, operating as the DLA of **Allen Housing & Finance Limited** (RBI-registered NBFC).
 
-Short-term personal loans — ₹1,000 to ₹25,000 — with tenures from 15 to 180 days, disbursed through a guided in-app flow.
+Short-term personal loans — ₹3,000 to ₹1,20,000 — with tenures from 15 to 180 days, disbursed through a guided in-app flow.
 
 ---
 
@@ -47,3 +47,14 @@ The `hifi-mockup/` folder is the approved visual design — open any `.html` fil
 | UI Components | shadcn/ui |
 | Icons | lucide-react |
 | Package Manager | pnpm |
+
+---
+
+## SEO
+
+Native Next.js SEO — no external packages required:
+
+- `/robots.txt` — served from `src/app/robots.ts`
+- `/sitemap.xml` — served from `src/app/sitemap.ts` (all 9 routes with priorities)
+- Per-page `title` + `description` metadata on every route
+- `metadataBase` set to `https://pocketrupee.in` in root layout

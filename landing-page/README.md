@@ -33,20 +33,39 @@ pnpm lint       # ESLint check
 ```
 landing-page/
 ├── src/
-│   ├── app/              # App Router pages & layouts
-│   │   ├── layout.tsx
-│   │   ├── page.tsx
-│   │   └── globals.css
+│   ├── app/
+│   │   ├── layout.tsx          # Root layout — metadataBase, global fonts
+│   │   ├── page.tsx            # Home page
+│   │   ├── globals.css
+│   │   ├── robots.ts           # Serves /robots.txt
+│   │   ├── sitemap.ts          # Serves /sitemap.xml
+│   │   └── <route>/
+│   │       ├── page.tsx        # Page component
+│   │       └── constants.ts(x) # Page-level data constants
 │   ├── components/
-│   │   └── ui/           # shadcn/ui base components
+│   │   ├── home/
+│   │   │   ├── constants.tsx   # Data constants for all home sections
+│   │   │   └── *.tsx           # Hero, Stats, Why, Products, Steps sections
+│   │   ├── shared/             # Navbar, Footer, PageHero, etc.
+│   │   └── ui/                 # shadcn/ui base components
 │   └── lib/
-│       └── utils.ts      # cn() helper
-├── public/               # Static assets
-├── components.json       # shadcn/ui config
+│       ├── constants.ts        # Global constants (emails, company info, URLs)
+│       └── utils.ts            # cn() helper
+├── public/                     # Static assets
+├── components.json             # shadcn/ui config
 ├── next.config.ts
-├── tailwind.config (via CSS @import)
 └── tsconfig.json
 ```
+
+---
+
+## Code Conventions
+
+### Constants
+- Data constants belong in a co-located `constants.ts` or `constants.tsx` — never inline in page/component files.
+- Use `constants.tsx` when data contains JSX (e.g. SVG icon elements); `constants.ts` otherwise.
+- All exported constants use `SCREAMING_SNAKE_CASE` with descriptive names (e.g. `GRIEVANCE_TIERS`, not `TIERS`).
+- App-wide constants (emails, company info, URLs) live in `src/lib/constants.ts`.
 
 ---
 
@@ -70,6 +89,19 @@ pnpm dlx shadcn@latest add card dialog table badge
 | Secondary Light | `#4B8ED8` |
 | Accent (Amber) | `#F59E0B` |
 | Accent Hover | `#D97706` |
+
+---
+
+## SEO
+
+All SEO is handled natively by Next.js — no external packages needed.
+
+| File | Serves | Notes |
+|---|---|---|
+| `src/app/robots.ts` | `/robots.txt` | Allows all crawlers, points to sitemap |
+| `src/app/sitemap.ts` | `/sitemap.xml` | 9 routes, priorities from 1.0 (home) to 0.4 (legal pages) |
+| `layout.tsx` | — | `metadataBase: https://pocketrupee.in` |
+| `<route>/page.tsx` | — | Every page exports `title` + `description` in metadata |
 
 ---
 

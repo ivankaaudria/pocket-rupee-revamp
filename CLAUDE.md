@@ -1,6 +1,6 @@
 # PocketRupee — Project Overview
 PocketRupee is a digital lending application (DLA) owned by **Phrenological Info Audit and App Solution Private Limited**, operating as the DLA of **Allen Housing & Finance Limited (NBFC)**, registered with the RBI.
-The app provides short-term personal loans (₹1,000–₹25,000, 15–180 day tenures) to underserved borrowers via a clean, guided mobile flow.
+The app provides short-term personal loans (₹3,000–₹1,20,000, 15–180 day tenures) to underserved borrowers via a clean, guided mobile flow.
 ---
 ## Repository Structure
 ```
@@ -22,8 +22,21 @@ pocket-rupee/
 ├── old-design/           # Legacy design reference
 ├── landing-page/         # Next.js app (production website)
     ├── src/app/
+    │   ├── layout.tsx        # Root layout — metadataBase, global fonts
+    │   ├── page.tsx          # Home page
+    │   ├── robots.ts         # /robots.txt (native Next.js)
+    │   ├── sitemap.ts        # /sitemap.xml (native Next.js)
+    │   └── <route>/
+    │       ├── page.tsx      # Page component (imports from constants)
+    │       └── constants.ts(x) # Page-level data constants (SCREAMING_SNAKE_CASE)
     ├── src/components/
-    │   └── ui/           # shadcn/ui base components
+    │   ├── home/
+    │   │   ├── constants.tsx # Shared data constants for all home sections
+    │   │   └── *.tsx         # Home section components
+    │   ├── shared/           # Reusable layout components (Navbar, Footer, etc.)
+    │   └── ui/               # shadcn/ui base components
+    ├── src/lib/
+    │   └── constants.ts      # Global app-wide constants (emails, company info, URLs)
     ├── public/
     └── README.md
 ```
@@ -59,6 +72,19 @@ cd landing-page && pnpm lint
 cd landing-page && pnpm dlx shadcn@latest add <component>
 # e.g. pnpm dlx shadcn@latest add card dialog table
 ```
+---
+## Code Conventions
+### Constants
+- All data constants (arrays, objects, style strings) must live in a co-located `constants.ts` or `constants.tsx` file, never inline in the component or page file.
+- Use `constants.tsx` when the data contains JSX (e.g. SVG icon elements); otherwise use `constants.ts`.
+- Name all exported constants in `SCREAMING_SNAKE_CASE` with descriptive names (e.g. `GRIEVANCE_TIERS`, not `TIERS`).
+- Global app-wide constants (company info, emails, URLs) belong in `src/lib/constants.ts`.
+
+### SEO
+- `src/app/robots.ts` — crawling rules, auto-served at `/robots.txt`.
+- `src/app/sitemap.ts` — all public routes with priority and changeFrequency, auto-served at `/sitemap.xml`.
+- Every page must have both `title` and `description` in its `metadata` export.
+- `metadataBase` is set in `layout.tsx` to `https://pocketrupee.in`.
 ---
 ## Design Reference
 The `hifi-mockup/` folder contains the approved hi-fi design in vanilla HTML. Use it as the visual reference when building React components. Key design decisions:
