@@ -4,6 +4,7 @@ import { PageHero, SectionHeader, Reveal, ValueItem, StaggerGrid } from "@/compo
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { NBFC_NAME, NBFC_RBI_REG } from "@/lib/constants";
+import { Users, ShieldCheck, Shield } from "lucide-react";
 import { COMPANY_DETAILS, MISSION_VISION_VALUES } from "./constants";
 
 export const metadata = {
@@ -55,10 +56,7 @@ export default function AboutPage() {
           <div className="text-center mt-10">
             <Reveal>
               <Link href="/partner" className={cn(buttonVariants({ variant: "amber", size: "lg" }))} data-ripple>
-                <svg viewBox="0 0 24 24" className="w-[18px] h-[18px] shrink-0" stroke="currentColor" fill="none" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/>
-                  <path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/>
-                </svg>
+                <Users size={18} strokeWidth={2} />
                 Digital Lending Partner
               </Link>
             </Reveal>
@@ -88,12 +86,12 @@ export default function AboutPage() {
                 subtitle="All loans on PocketRupee are sanctioned and disbursed solely by Allen's Housing & Finance Limited, a Non-Banking Financial Company registered with the Reserve Bank of India." />
               <div className="flex flex-col gap-4 mt-8">
                 {[
-                  { title: "RBI Regulated", desc: `NBFC registered with Reserve Bank of India. Registration No. ${NBFC_RBI_REG}.`, icon: <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/> },
-                  { title: "Fair Lending Practices", desc: "Operates under RBI's Fair Practices Code for ethical and transparent lending.", icon: <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/> },
-                  { title: "Sole Lender", desc: "PocketRupee is an LSP, not a lender. AHFL is the sole lending institution.", icon: <><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></> },
+                  { title: "RBI Regulated", desc: `NBFC registered with Reserve Bank of India. Registration No. ${NBFC_RBI_REG}.`, Icon: ShieldCheck },
+                  { title: "Fair Lending Practices", desc: "Operates under RBI's Fair Practices Code for ethical and transparent lending.", Icon: Shield },
+                  { title: "Sole Lender", desc: "PocketRupee is an LSP, not a lender. AHFL is the sole lending institution.", Icon: Users },
                 ].map((v) => (
                   <ValueItem key={v.title} title={v.title} description={v.desc}
-                    icon={<svg viewBox="0 0 24 24" className="w-[18px] h-[18px]" stroke="#fff" fill="none" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">{v.icon}</svg>} />
+                    icon={<v.Icon size={18} color="white" strokeWidth={2} />} />
                 ))}
               </div>
             </Reveal>

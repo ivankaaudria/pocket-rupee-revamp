@@ -4,6 +4,7 @@ import { RepaymentCalculator } from "@/components/products/repayment-calculator"
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { PlayIcon } from "@/components/icons";
+import { Check } from "lucide-react";
 import Image from "next/image";
 import { GOOGLE_PLAY } from "@/lib/constants";
 import { LOAN_PRODUCT_STATS } from "./constants";
@@ -119,16 +120,7 @@ export default function ProductsPage() {
                     className="flex items-center gap-3 bg-white rounded-[var(--r-sm)] px-5 py-4 border border-[var(--c-border)] text-[0.9375rem] text-pr-text"
                   >
                     <span className="w-[22px] h-[22px] shrink-0 rounded-full flex items-center justify-center bg-gradient-to-br from-pr-secondary to-pr-primary mt-px">
-                      <svg
-                        viewBox="0 0 24 24"
-                        className="w-3 h-3 stroke-white"
-                        fill="none"
-                        strokeWidth={2.5}
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg>
+                      <Check size={12} color="white" strokeWidth={2.5} />
                     </span>
                     {item}
                   </li>
@@ -151,16 +143,7 @@ export default function ProductsPage() {
                     className="flex items-center gap-3 bg-white rounded-[var(--r-sm)] px-5 py-4 border border-[var(--c-border)] text-[0.9375rem] text-pr-text"
                   >
                     <span className="w-[22px] h-[22px] shrink-0 rounded-full flex items-center justify-center bg-gradient-to-br from-pr-secondary to-pr-primary mt-px">
-                      <svg
-                        viewBox="0 0 24 24"
-                        className="w-3 h-3 stroke-white"
-                        fill="none"
-                        strokeWidth={2.5}
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg>
+                      <Check size={12} color="white" strokeWidth={2.5} />
                     </span>
                     {item}
                   </li>

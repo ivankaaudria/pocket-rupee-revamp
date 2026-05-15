@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
@@ -18,9 +19,7 @@ export function HeroSection() {
           <div className="max-w-[560px] [animation:hero-fade_0.8s_ease_both]">
             {/* Badge */}
             <div className="inline-flex items-center gap-2 mb-7 rounded-full px-4 py-2 text-[0.75rem] font-bold text-pr-accent tracking-[0.4px] bg-[rgba(245,158,11,0.14)] border border-[rgba(245,158,11,0.3)]">
-              <svg viewBox="0 0 24 24" className="w-[14px] h-[14px] shrink-0" stroke="#F59E0B" fill="none" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-                <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-              </svg>
+              <ShieldCheck size={14} className="shrink-0" color="#F59E0B" strokeWidth={2} />
               RBI Registered NBFC Partner
             </div>
 

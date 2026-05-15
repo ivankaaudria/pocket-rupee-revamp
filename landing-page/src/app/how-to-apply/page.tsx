@@ -77,7 +77,7 @@ export default function HowToApplyPage() {
               <Reveal key={req.title} delay={req.delay as 1|2|3|4}>
                 <div className="bg-white h-full rounded-[var(--r-md)] p-6 border border-[var(--c-border)] flex gap-4 items-start transition-[border-color,box-shadow] duration-[250ms] hover:border-[rgba(26,94,196,0.2)] hover:shadow-[var(--shadow-card)]">
                   <div className="w-10 h-10 shrink-0 rounded-lg flex items-center justify-center bg-gradient-to-br from-pr-primary to-pr-secondary">
-                    <svg viewBox="0 0 24 24" fill="none" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="w-[18px] h-[18px] stroke-white">{req.icon}</svg>
+                    <req.icon size={18} strokeWidth={2} color="white" />
                   </div>
                   <div>
                     <h4 className="font-bold text-[0.9375rem] text-pr-text mb-1">{req.title}</h4>

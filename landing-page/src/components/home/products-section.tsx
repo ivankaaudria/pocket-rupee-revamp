@@ -29,9 +29,7 @@ export function ProductsSection() {
                 {LOAN_PRODUCT_ITEMS.map((item, i) => (
                   <li key={i} className="flex items-center gap-3 text-[1rem] text-pr-text leading-[1.6]">
                     <div className="flex items-center justify-center w-9 h-9 shrink-0 rounded-lg bg-[linear-gradient(135deg,rgba(26,94,196,0.12),rgba(245,158,11,0.08))] border border-[rgba(26,94,196,0.12)]">
-                      <svg viewBox="0 0 24 24" width={16} height={16} stroke="var(--c-secondary)" fill="none" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-                        {item.icon}
-                      </svg>
+                      <item.icon size={16} strokeWidth={2} color="var(--c-secondary)" />
                     </div>
                     <p className="font-medium">{item.text}</p>
                   </li>

@@ -30,7 +30,7 @@ export default function CompliancePage() {
                 <div className="bg-white rounded-[var(--r-md)] shadow-[var(--shadow-card)] border border-[var(--c-border)] overflow-hidden h-full flex flex-col">
                   <div className="p-7 flex items-center gap-4 bg-gradient-to-br from-pr-primary to-pr-secondary">
                     <div className="w-11 h-11 shrink-0 rounded-lg flex items-center justify-center bg-white/15">
-                      <svg viewBox="0 0 24 24" className="w-[22px] h-[22px] stroke-white" fill="none" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">{card.icon}</svg>
+                      <card.icon size={22} strokeWidth={2} color="white" />
                     </div>
                     <h3 className="text-white text-[1.0625rem] font-bold">{card.title}</h3>
                   </div>
