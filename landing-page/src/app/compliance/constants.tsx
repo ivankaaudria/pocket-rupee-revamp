@@ -6,28 +6,24 @@ export const COMPLIANCE_CARDS = [
     title: "RBI Digital Lending Guidelines",
     body: "PocketRupee complies with the RBI's Guidelines on Digital Lending (September 2022) and all subsequent circulars. Key compliance areas include:",
     points: ["Loan disbursement only to borrower's bank account — no pass-through accounts", "Key Fact Statement (KFS) provided to borrower before loan execution", "Annual Percentage Rate (APR) disclosed upfront", "Cooling-off period provided as per guidelines"],
-    delay: 1,
   },
   {
     icon: <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>,
     title: "Fair Practices Code",
     body: "Our NBFC partner, Allen's Housing & Finance Limited, operates under RBI's Fair Practices Code for NBFCs. Key principles:",
     points: ["Transparent communication of loan terms, fees, and charges", "No misleading advertisements or misrepresentation", "Ethical recovery practices — no harassment or coercion", "Proper grievance redressal mechanism in place"],
-    delay: 2,
   },
   {
     icon: <><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></>,
     title: "KYC Norms",
     body: "We follow RBI's Know Your Customer (KYC) norms as mandated for digital lending. KYC verification includes:",
     points: ["Aadhaar-based OTP verification", "PAN card verification through NSDL/UTIISL", "Liveness check via selfie verification", "Bank account verification via penny drop or NACH"],
-    delay: 3,
   },
   {
     icon: <><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></>,
     title: "Data Privacy & Security",
     body: "User data is handled in compliance with applicable data protection laws and RBI's data security norms:",
     points: ["All data transmission via 256-bit HTTPS encryption", "User data not shared without explicit consent", "Data stored on secure servers in India", "Users can request data deletion as per applicable law"],
-    delay: 4,
   },
 ];
 
