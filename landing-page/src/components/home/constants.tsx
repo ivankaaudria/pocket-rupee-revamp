@@ -1,4 +1,4 @@
-import { NBFC_NAME, NBFC_RBI_REG } from "@/lib/constants";
+import { NBFC_NAME, NBFC_RBI_REG, type NumberFormat } from "@/lib/constants";
 
 export const WHY_FEATURE_CARDS = [
   {
@@ -23,7 +23,7 @@ export const WHY_FEATURE_CARDS = [
   },
 ];
 
-export const LOAN_STATS = [
+export const LOAN_STATS: { count: number; prefix: string; suffix: string; label: string; format: NumberFormat }[] = [
   { count: 120000, prefix: "₹", suffix: "",      label: "Maximum Loan Amount",  format: "IN" },
   { count: 35,     prefix: "",  suffix: "%",      label: "Max APR Per Year",     format: "INT" },
   { count: 180,    prefix: "",  suffix: " Days",  label: "Maximum Loan Tenure",  format: "INT" },
