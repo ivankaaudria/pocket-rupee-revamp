@@ -15,6 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://pocketrupee.in"),
   title: "PocketRupee – Fast Loan | Safe Online Personal Loans in India",
   description:
     "PocketRupee is a digital lending application offering short-term personal loans with tenures from 15 to 180 days. Powered by Allen Housing & Finance Limited (RBI-registered NBFC).",
