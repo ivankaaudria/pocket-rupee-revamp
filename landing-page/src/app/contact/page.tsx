@@ -3,7 +3,11 @@ import { PageHero, SectionHeader, Reveal, StaggerGrid } from "@/components/share
 import { EMAIL_SUPPORT } from "@/lib/constants";
 import { GRIEVANCE_TIERS, REGULATORY_ESCALATION_PORTALS, GRIEVANCE_FILING_STEPS } from "./constants";
 
-export const metadata = { title: "Grievance Redressal | PocketRupee – Fast Loan" };
+export const metadata = {
+  title: "Grievance Redressal | PocketRupee – Fast Loan",
+  description:
+    "Raise a complaint with PocketRupee via our 4-tier grievance redressal system. Tier 1 responds within 1–3 business days. Escalate to the RBI Complaint Portal if unresolved within 30 days.",
+};
 
 export default function ContactPage() {
   return (

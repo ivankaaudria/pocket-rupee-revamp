@@ -3,7 +3,11 @@ import { Calendar, Download } from "lucide-react";
 import { COMPANY_ADDRESS, COMPANY_CIN, EMAIL_OPERATION, NBFC_RBI_REG } from "@/lib/constants";
 import { PRIVACY_POLICY_SECTIONS } from "./constants";
 
-export const metadata = { title: "Privacy Policy | PocketRupee – Fast Loan" };
+export const metadata = {
+  title: "Privacy Policy | PocketRupee – Fast Loan",
+  description:
+    "Read PocketRupee's privacy policy covering data collection, usage, sharing, and your rights under the Digital Personal Data Protection Act, 2023 and RBI's digital lending guidelines.",
+};
 
 function SecNum({ n }: { n: string | number }) {
   return (

@@ -8,7 +8,11 @@ import Image from "next/image";
 import { GOOGLE_PLAY } from "@/lib/constants";
 import { LOAN_PRODUCT_STATS } from "./constants";
 
-export const metadata = { title: "Loan Products | PocketRupee – Fast Loan" };
+export const metadata = {
+  title: "Loan Products | PocketRupee – Fast Loan",
+  description:
+    "Explore PocketRupee personal loans: ₹3,000–₹1,20,000, tenures of 15–180 days, and a maximum APR of 35% per year. Use our repayment calculator and check eligibility criteria.",
+};
 
 export default function ProductsPage() {
   return (

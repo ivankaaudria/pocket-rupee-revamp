@@ -2,7 +2,11 @@ import Image from "next/image";
 import { PageHero, SectionHeader, Reveal, Card } from "@/components/shared";
 import { NBFC_NAME, NBFC_RBI_REG } from "@/lib/constants";
 
-export const metadata = { title: "Partner | PocketRupee – Fast Loan" };
+export const metadata = {
+  title: "NBFC Partner | PocketRupee – Fast Loan",
+  description:
+    "Allen's Housing & Finance Limited is PocketRupee's sole lending NBFC, registered with the Reserve Bank of India. All loan sanctions and disbursements are made exclusively by AHFL.",
+};
 
 export default function PartnerPage() {
   return (

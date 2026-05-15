@@ -1,7 +1,11 @@
 import { PageHero, SectionHeader, Reveal } from "@/components/shared";
 import { COMPLIANCE_CARDS, REGULATORY_DISCLOSURES } from "./constants";
 
-export const metadata = { title: "Compliance | PocketRupee – Fast Loan" };
+export const metadata = {
+  title: "Compliance | PocketRupee – Fast Loan",
+  description:
+    "PocketRupee complies with RBI's Digital Lending Guidelines (2022), Fair Practices Code, and KYC norms. View our mandatory regulatory disclosures and data privacy commitments.",
+};
 
 export default function CompliancePage() {
   return (

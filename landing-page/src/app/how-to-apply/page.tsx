@@ -7,7 +7,11 @@ import { PlayIcon } from "@/components/icons";
 import { GOOGLE_PLAY } from "@/lib/constants";
 import { APPLICATION_STEPS, LOAN_REQUIREMENTS, FREQUENTLY_ASKED_QUESTIONS, CTA_LABEL_CLASS, CTA_TITLE_CLASS } from "./constants";
 
-export const metadata = { title: "How to Apply | PocketRupee – Fast Loan" };
+export const metadata = {
+  title: "How to Apply | PocketRupee – Fast Loan",
+  description:
+    "Apply for a personal loan in 5 digital steps on PocketRupee: download the app, register, complete KYC, get reviewed by AHFL, and receive funds directly to your bank account.",
+};
 
 export default function HowToApplyPage() {
   return (

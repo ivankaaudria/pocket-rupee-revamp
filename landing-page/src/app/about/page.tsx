@@ -6,7 +6,11 @@ import { buttonVariants } from "@/components/ui/button";
 import { NBFC_NAME, NBFC_RBI_REG } from "@/lib/constants";
 import { COMPANY_DETAILS, MISSION_VISION_VALUES } from "./constants";
 
-export const metadata = { title: "About Us | PocketRupee – Fast Loan" };
+export const metadata = {
+  title: "About Us | PocketRupee – Fast Loan",
+  description:
+    "PocketRupee is a Lending Service Provider (LSP) partnered with Allen Housing & Finance Limited, an RBI-registered NBFC. Learn about our mission, vision, values, and compliance commitments.",
+};
 
 export default function AboutPage() {
   return (

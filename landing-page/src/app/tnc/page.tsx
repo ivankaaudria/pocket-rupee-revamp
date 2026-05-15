@@ -4,7 +4,11 @@ import { Calendar, Download } from "lucide-react";
 import { EMAIL_OPERATION } from "@/lib/constants";
 import { TERMS_AND_CONDITIONS_SECTIONS } from "./constants";
 
-export const metadata = { title: "Terms & Conditions | PocketRupee – Fast Loan" };
+export const metadata = {
+  title: "Terms & Conditions | PocketRupee – Fast Loan",
+  description:
+    "Read PocketRupee's terms and conditions covering platform use, loan disclaimers, data privacy consent, fair practices code, grievance redressal, and governing law under RBI guidelines.",
+};
 
 function SecNum({ n }: { n: string | number }) {
   return (
