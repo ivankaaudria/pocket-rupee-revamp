@@ -4,7 +4,7 @@ export { SectionHeader } from "./section-header";
 export { Card } from "./card";
 export { ValueItem } from "./value-item";
 export { PageHero } from "./page-hero";
-export { CookieBanner } from "./cookie-banner";
+export { CookieBanner, CookiePrefsButton } from "./cookie-banner";
 export { BackToTop } from "./back-to-top";
 export { Reveal } from "./reveal";
 export { StaggerGrid } from "./stagger-grid";

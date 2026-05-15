@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookiePrefsButton } from "./cookie-banner";
 import Image from "next/image";
 import { COMPANY_NAME, COMPANY_ADDRESS, COMPANY_CIN, NBFC_NAME } from "@/lib/constants";
 
@@ -67,10 +68,12 @@ export function Footer() {
         </div>
 
         {/* Divider + copyright */}
-        <div className="mt-12 pt-5 pb-7 flex items-center justify-center flex-wrap gap-2">
+        <div className="mt-12 pt-5 pb-7 flex items-center justify-center flex-wrap gap-4">
           <p className="text-[0.8rem] text-white/35">
             Copyright &copy;{new Date().getFullYear()} PocketRupee. All rights reserved.
           </p>
+          <span className="text-white/20 text-[0.8rem]">·</span>
+          <CookiePrefsButton />
         </div>
       </div>
 
