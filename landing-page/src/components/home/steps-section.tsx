@@ -6,16 +6,10 @@ import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/components/ui/button";
 import { PlayIcon } from "@/components/icons";
 import { StepCard } from "./step-card";
+import { PROCESS_STEPS } from "./constants";
 import { GOOGLE_PLAY } from "@/lib/constants";
 
 
-const STEPS = [
-  { num: "1", img: "/assets/img/step-download.png", title: "Download the App",  desc: "Install the PocketRupee App on your Android device from Google Play." },
-  { num: "2", img: "/assets/img/step-register.png", title: "Register",           desc: "Create an account using your mobile number — quick and easy." },
-  { num: "3", img: "/assets/img/step-kyc.png",      title: "Submit KYC",         desc: "Provide identity proof, address proof, PAN card, and more." },
-  { num: "4", img: "/assets/img/step-review.png",   title: "Get Reviewed",       desc: "We review your application; result is shown directly in the app." },
-  { num: "5", img: "/assets/img/step-disburse.png", title: "Receive Funds",      desc: "Once approved, the loan amount is disbursed to your bank account." },
-];
 
 export function StepsSection() {
   const gridRef  = useRef<HTMLDivElement>(null);
@@ -60,7 +54,7 @@ export function StepsSection() {
 
         {/* Cards */}
         <div ref={gridRef} className="grid gap-5 grid-cols-[repeat(auto-fit,minmax(180px,1fr))]">
-          {STEPS.map((step) => (
+          {PROCESS_STEPS.map((step) => (
             <StepCard key={step.num} {...step} />
           ))}
         </div>

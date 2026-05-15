@@ -1,12 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { LOAN_STATS } from "./constants";
 
-const STATS = [
-  { count: 120000, prefix: "₹", suffix: "",      label: "Maximum Loan Amount",  format: "IN" },
-  { count: 35,     prefix: "",  suffix: "%",      label: "Max APR Per Year",     format: "INT" },
-  { count: 180,    prefix: "",  suffix: " Days",  label: "Maximum Loan Tenure",  format: "INT" },
-];
 
 function formatValue(val: number, fmt: string, prefix: string, suffix: string): string {
   const rounded = Math.round(val);
@@ -19,7 +15,7 @@ function formatValue(val: number, fmt: string, prefix: string, suffix: string): 
   return prefix + numStr + suffix;
 }
 
-function StatCounter({ count, prefix, suffix, label, format, delay }: typeof STATS[0] & { delay: number }) {
+function StatCounter({ count, prefix, suffix, label, format, delay }: typeof LOAN_STATS[0] & { delay: number }) {
   const numRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
@@ -73,7 +69,7 @@ export function StatsSection() {
     <section className="py-14 bg-[linear-gradient(135deg,var(--c-primary)_0%,var(--c-primary-light)_100%)]">
       <div className="max-w-[var(--max-w)] mx-auto px-5">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
-          {STATS.map((stat, i) => (
+          {LOAN_STATS.map((stat, i) => (
             <StatCounter key={i} {...stat} delay={i * 150} />
           ))}
         </div>
