@@ -19,8 +19,8 @@ pocket-rupee/
 │       ├── css/shared.css
 │       ├── js/shared.js
 │       └── img/
-├── old-design/           # Legacy design reference
-├── landing-page/         # Next.js app (production website)
+├── legacy/                   # Legacy design reference
+├── landing-page/             # Next.js app (production website)
     ├── src/app/
     │   ├── layout.tsx        # Root layout — metadataBase, global fonts
     │   ├── page.tsx          # Home page

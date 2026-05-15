@@ -12,7 +12,7 @@ Short-term personal loans — ₹3,000 to ₹1,20,000 — with tenures from 15 t
 pocket-rupee/
 ├── hifi-mockup/      # Approved hi-fi design (vanilla HTML/CSS/JS) — visual reference
 ├── landing-page/     # Production website (Next.js 16, TypeScript, Tailwind v4, shadcn/ui)
-├── old-design/       # Legacy design archive
+├── legacy/           # Legacy design archive
 ├── CLAUDE.md         # AI assistant context & project guide
 └── README.md
 ```
