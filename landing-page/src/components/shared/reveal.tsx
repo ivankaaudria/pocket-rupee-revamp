@@ -12,11 +12,11 @@ interface RevealProps {
 }
 
 const DELAY_S: Record<number, string> = {
-  1: "0.08s",
-  2: "0.16s",
-  3: "0.24s",
-  4: "0.32s",
-  5: "0.40s",
+  1: "0.15s",
+  2: "0.30s",
+  3: "0.45s",
+  4: "0.60s",
+  5: "0.75s",
 };
 
 const STYLES = `
@@ -54,7 +54,7 @@ export function Reveal({ children, delay = 0, delayMs, className, as: Tag = "div
           observer.unobserve(el);
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -48px 0px" }
+      { threshold: 0.2, rootMargin: "0px 0px -48px 0px" }
     );
     observer.observe(el);
     return () => observer.disconnect();
