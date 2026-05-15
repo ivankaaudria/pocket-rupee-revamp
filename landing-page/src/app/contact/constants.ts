@@ -39,9 +39,13 @@ export const REGULATORY_ESCALATION_PORTALS = [
   { title: "Sachet Portal", desc: "RBI's portal to report unauthorised digital lending practices.", portal: "sachet.rbi.org.in", href: "https://sachet.rbi.org.in" },
 ];
 
-export const GRIEVANCE_FILING_STEPS = [
+type DescStep  = { num: string; title: string; desc: string; emailStep: false };
+type EmailStep = { num: string; title: string; emailStep: true };
+type GrievanceStep = DescStep | EmailStep;
+
+export const GRIEVANCE_FILING_STEPS: GrievanceStep[] = [
   { num: "1", title: "Document Your Issue", desc: "Note down your complaint details: date of issue, transaction ID (if applicable), and a clear description of the problem.", emailStep: false },
-  { num: "2", title: "Contact Customer Support (Tier 1)", desc: null, emailStep: true },
+  { num: "2", title: "Contact Customer Support (Tier 1)", emailStep: true },
   { num: "3", title: "Receive Acknowledgement", desc: "You will receive an acknowledgement with a complaint reference number within 24 hours of submission.", emailStep: false },
   { num: "4", title: "Escalate if Unresolved", desc: "If your complaint is not resolved within 3 business days, escalate to the Grievance Officer with your reference number.", emailStep: false },
   { num: "5", title: "Final Resolution", desc: "If still unresolved after 5 business days at Tier 2, escalate to the Nodal Officer for final resolution within 7 business days.", emailStep: false },
