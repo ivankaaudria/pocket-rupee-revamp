@@ -57,7 +57,7 @@ function StatCounter({ count, prefix, suffix, label, format, delay }: typeof LOA
   return (
     <div className="text-center">
       <div className="font-extrabold mb-1.5 bg-gradient-to-br from-pr-accent to-[#FCD34D] bg-clip-text text-transparent text-[clamp(2rem,5vw,3rem)] [font-family:var(--font-plus-jakarta)]">
-        <span ref={numRef}>{formatValue(count, format, prefix, suffix)}</span>
+        <span ref={numRef}>{formatValue(0, format, prefix, suffix)}</span>
       </div>
       <div className="text-[0.9rem] text-white/65 font-medium">{label}</div>
     </div>
