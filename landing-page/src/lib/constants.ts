@@ -1,3 +1,6 @@
+export const BASE_URL = "https://pocketrupee.in";
+export type NumberFormat = "IN" | "INT";
+
 export const GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=com.pocket.rupee.deal";
 
 // Emails
