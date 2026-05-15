@@ -42,7 +42,7 @@ export function Footer() {
             <p className="text-[0.875rem] text-white/60 leading-[1.82] mb-5 max-w-[520px]">
               {COMPANY_ADDRESS}
             </p>
-            <p className="text-[0.8rem] text-white/[0.36] leading-[1.6] mb-[5px]">
+            <p className="text-[0.8rem] text-white/50 leading-[1.6] mb-[5px] font-bold">
               CIN: {COMPANY_CIN}
             </p>
           </div>
@@ -57,7 +57,7 @@ export function Footer() {
                 <Link
                   key={href}
                   href={href}
-                  className="block text-[0.875rem] text-white/65 py-[7px] no-underline transition-[color,transform] hover:text-white hover:translate-x-[3px]"
+                  className="block text-[0.875rem] text-white/65 py-[7px] no-underline [transition:color_150ms_ease,translate_150ms_ease] hover:text-white hover:font-bold hover:translate-x-1"
                 >
                   {label}
                 </Link>
@@ -67,7 +67,7 @@ export function Footer() {
         </div>
 
         {/* Divider + copyright */}
-        <div className="mt-12 pt-5 pb-7 flex items-center justify-between flex-wrap gap-2">
+        <div className="mt-12 pt-5 pb-7 flex items-center justify-center flex-wrap gap-2">
           <p className="text-[0.8rem] text-white/35">
             Copyright &copy;{new Date().getFullYear()} PocketRupee. All rights reserved.
           </p>
