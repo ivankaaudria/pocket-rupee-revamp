@@ -4,6 +4,17 @@ Production website for PocketRupee, built with Next.js 16 (App Router), TypeScri
 
 ---
 
+## Prerequisites
+
+| | |
+|---|---|
+| Node.js | ≥ 25.8.1 |
+| pnpm | ≥ 11.1.2 |
+
+Install pnpm: `npm install -g pnpm@latest`
+
+---
+
 ## Getting Started
 
 ```bash
@@ -24,7 +35,7 @@ pnpm lint       # ESLint check
 | Styling | Tailwind CSS v4 |
 | UI Components | shadcn/ui (base-ui) |
 | Icons | lucide-react |
-| Package Manager | pnpm |
+| Package Manager | pnpm 11 |
 
 ---
 

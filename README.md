@@ -46,7 +46,7 @@ The `hifi-mockup/` folder is the approved visual design — open any `.html` fil
 | Styling | Tailwind CSS v4 |
 | UI Components | shadcn/ui |
 | Icons | lucide-react |
-| Package Manager | pnpm |
+| Package Manager | pnpm 11 |
 
 ---
 
