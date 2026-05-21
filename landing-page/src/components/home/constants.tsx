@@ -9,7 +9,7 @@ export const WHY_FEATURE_CARDS: { icon: LucideIcon; title: string; desc: string 
 ];
 
 export const LOAN_STATS: { count: number; prefix: string; suffix: string; label: string; format: NumberFormat }[] = [
-  { count: 120000, prefix: "\u20b9", suffix: "",      label: "Maximum Loan Amount",  format: "IN" },
+  { count: 120000, prefix: "₹", suffix: "",      label: "Maximum Loan Amount",  format: "IN" },
   { count: 35,     prefix: "",  suffix: "%",      label: "Max APR Per Year",     format: "INT" },
   { count: 180,    prefix: "",  suffix: " Days",  label: "Maximum Loan Tenure",  format: "INT" },
 ];
@@ -23,8 +23,8 @@ export const PROCESS_STEPS = [
 ];
 
 export const LOAN_PRODUCT_ITEMS: { icon: LucideIcon; text: React.ReactNode }[] = [
-  { icon: Home,     text: <><strong>Loan Amount:</strong> INR 3,000 \u2013 INR 1,20,000</> },
-  { icon: Calendar, text: <><strong>Loan Tenure:</strong> 15 days \u2013 180 days</> },
+  { icon: Home,     text: <><strong>Loan Amount:</strong> INR 3,000 - INR 1,20,000</> },
+  { icon: Calendar, text: <><strong>Loan Tenure:</strong> 15 days - 180 days</> },
   { icon: Percent,  text: <><strong>Maximum APR:</strong> Not exceeding 35% per year</> },
   { icon: FileText, text: <><strong>Processing Fee:</strong> Based on amount and tenure; 18% GST applies on processing fee.</> },
 ];

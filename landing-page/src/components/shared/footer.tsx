@@ -1,7 +1,13 @@
 import Link from "next/link";
 import { CookiePrefsButton } from "./cookie-banner";
 import Image from "next/image";
-import { COMPANY_NAME, COMPANY_ADDRESS, COMPANY_CIN, NBFC_NAME } from "@/lib/constants";
+import {
+  COMPANY_NAME,
+  COMPANY_ADDRESS,
+  COMPANY_CIN,
+  NBFC_NAME,
+  NBFC_RBI_REG,
+} from "@/lib/constants";
 
 const NAV_LINKS = [
   { href: "/about", label: "About" },
@@ -11,8 +17,12 @@ const NAV_LINKS = [
   { href: "/partner", label: "Partner" },
   { href: "/privacy-policy", label: "Privacy Policy" },
   { href: "/compliance", label: "Compliance" },
+  { href: "/fair-practice-code", label: "Fair Practice Code" },
   { href: "/tnc", label: "Terms & Conditions" },
 ];
+
+const FOOTER_PARTNER_LINK_CLASS =
+  "font-medium text-(--c-accent) underline decoration-2 decoration-transparent underline-offset-4 transition-colors duration-300 hover:text-(--c-accent-h) hover:decoration-(--c-accent-h)";
 
 export function Footer() {
   return (
@@ -37,8 +47,25 @@ export function Footer() {
           {/* Left col */}
           <div>
             <p className="text-[0.875rem] text-white/60 leading-[1.82] mb-5 max-w-[520px]">
-              PocketRupee Application (owned by {COMPANY_NAME}) is a digital
-              lending application (DLA) of {NBFC_NAME} (NBFC).
+              PocketRupee Application (owned by{" "}
+              <Link
+                href="https://phrenological.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={FOOTER_PARTNER_LINK_CLASS}
+              >
+                {COMPANY_NAME}
+              </Link>
+              ) is a digital lending application (DLA) of{" "}
+              <Link
+                href="https://allenhf.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={FOOTER_PARTNER_LINK_CLASS}
+              >
+                {NBFC_NAME}
+              </Link>{" "}
+              (NBFC) with RBI Reg. No. {NBFC_RBI_REG}.
             </p>
             <p className="text-[0.875rem] text-white/60 leading-[1.82] mb-5 max-w-[520px]">
               {COMPANY_ADDRESS}
@@ -70,7 +97,8 @@ export function Footer() {
         {/* Divider + copyright */}
         <div className="mt-12 pt-5 pb-7 flex items-center justify-center flex-wrap gap-4">
           <p className="text-[0.8rem] text-white/35">
-            Copyright &copy;{new Date().getFullYear()} PocketRupee. All rights reserved.
+            Copyright &copy;{new Date().getFullYear()} PocketRupee. All rights
+            reserved.
           </p>
           <span className="text-white/20 text-[0.8rem]">·</span>
           <CookiePrefsButton />
@@ -80,9 +108,10 @@ export function Footer() {
       {/* Disclaimer */}
       <div className="bg-black/[0.22] py-4">
         <p className="text-[0.75rem] text-white/[0.38] text-center leading-[1.75] max-w-[900px] mx-auto px-5">
-          <strong className="text-white/60">Important Disclaimer: </strong> Kanak Loans owned by B R
-          Silver. All loans are provided by our partnered RBI registered NBFCs. Loan approval is subject to NBFC&apos;s
-          credit policy and eligibility criteria.
+          <strong className="text-white/60">Important Disclaimer: </strong>{" "}
+          Kanak Loans owned by B R Silver. All loans are provided by our
+          partnered RBI registered NBFCs. Loan approval is subject to
+          NBFC&apos;s credit policy and eligibility criteria.
         </p>
       </div>
     </footer>

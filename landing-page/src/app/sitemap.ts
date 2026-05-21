@@ -9,6 +9,7 @@ const ROUTES: { path: string; freq: MetadataRoute.Sitemap[0]["changeFrequency"];
   { path: "/partner",       freq: "monthly", priority: 0.7 },
   { path: "/contact",       freq: "monthly", priority: 0.6 },
   { path: "/compliance",    freq: "monthly", priority: 0.5 },
+  { path: "/fair-practice-code", freq: "monthly", priority: 0.4 },
   { path: "/privacy-policy",freq: "monthly", priority: 0.4 },
   { path: "/tnc",           freq: "monthly", priority: 0.4 },
 ];
