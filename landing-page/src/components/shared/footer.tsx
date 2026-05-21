@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { CookiePrefsButton } from "./cookie-banner";
 import Image from "next/image";
+import { COMPANY_NAME, COMPANY_ADDRESS, COMPANY_CIN, NBFC_NAME } from "@/lib/constants";
 
 const NAV_LINKS = [
   { href: "/about", label: "About" },
@@ -14,64 +16,49 @@ const NAV_LINKS = [
 
 export function Footer() {
   return (
-    <footer style={{ background: "var(--c-bg-dark)", color: "#fff", paddingTop: "72px" }}>
-      <div style={{ maxWidth: "var(--max-w)", margin: "0 auto", padding: "0 20px" }}>
+    <footer className="bg-pr-bg-dark text-white pt-[72px]">
+      <div className="max-w-[var(--max-w)] mx-auto px-5">
         {/* Brand */}
-        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "40px" }}>
-          <Image src="/assets/img/logo-1.png" alt="PocketRupee" width={42} height={42} style={{ objectFit: "contain" }} />
-          <span style={{ fontFamily: "var(--font-plus-jakarta)", fontWeight: 800, fontSize: "1.125rem", color: "#fff" }}>
+        <div className="flex items-center gap-3 mb-10">
+          <Image
+            src="/assets/img/logo-1.png"
+            alt="PocketRupee"
+            width={42}
+            height={42}
+            className="object-contain"
+          />
+          <span className="font-extrabold text-[1.0625rem] text-white [font-family:var(--font-plus-jakarta)]">
             PocketRupee
           </span>
         </div>
 
         {/* Grid */}
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "1fr",
-            gap: "40px",
-          }}
-          className="md:grid-cols-[1.6fr_1fr]"
-        >
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-[1.6fr_1fr]">
+          {/* Left col */}
           <div>
-            <p style={{ fontSize: "0.875rem", color: "rgba(255,255,255,0.55)", lineHeight: 1.8, marginBottom: "12px" }}>
-              PocketRupee Application (owned by Phrenological info Audit and App Solution Private Limited) is a digital
-              lending application (DLA) of Allen Housing &amp; Finance Limited (NBFC).
+            <p className="text-[0.875rem] text-white/60 leading-[1.82] mb-5 max-w-[520px]">
+              PocketRupee Application (owned by {COMPANY_NAME}) is a digital
+              lending application (DLA) of {NBFC_NAME} (NBFC).
             </p>
-            <p style={{ fontSize: "0.875rem", color: "rgba(255,255,255,0.55)", lineHeight: 1.8, marginBottom: "12px" }}>
-              Shop No.270, Sahara Shopping Centre, Lekhraj Market, Faizabad Road, Lucknow, Uttar Pradesh – 226016
+            <p className="text-[0.875rem] text-white/60 leading-[1.82] mb-5 max-w-[520px]">
+              {COMPANY_ADDRESS}
             </p>
-            <p style={{ fontSize: "0.8rem", color: "rgba(255,255,255,0.35)", marginTop: "8px" }}>
-              CIN: U72900UP2022PTC168652
+            <p className="text-[0.8rem] text-white/50 leading-[1.6] mb-[5px] font-bold">
+              CIN: {COMPANY_CIN}
             </p>
           </div>
+
+          {/* Right col */}
           <div>
-            <span
-              style={{
-                display: "block",
-                fontSize: "0.6875rem",
-                fontWeight: 800,
-                letterSpacing: "2px",
-                textTransform: "uppercase",
-                color: "var(--c-accent)",
-                marginBottom: "16px",
-              }}
-            >
+            <span className="block text-[0.6875rem] font-extrabold tracking-[2px] uppercase text-pr-accent mb-5 [font-family:var(--font-plus-jakarta)]">
               Navigation
             </span>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0 24px" }}>
+            <div className="grid grid-cols-2 gap-x-6 gap-y-[6px]">
               {NAV_LINKS.map(({ href, label }) => (
                 <Link
                   key={href}
                   href={href}
-                  style={{
-                    display: "block",
-                    fontSize: "0.875rem",
-                    color: "rgba(255,255,255,0.65)",
-                    padding: "7px 0",
-                    textDecoration: "none",
-                    transition: "color var(--t-fast), transform var(--t-fast)",
-                  }}
+                  className="block text-[0.875rem] text-white/65 py-[7px] no-underline [transition:color_150ms_ease,translate_150ms_ease] hover:text-white hover:font-bold hover:translate-x-1"
                 >
                   {label}
                 </Link>
@@ -80,38 +67,20 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Copyright */}
-        <div
-          style={{
-            marginTop: "48px",
-            padding: "20px 0 28px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            flexWrap: "wrap",
-            gap: "8px",
-          }}
-        >
-          <p style={{ fontSize: "0.8rem", color: "rgba(255,255,255,0.35)" }}>
-            Copyright ©{new Date().getFullYear()} PocketRupee. All rights reserved.
+        {/* Divider + copyright */}
+        <div className="mt-12 pt-5 pb-7 flex items-center justify-center flex-wrap gap-4">
+          <p className="text-[0.8rem] text-white/35">
+            Copyright &copy;{new Date().getFullYear()} PocketRupee. All rights reserved.
           </p>
+          <span className="text-white/20 text-[0.8rem]">·</span>
+          <CookiePrefsButton />
         </div>
       </div>
 
       {/* Disclaimer */}
-      <div style={{ background: "rgba(0,0,0,0.22)", padding: "16px 0" }}>
-        <p
-          style={{
-            fontSize: "0.75rem",
-            color: "rgba(255,255,255,0.38)",
-            textAlign: "center",
-            lineHeight: 1.75,
-            maxWidth: "900px",
-            margin: "0 auto",
-            padding: "0 20px",
-          }}
-        >
-          <strong style={{ color: "rgba(255,255,255,0.6)" }}>Important Disclaimer:</strong> Kanak Loans owned by B R
+      <div className="bg-black/[0.22] py-4">
+        <p className="text-[0.75rem] text-white/[0.38] text-center leading-[1.75] max-w-[900px] mx-auto px-5">
+          <strong className="text-white/60">Important Disclaimer: </strong> Kanak Loans owned by B R
           Silver. All loans are provided by our partnered RBI registered NBFCs. Loan approval is subject to NBFC&apos;s
           credit policy and eligibility criteria.
         </p>

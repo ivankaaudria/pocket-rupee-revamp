@@ -4,7 +4,10 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { PlayIcon } from "@/components/icons";
+import { Menu } from "lucide-react";
+import { GOOGLE_PLAY } from "@/lib/constants";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -15,8 +18,6 @@ const NAV_LINKS = [
   { href: "/privacy-policy", label: "Privacy Policy" },
 ] as const;
 
-const PLAY_STORE_URL =
-  "https://play.google.com/store/apps/details?id=com.pocket.rupee.deal";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -44,74 +45,44 @@ export function Navbar() {
 
   return (
     <>
+      {/* ── Nav bar ── */}
       <nav
-        style={{
-          position: "fixed",
-          top: 0,
-          left: 0,
-          right: 0,
-          zIndex: 100,
-          height: "var(--nav-h)",
-          display: "flex",
-          alignItems: "center",
-          transition: "background 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease",
-          background: scrolled ? "rgba(12,31,63,0.92)" : "transparent",
-          backdropFilter: scrolled ? "blur(12px)" : "none",
-          boxShadow: scrolled ? "0 1px 0 rgba(255,255,255,0.06)" : "none",
-        }}
+        className={cn(
+          "fixed top-0 left-0 right-0 z-[1000] h-[var(--nav-h)] transition-all duration-300",
+          scrolled
+            ? "bg-[rgba(255,255,255,0.82)] backdrop-blur-[24px] backdrop-saturate-[180%] shadow-[0_1px_0_rgba(12,31,63,0.07),0_8px_40px_rgba(12,31,63,0.07)]"
+            : "bg-[rgba(255,255,255,0.96)] shadow-[0_1px_0_rgba(12,31,63,0.08)]"
+        )}
       >
-        <div
-          style={{
-            width: "100%",
-            maxWidth: "var(--max-w)",
-            margin: "0 auto",
-            padding: "0 20px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: "24px",
-          }}
-        >
+        <div className="flex items-center justify-between h-full max-w-[var(--max-w)] mx-auto px-5 md:px-8 xl:px-12">
           {/* Brand */}
-          <Link
-            href="/"
-            style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none" }}
-          >
-            <Image src="/assets/img/logo-1.png" alt="PocketRupee" width={36} height={36} style={{ objectFit: "contain" }} />
-            <span
-              style={{
-                fontFamily: "var(--font-plus-jakarta)",
-                fontWeight: 800,
-                fontSize: "1.0625rem",
-                color: "#fff",
-                letterSpacing: "-0.01em",
-              }}
-            >
+          <Link href="/" className="flex items-center gap-[10px] shrink-0 no-underline">
+            <Image
+              src="/assets/img/logo-1.png"
+              alt="PocketRupee"
+              width={42}
+              height={42}
+              className="object-contain"
+            />
+            <span className="font-extrabold text-[1.0625rem] text-pr-primary tracking-[-0.01em] [font-family:var(--font-plus-jakarta)]">
               PocketRupee
             </span>
           </Link>
 
-          {/* Desktop links */}
-          <div
-            style={{ display: "flex", alignItems: "center", gap: "4px" }}
-            className="hidden md:flex"
-          >
+          {/* Desktop links — hidden below 900px */}
+          <div className="hidden items-center gap-[2px]" id="nav-links-desktop">
             {NAV_LINKS.map(({ href, label }) => {
               const active = pathname === href;
               return (
                 <Link
                   key={href}
                   href={href}
-                  style={{
-                    padding: "8px 14px",
-                    borderRadius: "var(--r-sm)",
-                    fontSize: "0.875rem",
-                    fontWeight: 600,
-                    color: active ? "#fff" : "rgba(255,255,255,0.72)",
-                    textDecoration: "none",
-                    background: active ? "rgba(255,255,255,0.12)" : "transparent",
-                    transition: "color var(--t-fast), background var(--t-fast)",
-                  }}
+                  className={cn(
+                    "text-[0.875rem] font-semibold px-3 py-2 rounded-[var(--r-sm)] no-underline whitespace-nowrap transition-colors [font-family:var(--font-plus-jakarta)]",
+                    active
+                      ? "text-pr-secondary bg-[rgba(26,94,196,0.08)] font-bold"
+                      : "text-pr-muted hover:text-pr-secondary hover:bg-[rgba(26,94,196,0.06)]"
+                  )}
                 >
                   {label}
                 </Link>
@@ -119,140 +90,81 @@ export function Navbar() {
             })}
           </div>
 
-          {/* Download button */}
-          <div className="hidden md:flex">
+          {/* Download button — hidden below 900px */}
+          <div className="hidden" id="nav-actions-desktop">
             <a
-              href={PLAY_STORE_URL}
+              href={GOOGLE_PLAY}
               target="_blank"
               rel="noopener noreferrer"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "7px",
-                background: "linear-gradient(135deg, var(--c-accent), var(--c-accent-h))",
-                color: "#fff",
-                fontFamily: "var(--font-plus-jakarta)",
-                fontWeight: 700,
-                fontSize: "0.8125rem",
-                padding: "9px 18px",
-                borderRadius: "var(--r-sm)",
-                textDecoration: "none",
-                boxShadow: "0 2px 12px rgba(245,158,11,0.25)",
-                transition: "transform var(--t-fast), box-shadow var(--t-fast)",
-              }}
+              className="inline-flex items-center gap-[7px] text-white font-bold text-[0.8125rem] px-[18px] py-[9px] rounded-[var(--r-sm)] no-underline transition-transform hover:-translate-y-px [font-family:var(--font-plus-jakarta)] bg-[linear-gradient(135deg,var(--c-accent),var(--c-accent-h))] shadow-[0_2px_12px_rgba(245,158,11,0.25)]"
             >
-              <GooglePlayIcon />
+              <PlayIcon className="w-[15px] h-[15px]" />
               Download App
             </a>
           </div>
 
-          {/* Mobile hamburger */}
+          {/* Hamburger — hidden at 900px+ */}
           <button
             onClick={() => setMobileOpen((o) => !o)}
             aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={mobileOpen}
-            className="flex md:hidden"
-            style={{
-              background: "rgba(255,255,255,0.1)",
-              border: "none",
-              borderRadius: "var(--r-sm)",
-              padding: "8px",
-              cursor: "pointer",
-              color: "#fff",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
+            className="flex items-center justify-center w-11 h-11 rounded-[var(--r-sm)] border-none cursor-pointer transition-colors bg-transparent text-pr-text hover:bg-[rgba(26,94,196,0.07)]"
+            id="nav-hamburger"
           >
-            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+            <Menu size={22} />
           </button>
         </div>
       </nav>
 
-      {/* Mobile nav overlay */}
+      {/* ── CSS to hide/show at 900px ── */}
+      <style>{`
+        @media (min-width: 900px) {
+          #nav-links-desktop { display: flex !important; }
+          #nav-actions-desktop { display: flex !important; }
+          #nav-hamburger { display: none !important; }
+        }
+      `}</style>
+
+      {/* ── Mobile nav drawer ── */}
       <div
-        onClick={() => setMobileOpen(false)}
-        style={{
-          position: "fixed",
-          inset: 0,
-          zIndex: 99,
-          background: "rgba(6,15,30,0.6)",
-          backdropFilter: "blur(4px)",
-          opacity: mobileOpen ? 1 : 0,
-          pointerEvents: mobileOpen ? "auto" : "none",
-          transition: "opacity 0.25s ease",
-        }}
-      />
-      <div
-        style={{
-          position: "fixed",
-          top: 0,
-          right: 0,
-          bottom: 0,
-          zIndex: 110,
-          width: "min(320px, 85vw)",
-          background: "var(--c-primary)",
-          padding: "24px 20px",
-          display: "flex",
-          flexDirection: "column",
-          gap: "8px",
-          transform: mobileOpen ? "translateX(0)" : "translateX(100%)",
-          transition: "transform 0.3s cubic-bezier(0.22,1,0.36,1)",
-          overflowY: "auto",
-        }}
+        className={cn(
+          "fixed top-[var(--nav-h)] left-0 right-0 bottom-0 bg-white z-[999] px-6 py-7 overflow-y-auto transition-transform duration-[380ms] ease-in-out shadow-[-4px_0_40px_rgba(12,31,63,0.12)]",
+          mobileOpen ? "translate-x-0" : "translate-x-full"
+        )}
       >
-        <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: "8px" }}>
-          <button
-            onClick={() => setMobileOpen(false)}
-            style={{ background: "rgba(255,255,255,0.1)", border: "none", borderRadius: "var(--r-sm)", padding: "8px", cursor: "pointer", color: "#fff" }}
-          >
-            <X size={20} />
-          </button>
-        </div>
-        {NAV_LINKS.map(({ href, label }) => {
-          const active = pathname === href;
-          return (
-            <Link
-              key={href}
-              href={href}
-              onClick={() => setMobileOpen(false)}
-              style={{
-                padding: "14px 16px",
-                borderRadius: "var(--r-md)",
-                fontSize: "1rem",
-                fontWeight: 600,
-                color: active ? "#fff" : "rgba(255,255,255,0.7)",
-                textDecoration: "none",
-                background: active ? "rgba(255,255,255,0.12)" : "transparent",
-              }}
-            >
-              {label}
-            </Link>
-          );
-        })}
-        <div style={{ marginTop: "16px", display: "flex", flexDirection: "column", gap: "10px" }}>
+        <nav className="flex flex-col">
+          {NAV_LINKS.map(({ href, label }) => {
+            const active = pathname === href;
+            return (
+              <Link
+                key={href}
+                href={href}
+                onClick={() => setMobileOpen(false)}
+                className={cn(
+                  "block text-[1.0625rem] font-semibold py-4 border-b border-[var(--c-border)] no-underline transition-colors [font-family:var(--font-plus-jakarta)]",
+                  active ? "text-pr-secondary" : "text-pr-text hover:text-pr-secondary"
+                )}
+              >
+                {label}
+              </Link>
+            );
+          })}
+        </nav>
+        <div className="mt-7 flex flex-col gap-3">
           <Link
             href="/products"
             onClick={() => setMobileOpen(false)}
-            style={{
-              display: "flex", justifyContent: "center", padding: "14px",
-              borderRadius: "var(--r-md)", background: "linear-gradient(135deg,var(--c-secondary),var(--c-primary-light))",
-              color: "#fff", fontWeight: 700, textDecoration: "none", fontSize: "0.9375rem",
-            }}
+            className="flex justify-center py-[14px] rounded-[var(--r-md)] text-white font-bold text-[0.9375rem] no-underline bg-[linear-gradient(135deg,var(--c-secondary),var(--c-primary-light))]"
           >
             View Loan Products
           </Link>
           <a
-            href={PLAY_STORE_URL}
+            href={GOOGLE_PLAY}
             target="_blank"
             rel="noopener noreferrer"
-            style={{
-              display: "flex", justifyContent: "center", gap: "8px", alignItems: "center", padding: "14px",
-              borderRadius: "var(--r-md)", background: "linear-gradient(135deg,var(--c-accent),var(--c-accent-h))",
-              color: "#fff", fontWeight: 700, textDecoration: "none", fontSize: "0.9375rem",
-            }}
+            className="flex justify-center items-center gap-2 py-[14px] rounded-[var(--r-md)] text-white font-bold text-[0.9375rem] no-underline bg-[linear-gradient(135deg,var(--c-accent),var(--c-accent-h))]"
           >
-            <GooglePlayIcon />
+            <PlayIcon className="w-[15px] h-[15px]" />
             Download App
           </a>
         </div>
@@ -261,10 +173,3 @@ export function Navbar() {
   );
 }
 
-function GooglePlayIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" width="15" height="15">
-      <path d="M3.18 23.76c.32.18.67.24 1.03.18l12.37-7.14-2.72-2.72-10.68 9.68zm-1.06-20.3C2.05 3.6 2 3.78 2 4v16c0 .22.05.4.12.56l.06.06L10.6 12 2.18 3.4l-.06.06zM20.72 10.2l-2.2-1.27-3.08 3.08 3.08 3.08 2.22-1.28C21.54 13.33 22 12.73 22 12s-.46-1.33-1.28-1.8zM4.21.06c-.36-.06-.71 0-1.03.18l10.68 9.7 2.72-2.72L4.21.06z" />
-    </svg>
-  );
-}

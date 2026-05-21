@@ -1,0 +1,18 @@
+export const TERMS_AND_CONDITIONS_SECTIONS = [
+  { id: "intro", title: "Introduction" },
+  { id: "s1", title: "1. Restrictions on Use" },
+  { id: "s2", title: "2. Compliance with Terms" },
+  { id: "s3", title: "3. Changed Terms" },
+  { id: "s4", title: "4. Use of Information" },
+  { id: "s5", title: "5. Loan Disclaimers" },
+  { id: "s6", title: "6. Fair Practices Code" },
+  { id: "s7", title: "7. Data Privacy & Consent" },
+  { id: "s8", title: "8. Credit Bureau" },
+  { id: "s9", title: "9. Limitation of Liability" },
+  { id: "s10", title: "10. Indemnity" },
+  { id: "s11", title: "11. Grievance Redressal" },
+  { id: "s12", title: "12. Governing Law" },
+  { id: "s13", title: "13. Cybersecurity" },
+  { id: "s14", title: "14. Amendment" },
+  { id: "s15", title: "15. Breach & Remedies" },
+];

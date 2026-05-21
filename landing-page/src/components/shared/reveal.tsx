@@ -1,47 +1,73 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
 interface RevealProps {
   children: React.ReactNode;
-  delay?: 0 | 1 | 2 | 3 | 4;
+  delay?: 0 | 1 | 2 | 3 | 4 | 5;
+  delayMs?: number;
   className?: string;
   as?: React.ElementType;
 }
 
-const delayClass: Record<number, string> = {
-  0: "",
-  1: "reveal-d1",
-  2: "reveal-d2",
-  3: "reveal-d3",
-  4: "reveal-d4",
+const DELAY_S: Record<number, string> = {
+  1: "0.15s",
+  2: "0.30s",
+  3: "0.45s",
+  4: "0.60s",
+  5: "0.75s",
 };
 
-export function Reveal({ children, delay = 0, className, as: Tag = "div" }: RevealProps) {
+const STYLES = `
+.reveal-anim {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+`;
+
+let injected = false;
+
+function injectStyles() {
+  if (injected || typeof document === "undefined") return;
+  injected = true;
+  const s = document.createElement("style");
+  s.setAttribute("data-reveal", "");
+  s.textContent = STYLES;
+  document.head.appendChild(s);
+}
+
+export function Reveal({ children, delay = 0, delayMs, className, as: Tag = "div" }: RevealProps) {
   const ref = useRef<HTMLElement>(null);
-  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    injectStyles();
     const el = ref.current;
     if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setVisible(true);
+          el.style.opacity = "1";
+          el.style.transform = "translateY(0)";
           observer.unobserve(el);
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -48px 0px" }
+      { threshold: 0.2, rootMargin: "0px 0px -48px 0px" }
     );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
+  const transitionDelay =
+    delayMs !== undefined ? `${delayMs}ms` : (DELAY_S[delay] ?? undefined);
+
   return (
     <Tag
       ref={ref}
-      className={cn("reveal", delayClass[delay], visible && "visible", className)}
+      className={cn("reveal-anim", className)}
+      style={transitionDelay ? { transitionDelay } : undefined}
     >
       {children}
     </Tag>

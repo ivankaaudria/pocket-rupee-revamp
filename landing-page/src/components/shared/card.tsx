@@ -10,45 +10,22 @@ interface CardProps {
 export function Card({ icon, title, description, className }: CardProps) {
   return (
     <div
-      className={cn("group", className)}
-      style={{
-        background: "var(--c-bg-white)",
-        borderRadius: "var(--r-md)",
-        boxShadow: "var(--shadow-card)",
-        border: "1px solid var(--c-border)",
-        padding: "28px",
-        transition: "transform var(--t-base), box-shadow var(--t-base)",
-      }}
+      className={cn(
+        "bg-white rounded-(--r-md) shadow-(--shadow-card) border border-(--c-border) p-7",
+        "[transition:translate_250ms_ease,box-shadow_250ms_ease]",
+        "hover:-translate-y-1.25 hover:[box-shadow:var(--shadow-hover)]",
+        className
+      )}
     >
       {icon && (
-        <div
-          style={{
-            width: "48px",
-            height: "48px",
-            borderRadius: "var(--r-sm)",
-            background: "linear-gradient(135deg, var(--c-primary), var(--c-secondary))",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            marginBottom: "20px",
-            flexShrink: 0,
-          }}
-        >
-          <span style={{ color: "#fff", display: "flex" }}>{icon}</span>
+        <div className="w-12 h-12 rounded-(--r-sm) bg-[linear-gradient(135deg,var(--c-primary),var(--c-secondary))] flex items-center justify-center mb-5 shrink-0">
+          <span className="text-white flex">{icon}</span>
         </div>
       )}
-      <h3
-        style={{
-          fontFamily: "var(--font-plus-jakarta)",
-          fontSize: "1rem",
-          fontWeight: 700,
-          color: "var(--c-text)",
-          marginBottom: "8px",
-        }}
-      >
+      <h3 className="[font-family:var(--font-plus-jakarta)] text-[1rem] font-bold text-pr-text mb-2">
         {title}
       </h3>
-      <p style={{ fontSize: "0.9rem", color: "var(--c-text-muted)", lineHeight: 1.68 }}>
+      <p className="text-[0.9rem] text-pr-muted leading-[1.68]">
         {description}
       </p>
     </div>

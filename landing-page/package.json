@@ -1,5 +1,5 @@
 {
-  "name": "pr-next",
+  "name": "pocket-rupees-landing-page",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -31,9 +31,11 @@
     "typescript": "^5"
   },
   "pnpm": {
-    "ignoredBuiltDependencies": [
-      "sharp",
-      "unrs-resolver"
-    ]
-  }
+    "onlyBuiltDependencies": []
+  },
+  "engines": {
+    "node": ">=25.8.1",
+    "pnpm": ">=11.1.2"
+  },
+  "packageManager": "pnpm@11.1.2"
 }
