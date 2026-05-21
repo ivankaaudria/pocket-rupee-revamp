@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,124 +9,287 @@
   <link rel="stylesheet" href="assets/css/shared.css">
   <style>
     /* Company details grid */
-    .company-details { padding: 96px 0; background: var(--c-bg); }
-    .company-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 40px; }
-    @media (max-width: 640px) { .company-grid { grid-template-columns: 1fr; } }
+    .company-details {
+      padding: 96px 0;
+      background: var(--c-bg);
+    }
+
+    .company-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 640px) {
+      .company-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .company-detail-card {
-      background: var(--c-bg-white); border-radius: var(--r-md);
-      padding: 24px 28px; border: 1px solid var(--c-border);
+      background: var(--c-bg-white);
+      border-radius: var(--r-md);
+      padding: 24px 28px;
+      border: 1px solid var(--c-border);
       border-left: 3px solid var(--c-secondary);
       box-shadow: var(--shadow-card);
-      opacity: 0; transform: translateY(32px) scale(0.96);
-      transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1),
-                  transform 0.65s cubic-bezier(0.22,1,0.36,1);
+      opacity: 0;
+      transform: translateY(32px) scale(0.96);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .company-detail-card.card-in { opacity: 1; transform: translateY(0) scale(1); }
+
+    .company-detail-card.card-in {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
     .company-detail-card .label {
-      font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px;
-      text-transform: uppercase; color: var(--c-text-muted); margin-bottom: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--c-text-muted);
+      margin-bottom: 8px;
     }
+
     .company-detail-card .value {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.9375rem; font-weight: 700; color: var(--c-text); line-height: 1.5;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--c-text);
+      line-height: 1.5;
     }
 
     /* Mission/Vision/Values */
-    .mvv { padding: 96px 0; background: var(--c-bg-alt); }
-    .mvv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
-    @media (max-width: 900px) { .mvv-grid { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 640px) { .mvv-grid { grid-template-columns: 1fr; } }
-    .mvv-card {
-      background: var(--c-bg-white); border-radius: var(--r-md);
-      padding: 32px 28px; box-shadow: var(--shadow-card);
-      border: 1px solid var(--c-border);
-      opacity: 0; transform: translateY(36px) scale(0.95);
-      transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1),
-                  transform 0.7s cubic-bezier(0.22,1,0.36,1),
-                  box-shadow 0.25s ease;
+    .mvv {
+      padding: 96px 0;
+      background: var(--c-bg-alt);
     }
-    .mvv-card.card-in { opacity: 1; transform: translateY(0) scale(1); }
-    .mvv-card.card-in:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+
+    .mvv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 56px;
+    }
+
+    @media (max-width: 900px) {
+      .mvv-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .mvv-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mvv-card {
+      background: var(--c-bg-white);
+      border-radius: var(--r-md);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--c-border);
+      opacity: 0;
+      transform: translateY(36px) scale(0.95);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.25s ease;
+    }
+
+    .mvv-card.card-in {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .mvv-card.card-in:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
     .mvv-num {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 3rem; font-weight: 800; line-height: 1;
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1;
       background: linear-gradient(135deg, var(--c-accent) 0%, #FCD34D 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
       margin-bottom: 16px;
     }
+
     .mvv-card h3 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 1.125rem; font-weight: 800; color: var(--c-text); margin-bottom: 12px;
+      font-size: 1.125rem;
+      font-weight: 800;
+      color: var(--c-text);
+      margin-bottom: 12px;
     }
-    .mvv-card p { font-size: 0.9rem; color: var(--c-text-muted); line-height: 1.72; }
+
+    .mvv-card p {
+      font-size: 0.9rem;
+      color: var(--c-text-muted);
+      line-height: 1.72;
+    }
 
     /* NBFC Partner */
-    .partner-section { padding: 96px 0; background: var(--c-bg-white); }
-    .partner-inner { display: grid; gap: 64px; align-items: center; }
-    @media (min-width: 900px) { .partner-inner { grid-template-columns: 1fr 1fr; } }
+    .partner-section {
+      padding: 96px 0;
+      background: var(--c-bg-white);
+    }
+
+    .partner-inner {
+      display: grid;
+      gap: 64px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .partner-inner {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
     .partner-logo-card {
       background: linear-gradient(135deg, var(--c-primary) 0%, var(--c-primary-light) 100%);
-      border-radius: var(--r-xl); padding: 48px 40px;
-      text-align: center; position: relative; overflow: hidden;
-      box-shadow: 0 24px 60px rgba(12,31,63,0.25);
+      border-radius: var(--r-xl);
+      padding: 48px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(12, 31, 63, 0.25);
     }
+
     .partner-logo-card::before {
       content: '';
-      position: absolute; top: -60px; right: -60px;
-      width: 240px; height: 240px;
-      background: radial-gradient(circle, rgba(26,94,196,0.4), transparent 70%);
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(26, 94, 196, 0.4), transparent 70%);
       border-radius: 50%;
     }
+
     .partner-logo-card img {
-      max-width: 160px; margin: 0 auto 20px; position: relative; z-index: 1;
+      max-width: 160px;
+      margin: 0 auto 20px;
+      position: relative;
+      z-index: 1;
       opacity: 0.92;
     }
+
     .partner-logo-card .reg-badge {
       display: inline-block;
-      background: rgba(245,158,11,0.18); border: 1px solid rgba(245,158,11,0.35);
-      border-radius: 100px; padding: 8px 20px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 100px;
+      padding: 8px 20px;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.8125rem; font-weight: 700; color: var(--c-accent);
-      position: relative; z-index: 1;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--c-accent);
+      position: relative;
+      z-index: 1;
     }
+
     .partner-logo-card h3 {
-      color: #fff; font-size: 1.25rem; margin: 16px 0 8px; position: relative; z-index: 1;
+      color: #fff;
+      font-size: 1.25rem;
+      margin: 16px 0 8px;
+      position: relative;
+      z-index: 1;
     }
+
     .partner-logo-card p {
-      color: rgba(255,255,255,0.65); font-size: 0.875rem; line-height: 1.7;
-      position: relative; z-index: 1;
+      color: rgba(255, 255, 255, 0.65);
+      font-size: 0.875rem;
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
     }
 
     /* Values strip */
-    .values-list { display: flex; flex-direction: column; gap: 16px; }
+    .values-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
     .value-item {
-      display: flex; align-items: flex-start; gap: 16px;
-      padding: 20px 24px; background: var(--c-bg); border-radius: var(--r-md);
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px 24px;
+      background: var(--c-bg);
+      border-radius: var(--r-md);
       border: 1px solid var(--c-border);
       transition: border-color var(--t-base), box-shadow var(--t-base);
     }
-    .value-item:hover { border-color: rgba(26,94,196,0.2); box-shadow: var(--shadow-card); }
-    .value-icon {
-      width: 40px; height: 40px; flex-shrink: 0; border-radius: 8px;
-      background: linear-gradient(135deg, var(--c-primary), var(--c-secondary));
-      display: flex; align-items: center; justify-content: center;
+
+    .value-item:hover {
+      border-color: rgba(26, 94, 196, 0.2);
+      box-shadow: var(--shadow-card);
     }
-    .value-icon svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    .value-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--c-primary), var(--c-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .value-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: #fff;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
     .value-item h4 {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.9375rem; font-weight: 700; color: var(--c-text); margin-bottom: 4px;
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--c-text);
+      margin-bottom: 4px;
     }
-    .value-item p { font-size: 0.875rem; color: var(--c-text-muted); line-height: 1.65; }
+
+    .value-item p {
+      font-size: 0.875rem;
+      color: var(--c-text-muted);
+      line-height: 1.65;
+    }
 
     /* CTA banner */
     .about-cta {
-      padding: 80px 0; background: var(--c-bg-alt);
+      padding: 80px 0;
+      background: var(--c-bg-alt);
       text-align: center;
     }
-    .about-cta h2 { margin-bottom: 16px; }
-    .about-cta p { margin: 0 auto 32px; max-width: 500px; color: var(--c-text-muted); }
+
+    .about-cta h2 {
+      margin-bottom: 16px;
+    }
+
+    .about-cta p {
+      margin: 0 auto 32px;
+      max-width: 500px;
+      color: var(--c-text-muted);
+    }
   </style>
 </head>
+
 <body>
 
   <nav class="nav" id="main-nav">
@@ -143,13 +307,21 @@
         <a href="privacy-policy.html">Privacy Policy</a>
       </div>
       <div class="nav-actions">
-        <a href="https://play.google.com/store/apps/details?id=com.pocket.rupee.deal" target="_blank" rel="noopener" class="nav-btn-dl">
-          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M3.18 23.76c.32.18.67.24 1.03.18l12.37-7.14-2.72-2.72-10.68 9.68zM2.12 3.46C2.05 3.6 2 3.78 2 4v16c0 .22.05.4.12.56l.06.06L10.6 12 2.18 3.4l-.06.06zM20.72 10.2l-2.2-1.27-3.08 3.08 3.08 3.08 2.22-1.28C21.54 13.33 22 12.73 22 12s-.46-1.33-1.28-1.8zM4.21.06c-.36-.06-.71 0-1.03.18l10.68 9.7 2.72-2.72L4.21.06z"/></svg>
+        <a href="https://play.google.com/store/apps/details?id=com.pocket.rupee.deal" target="_blank" rel="noopener"
+          class="nav-btn-dl">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+            <path
+              d="M3.18 23.76c.32.18.67.24 1.03.18l12.37-7.14-2.72-2.72-10.68 9.68zM2.12 3.46C2.05 3.6 2 3.78 2 4v16c0 .22.05.4.12.56l.06.06L10.6 12 2.18 3.4l-.06.06zM20.72 10.2l-2.2-1.27-3.08 3.08 3.08 3.08 2.22-1.28C21.54 13.33 22 12.73 22 12s-.46-1.33-1.28-1.8zM4.21.06c-.36-.06-.71 0-1.03.18l10.68 9.7 2.72-2.72L4.21.06z" />
+          </svg>
           Download App
         </a>
       </div>
       <button class="nav-hamburger" id="nav-hamburger" aria-label="Open navigation" aria-expanded="false">
-        <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <svg viewBox="0 0 24 24">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
       </button>
     </div>
   </nav>
@@ -183,7 +355,8 @@
           </div>
           <div class="badge badge-amber" style="margin-bottom:20px;">Our Story</div>
           <h1>About PocketRupee</h1>
-          <p>A trusted Lending Service Provider helping borrowers access RBI registered NBFC financing online with a transparent and seamless process.</p>
+          <p>A trusted Lending Service Provider helping borrowers access RBI registered NBFC financing online with a
+            transparent and seamless process.</p>
         </div>
       </div>
     </section>
@@ -194,7 +367,9 @@
         <div class="reveal">
           <span class="section-label">Who We Are</span>
           <h2 class="section-title">Company Overview</h2>
-          <p class="section-subtitle">PocketRupee Application is owned by <strong>Phrenological info Audit and App Solution Private Limited</strong>, a Lending Service Provider (LSP) partnered with Allen's Housing &amp; Finance Limited, an NBFC registered with the Reserve Bank of India.</p>
+          <p class="section-subtitle">PocketRupee Application is owned by <strong>Phrenological info Audit and App
+              Solution Private Limited</strong>, a Lending Service Provider (LSP) partnered with Allen's Housing &amp;
+            Finance Limited, an NBFC registered with the Reserve Bank of India.</p>
         </div>
         <div class="company-grid" id="companyGrid">
           <div class="company-detail-card">
@@ -207,7 +382,8 @@
           </div>
           <div class="company-detail-card">
             <div class="label">Registered Office</div>
-            <div class="value">Shop No.270, Sahara Shopping Centre, Lekhraj Market, Faizabad Road, Lucknow, Uttar Pradesh – 226016</div>
+            <div class="value">Shop No.270, Sahara Shopping Centre, Lekhraj Market, Faizabad Road, Lucknow, Uttar
+              Pradesh – 226016</div>
           </div>
           <div class="company-detail-card">
             <div class="label">Role</div>
@@ -228,22 +404,31 @@
           <div class="mvv-card">
             <div class="mvv-num">01</div>
             <h3>Our Mission</h3>
-            <p>To make credit accessible to every Indian through a transparent, safe, and fully digital lending process without the friction of traditional banking.</p>
+            <p>To make credit accessible to every Indian through a transparent, safe, and fully digital lending process
+              without the friction of traditional banking.</p>
           </div>
           <div class="mvv-card">
             <div class="mvv-num">02</div>
             <h3>Our Vision</h3>
-            <p>To become India's most trusted digital lending platform by empowering individuals with fast, fair, and responsible access to personal loans.</p>
+            <p>To become India's most trusted digital lending platform by empowering individuals with fast, fair, and
+              responsible access to personal loans.</p>
           </div>
           <div class="mvv-card">
             <div class="mvv-num">03</div>
             <h3>Our Values</h3>
-            <p>Transparency, compliance, simplicity, and user-centricity. We put borrowers first in every decision we make.</p>
+            <p>Transparency, compliance, simplicity, and user-centricity. We put borrowers first in every decision we
+              make.</p>
           </div>
         </div>
         <div style="text-align:center; margin-top:40px;">
           <a href="partner.html" class="btn btn-amber">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;flex-shrink:0;"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+              stroke-linejoin="round" style="width:16px;height:16px;flex-shrink:0;">
+              <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 00-3-3.87" />
+              <path d="M16 3.13a4 4 0 010 7.75" />
+            </svg>
             Digital Lending Partner
           </a>
         </div>
@@ -265,24 +450,36 @@
           <div class="reveal reveal-d2">
             <span class="section-label">Our NBFC Partner</span>
             <h2 class="section-title">Loans Backed by RBI Registered NBFC</h2>
-            <p class="section-subtitle" style="margin-bottom:32px;">All loans on PocketRupee are sanctioned and disbursed solely by Allen's Housing &amp; Finance Limited, a Non-Banking Financial Company registered with the Reserve Bank of India.</p>
+            <p class="section-subtitle" style="margin-bottom:32px;">All loans on PocketRupee are sanctioned and
+              disbursed solely by Allen's Housing &amp; Finance Limited, a Non-Banking Financial Company registered with
+              the Reserve Bank of India.</p>
             <div class="values-list">
               <div class="value-item">
-                <div class="value-icon"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
+                <div class="value-icon"><svg viewBox="0 0 24 24">
+                    <path
+                      d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg></div>
                 <div>
                   <h4>RBI Regulated</h4>
                   <p>NBFC registered with Reserve Bank of India. Registration No. B.05.06399.</p>
                 </div>
               </div>
               <div class="value-item">
-                <div class="value-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                <div class="value-icon"><svg viewBox="0 0 24 24">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  </svg></div>
                 <div>
                   <h4>Fair Lending Practices</h4>
                   <p>Operates under RBI's Fair Practices Code for ethical and transparent lending.</p>
                 </div>
               </div>
               <div class="value-item">
-                <div class="value-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+                <div class="value-icon"><svg viewBox="0 0 24 24">
+                    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M23 21v-2a4 4 0 00-3-3.87" />
+                    <path d="M16 3.13a4 4 0 010 7.75" />
+                  </svg></div>
                 <div>
                   <h4>Sole Lender</h4>
                   <p>PocketRupee is an LSP, not a lender. AHFL is the sole lending institution.</p>
@@ -300,7 +497,8 @@
         <div class="reveal">
           <span class="section-label">Get Started</span>
           <h2 class="section-title">Ready to Apply for a Loan?</h2>
-          <p class="section-subtitle">Download the PocketRupee app and complete your application in minutes with no paperwork and no branch visit required.</p>
+          <p class="section-subtitle">Download the PocketRupee app and complete your application in minutes with no
+            paperwork and no branch visit required.</p>
           <div class="flex flex-wrap gap-12" style="justify-content:center;">
             <a href="products.html" class="btn btn-indigo btn-lg">View Loan Products</a>
             <a href="how-to-apply.html" class="btn btn-indigo-outline btn-lg">How to Apply</a>
@@ -309,20 +507,51 @@
       </div>
     </section>
 
+    <style>
+      .footer-desc a {
+        color: #f4b400;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+
+      .footer-desc a:hover {
+        color: #ffd54f;
+        text-decoration: underline;
+      }
+    </style>
+
     <footer class="footer">
       <div class="container">
         <div class="footer-brand">
           <img src="assets/img/logo-1.png" alt="PocketRupee">
           <span class="footer-brand-name">PocketRupee</span>
         </div>
+
         <div class="footer-grid">
           <div>
-            <p class="footer-desc">PocketRupee Application (owned by Phrenological info Audit and App Solution Private Limited) is a digital lending application (DLA) of Allen Housing &amp; Finance Limited (NBFC).</p>
-            <p class="footer-desc">Shop No.270, Sahara Shopping Centre, Lekhraj Market, Faizabad Road, Lucknow, Uttar Pradesh – 226016</p>
-            <p class="footer-meta">CIN: U72900UP2022PTC168652</p>
+            <p class="footer-desc">
+              PocketRupee Application (owned by
+              <a href="https://phrenological.com/" target="_blank" rel="noopener noreferrer">
+                Phrenological info Audit and App Solution Private Limited
+              </a>) is a digital lending application (DLA) of
+              <a href="https://allenhf.in/" target="_blank" rel="noopener noreferrer">
+                Allen's Housing &amp; Finance Limited
+              </a> (NBFC) with RBI Reg. No. B.05.06399.
+            </p>
+
+            <p class="footer-desc">
+              Shop No.270, Sahara Shopping Centre, Lekhraj Market, Faizabad Road, Lucknow, Uttar Pradesh – 226016
+            </p>
+
+            <p class="footer-meta">
+              CIN: U72900UP2022PTC168652
+            </p>
           </div>
+
           <div>
             <span class="footer-col-label">Navigation</span>
+
             <div class="footer-links">
               <a href="about.html">About</a>
               <a href="how-to-apply.html">How to Apply</a>
@@ -335,12 +564,20 @@
             </div>
           </div>
         </div>
+
         <div class="footer-divider">
-          <p class="footer-copy">Copyright &copy;2026 PocketRupee. All rights reserved.</p>
+          <p class="footer-copy">
+            Copyright &copy;2026 PocketRupee. All rights reserved.
+          </p>
         </div>
       </div>
+
       <div class="footer-disclaimer">
-        <p><strong>Important Disclaimer:</strong> Kanak Loans owned by B R Silver. All loans are provided by our partnered RBI registered NBFCs. Loan approval is subject to NBFC's credit policy and eligibility criteria.</p>
+        <p>
+          <strong>Important Disclaimer:</strong> Kanak Loans owned by B R Silver.
+          All loans are provided by our partnered RBI registered NBFCs.
+          Loan approval is subject to NBFC's credit policy and eligibility criteria.
+        </p>
       </div>
     </footer>
   </main>
@@ -348,37 +585,41 @@
   <div class="cookie-overlay" id="cookie-overlay" role="dialog" aria-modal="true">
     <div class="cookie-modal">
       <div class="cookie-icon-wrap">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 4h2v2h-2zm0 4h2v6h-2z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 4h2v2h-2zm0 4h2v6h-2z" />
+        </svg>
       </div>
       <h3>Cookie Notice</h3>
-      <p>We use cookies to improve your experience. By continuing you agree to our use of cookies. See our <a href="privacy-policy.html">Privacy Policy</a> for details.</p>
+      <p>We use cookies to improve your experience. By continuing you agree to our use of cookies. See our <a
+          href="privacy-policy.html">Privacy Policy</a> for details.</p>
       <button class="btn btn-amber" style="width:100%;" id="cookie-accept">Accept &amp; Continue</button>
     </div>
   </div>
 
   <script src="assets/js/shared.js"></script>
-<script>
-(function() {
-  var STAGGER = 160;
-  function animateGrid(gridId, cls) {
-    var grid = document.getElementById(gridId);
-    if (!grid) return;
-    var cards = grid.querySelectorAll('.' + cls);
-    var fired = false;
-    var io = new IntersectionObserver(function(entries) {
-      if (entries[0].isIntersecting && !fired) {
-        fired = true;
-        cards.forEach(function(card, i) {
-          setTimeout(function() { card.classList.add('card-in'); }, i * STAGGER);
-        });
-        io.disconnect();
+  <script>
+    (function () {
+      var STAGGER = 160;
+      function animateGrid(gridId, cls) {
+        var grid = document.getElementById(gridId);
+        if (!grid) return;
+        var cards = grid.querySelectorAll('.' + cls);
+        var fired = false;
+        var io = new IntersectionObserver(function (entries) {
+          if (entries[0].isIntersecting && !fired) {
+            fired = true;
+            cards.forEach(function (card, i) {
+              setTimeout(function () { card.classList.add('card-in'); }, i * STAGGER);
+            });
+            io.disconnect();
+          }
+        }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+        io.observe(grid);
       }
-    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
-    io.observe(grid);
-  }
-  animateGrid('companyGrid', 'company-detail-card');
-  animateGrid('mvvGrid', 'mvv-card');
-})();
-</script>
+      animateGrid('companyGrid', 'company-detail-card');
+      animateGrid('mvvGrid', 'mvv-card');
+    })();
+  </script>
 </body>
+
 </html>
